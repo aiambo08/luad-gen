@@ -1,0 +1,16 @@
+# Etapa 4 (decisión del usuario 27/11/2026): split disjunto por LÁMINA inferida (43 grupos conservadores,
+# infer_slide_ids con merge_drop=100; 1 lámina = 1 paciente TRACERx). Mismo pipeline de parches que default.yaml
+# (mismos filtros, topes por Da y dedup); solo cambia la unidad de agrupación del split.
+# Caché y resultados aparte: las Etapas 1/2 (split por DaNNN) quedan intactas.
+base: configs/default.yaml
+
+paths:
+  cache: "C:/Users/niaib/luad_work/cache_slide"
+  results: "results/slide"
+
+data:
+  group_by: slide
+  slide_merge_drop: 100
+  split_method: random_search   # búsqueda aleatoria sembrada (balanced_random_group_split)
+  split_search_iters: 400000
+  split_min_groups: 2

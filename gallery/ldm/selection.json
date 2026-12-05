@@ -1,0 +1,11 @@
+{
+ "model": "ldm",
+ "chosen": {
+  "stage": "B",
+  "solver": "dpm++",
+  "steps": 20,
+  "cfg": 1.0
+ },
+ "criterion": "min mean FID intra (5 oficiales) vs val; s.a. recall_global >= max_grid_recall - 0.1; empate (<= 2% del mejor) -> menor n\u00ba de evaluaciones de red por imagen (contadas)",
+ "val_fid_intra_official": 96.43359842204097
+}

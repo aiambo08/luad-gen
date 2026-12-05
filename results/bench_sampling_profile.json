@@ -1,0 +1,415 @@
+{
+  "ldm": {
+    "time_basis": "device (self)",
+    "per_step_ms_basis": "tiempo / 2 pasos activos",
+    "top": [
+      {
+        "name": "aten::cudnn_convolution",
+        "calls": 528,
+        "self_time_ms": 221.76,
+        "pct": 15.97
+      },
+      {
+        "name": "aten::copy_",
+        "calls": 3482,
+        "self_time_ms": 217.881,
+        "pct": 15.69
+      },
+      {
+        "name": "_ZN17cutlass__5x_cudnn6KernelI73cutlass_tensorop_bf16_s16816fprop_optimized_bf16_128x128_32x3_nhwc_align8EEvNT_6ParamsE",
+        "calls": 104,
+        "self_time_ms": 100.348,
+        "pct": 7.23
+      },
+      {
+        "name": "aten::native_group_norm",
+        "calls": 488,
+        "self_time_ms": 90.035,
+        "pct": 6.48
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_EEvS4_RKT_EUliE_EEviT1_",
+        "calls": 488,
+        "self_time_ms": 61.95,
+        "pct": 4.46
+      },
+      {
+        "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_25bfloat16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+        "calls": 1576,
+        "self_time_ms": 56.843,
+        "pct": 4.09
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE10_clEvEUlN3c108BFloat16EE_EEvS4_RKT_EUliE_EEviT1_",
+        "calls": 800,
+        "self_time_ms": 55.513,
+        "pct": 4.0
+      },
+      {
+        "name": "aten::silu",
+        "calls": 544,
+        "self_time_ms": 50.52,
+        "pct": 3.64
+      },
+      {
+        "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_61_GLOBAL__N__bd18916b_23_ActivationSiluKernel_cu_b5be07b8_454011silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE0_clEvEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+        "calls": 536,
+        "self_time_ms": 50.514,
+        "pct": 3.64
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZNS0_59_GLOBAL__N__b5e1736e_20_group_norm_kernel_cu_fb681ce7_1795227GroupNormKernelImplInternalIfEEvRKNS_6TensorES7_S7_xxxxT_RS5_S9_S9_EUlfffE0_EEvRNS_18TensorIteratorBaseERKS8_EUliE_EEviT1_",
+        "calls": 488,
+        "self_time_ms": 47.696,
+        "pct": 3.43
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_15CUDAFunctor_addIN3c108BFloat16EEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+        "calls": 1088,
+        "self_time_ms": 44.385,
+        "pct": 3.2
+      },
+      {
+        "name": "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+        "calls": 528,
+        "self_time_ms": 43.574,
+        "pct": 3.14
+      },
+      {
+        "name": "_ZN2at6native59_GLOBAL__N__b5e1736e_20_group_norm_kernel_cu_fb681ce7_1795224RowwiseMomentsCUDAKernelIfEEvxT_PKS3_PS3_S6_",
+        "calls": 488,
+        "self_time_ms": 41.752,
+        "pct": 3.01
+      },
+      {
+        "name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+        "calls": 80,
+        "self_time_ms": 40.622,
+        "pct": 2.93
+      },
+      {
+        "name": "_ZN17cutlass__5x_cudnn6KernelI72cutlass_tensorop_bf16_s16816fprop_optimized_bf16_64x128_32x6_nhwc_align8EEvNT_6ParamsE",
+        "calls": 72,
+        "self_time_ms": 37.911,
+        "pct": 2.73
+      }
+    ],
+    "table": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us        1.427s       102.75%        1.427s     713.325ms             2  \n                                aten::cudnn_convolution         0.75%      10.716ms         1.08%      15.459ms      29.279us     443.519ms        31.94%     443.519ms     839.999us           528  \n                                            aten::copy_         0.86%      12.291ms         3.27%      46.800ms      13.441us     435.762ms        31.38%     435.945ms     125.199us          3482  \n_ZN17cutlass__5x_cudnn6KernelI73cutlass_tensorop_bf1...         0.00%       0.000us         0.00%       0.000us       0.000us     200.695ms        14.45%     200.695ms       1.930ms           104  \n                                aten::native_group_norm         0.61%       8.803ms         1.53%      21.931ms      44.940us     180.070ms        12.97%     180.070ms     368.995us           488  \n_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us     123.900ms         8.92%     123.900ms     253.894us           488  \n_ZN2at6native29vectorized_elementwise_kernelILi4EZNS...         0.00%       0.000us         0.00%       0.000us       0.000us     113.686ms         8.19%     113.686ms      72.136us          1576  \n_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us     111.026ms         8.00%     111.026ms     138.783us           800  \n                                             aten::silu         0.22%       3.114ms         0.44%       6.275ms      11.535us     101.039ms         7.28%     101.039ms     185.734us           544  \n_ZN2at6native29vectorized_elementwise_kernelILi4EZZZ...         0.00%       0.000us         0.00%       0.000us       0.000us     101.028ms         7.28%     101.028ms     188.484us           536  \n_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us      95.393ms         6.87%      95.393ms     195.477us           488  \n_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us      88.769ms         6.39%      88.769ms      81.589us          1088  \n_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23...         0.00%       0.000us         0.00%       0.000us       0.000us      87.149ms         6.28%      87.149ms     165.054us           528  \n_ZN2at6native59_GLOBAL__N__b5e1736e_20_group_norm_ke...         0.00%       0.000us         0.00%       0.000us       0.000us      83.503ms         6.01%      83.503ms     171.113us           488  \nsm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_n...         0.00%       0.000us         0.00%       0.000us       0.000us      81.244ms         5.85%      81.244ms       1.016ms            80  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 1.431s\nSelf CUDA time total: 1.389s\n",
+    "trace": "C:\\Users\\niaib\\luad_work\\bench\\traces\\sampling_ldm.json",
+    "model": "ldm",
+    "solver": "dpm++",
+    "steps": 4,
+    "batch": 64,
+    "cfg": 1.5,
+    "dtype": "bf16"
+  },
+  "flow": {
+    "time_basis": "device (self)",
+    "per_step_ms_basis": "tiempo / 2 pasos activos",
+    "top": [
+      {
+        "name": "aten::cudnn_convolution",
+        "calls": 924,
+        "self_time_ms": 393.595,
+        "pct": 15.86
+      },
+      {
+        "name": "aten::copy_",
+        "calls": 5460,
+        "self_time_ms": 381.265,
+        "pct": 15.36
+      },
+      {
+        "name": "_ZN17cutlass__5x_cudnn6KernelI73cutlass_tensorop_bf16_s16816fprop_optimized_bf16_128x128_32x3_nhwc_align8EEvNT_6ParamsE",
+        "calls": 182,
+        "self_time_ms": 177.915,
+        "pct": 7.17
+      },
+      {
+        "name": "aten::native_group_norm",
+        "calls": 854,
+        "self_time_ms": 157.846,
+        "pct": 6.36
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_EEvS4_RKT_EUliE_EEviT1_",
+        "calls": 854,
+        "self_time_ms": 108.365,
+        "pct": 4.37
+      },
+      {
+        "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_25bfloat16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+        "calls": 2296,
+        "self_time_ms": 98.224,
+        "pct": 3.96
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE10_clEvEUlN3c108BFloat16EE_EEvS4_RKT_EUliE_EEviT1_",
+        "calls": 1400,
+        "self_time_ms": 98.163,
+        "pct": 3.95
+      },
+      {
+        "name": "aten::silu",
+        "calls": 952,
+        "self_time_ms": 88.754,
+        "pct": 3.58
+      },
+      {
+        "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_61_GLOBAL__N__bd18916b_23_ActivationSiluKernel_cu_b5be07b8_454011silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE0_clEvEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+        "calls": 938,
+        "self_time_ms": 88.743,
+        "pct": 3.58
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZNS0_59_GLOBAL__N__b5e1736e_20_group_norm_kernel_cu_fb681ce7_1795227GroupNormKernelImplInternalIfEEvRKNS_6TensorES7_S7_xxxxT_RS5_S9_S9_EUlfffE0_EEvRNS_18TensorIteratorBaseERKS8_EUliE_EEviT1_",
+        "calls": 854,
+        "self_time_ms": 83.608,
+        "pct": 3.37
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_15CUDAFunctor_addIN3c108BFloat16EEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+        "calls": 1904,
+        "self_time_ms": 78.875,
+        "pct": 3.18
+      },
+      {
+        "name": "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+        "calls": 910,
+        "self_time_ms": 76.513,
+        "pct": 3.08
+      },
+      {
+        "name": "_ZN2at6native59_GLOBAL__N__b5e1736e_20_group_norm_kernel_cu_fb681ce7_1795224RowwiseMomentsCUDAKernelIfEEvxT_PKS3_PS3_S6_",
+        "calls": 854,
+        "self_time_ms": 73.201,
+        "pct": 2.95
+      },
+      {
+        "name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+        "calls": 140,
+        "self_time_ms": 72.23,
+        "pct": 2.91
+      },
+      {
+        "name": "_ZN17cutlass__5x_cudnn6KernelI72cutlass_tensorop_bf16_s16816fprop_optimized_bf16_64x128_32x6_nhwc_align8EEvNT_6ParamsE",
+        "calls": 126,
+        "self_time_ms": 67.115,
+        "pct": 2.7
+      }
+    ],
+    "table": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us        2.488s       101.69%        2.488s        1.244s             2  \n                                aten::cudnn_convolution         1.40%      34.921ms         4.71%     117.069ms     126.698us     787.190ms        32.18%     792.801ms     858.010us           924  \n                                            aten::copy_         1.53%      38.084ms        19.35%     481.175ms      88.127us     762.531ms        31.17%     778.277ms     142.542us          5460  \n_ZN17cutlass__5x_cudnn6KernelI73cutlass_tensorop_bf1...         0.00%       0.000us         0.00%       0.000us       0.000us     355.831ms        14.54%     355.831ms       1.955ms           182  \n                                aten::native_group_norm         1.30%      32.407ms        22.93%     570.222ms     667.708us     315.693ms        12.90%     357.280ms     418.360us           854  \n_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us     216.730ms         8.86%     216.730ms     253.783us           854  \n_ZN2at6native29vectorized_elementwise_kernelILi4EZNS...         0.00%       0.000us         0.00%       0.000us       0.000us     196.448ms         8.03%     196.448ms      85.561us          2296  \n_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us     196.327ms         8.02%     196.327ms     140.233us          1400  \n                                             aten::silu         0.47%      11.730ms         3.42%      85.034ms      89.322us     177.508ms         7.26%     179.286ms     188.325us           952  \n_ZN2at6native29vectorized_elementwise_kernelILi4EZZZ...         0.00%       0.000us         0.00%       0.000us       0.000us     177.487ms         7.25%     177.487ms     189.218us           938  \n_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us     167.216ms         6.83%     167.216ms     195.803us           854  \n_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us     157.750ms         6.45%     157.750ms      82.852us          1904  \n_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23...         0.00%       0.000us         0.00%       0.000us       0.000us     153.026ms         6.25%     153.026ms     168.160us           910  \n_ZN2at6native59_GLOBAL__N__b5e1736e_20_group_norm_ke...         0.00%       0.000us         0.00%       0.000us       0.000us     146.403ms         5.98%     146.403ms     171.432us           854  \nsm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_n...         0.00%       0.000us         0.00%       0.000us       0.000us     144.460ms         5.90%     144.460ms       1.032ms           140  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 2.487s\nSelf CUDA time total: 2.447s\n",
+    "trace": "C:\\Users\\niaib\\luad_work\\bench\\traces\\sampling_flow.json",
+    "model": "flow",
+    "solver": "heun",
+    "steps": 4,
+    "batch": 64,
+    "cfg": 1.5,
+    "dtype": "bf16"
+  },
+  "dit": {
+    "time_basis": "device (self)",
+    "per_step_ms_basis": "tiempo / 2 pasos activos",
+    "top": [
+      {
+        "name": "aten::addmm",
+        "calls": 896,
+        "self_time_ms": 371.988,
+        "pct": 18.73
+      },
+      {
+        "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_stages_32x1_tn",
+        "calls": 672,
+        "self_time_ms": 369.638,
+        "pct": 18.61
+      },
+      {
+        "name": "aten::add",
+        "calls": 1098,
+        "self_time_ms": 167.515,
+        "pct": 8.44
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_15gpu_kernel_implINS0_15CUDAFunctor_addIfEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+        "calls": 700,
+        "self_time_ms": 166.704,
+        "pct": 8.4
+      },
+      {
+        "name": "aten::copy_",
+        "calls": 1198,
+        "self_time_ms": 134.811,
+        "pct": 6.79
+      },
+      {
+        "name": "aten::mul",
+        "calls": 756,
+        "self_time_ms": 110.289,
+        "pct": 5.55
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_EEvS4_RKT_EUliE_EEviT1_",
+        "calls": 350,
+        "self_time_ms": 76.88,
+        "pct": 3.87
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_15gpu_kernel_implINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+        "calls": 350,
+        "self_time_ms": 74.693,
+        "pct": 3.76
+      },
+      {
+        "name": "aten::native_layer_norm",
+        "calls": 350,
+        "self_time_ms": 72.802,
+        "pct": 3.67
+      },
+      {
+        "name": "_ZN2at6native53_GLOBAL__N__87a90936_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIffLb0EEEviT0_PKT_S6_S6_PS3_S7_PS4_",
+        "calls": 350,
+        "self_time_ms": 72.802,
+        "pct": 3.67
+      },
+      {
+        "name": "aten::gelu",
+        "calls": 168,
+        "self_time_ms": 72.122,
+        "pct": 3.63
+      },
+      {
+        "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_18GeluCUDAKernelImplERNS_18TensorIteratorBaseENS0_8GeluTypeEENKUlvE_clEvENKUlvE2_clEvEUlN3c108BFloat16EE_St5arrayIPcLy2EEEEviT0_T1_",
+        "calls": 168,
+        "self_time_ms": 72.122,
+        "pct": 3.63
+      },
+      {
+        "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_25bfloat16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+        "calls": 820,
+        "self_time_ms": 57.839,
+        "pct": 2.91
+      },
+      {
+        "name": "aten::_efficient_attention_forward",
+        "calls": 168,
+        "self_time_ms": 54.117,
+        "pct": 2.73
+      },
+      {
+        "name": "_Z40fmha_cutlassF_bf16_aligned_64x64_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass10bfloat16_tENS1_4arch4Sm80ELb1ELi64ELi64ELi64ELb1ELb1EE6ParamsE",
+        "calls": 168,
+        "self_time_ms": 54.117,
+        "pct": 2.73
+      }
+    ],
+    "table": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us        1.993s       101.01%        1.993s     996.559ms             2  \n                                            aten::addmm         2.33%      46.485ms         8.07%     160.962ms     179.645us     743.976ms        37.70%     748.852ms     835.772us           896  \nampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_sta...         0.00%       0.000us         0.00%       0.000us       0.000us     739.276ms        37.47%     739.276ms       1.100ms           672  \n                                              aten::add         0.86%      17.192ms        12.21%     243.609ms     221.866us     335.030ms        16.98%     340.773ms     310.358us          1098  \n_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_15g...         0.00%       0.000us         0.00%       0.000us       0.000us     333.409ms        16.90%     333.409ms     476.298us           700  \n                                            aten::copy_         0.55%      11.025ms        12.40%     247.435ms     206.540us     269.622ms        13.66%     276.831ms     231.078us          1198  \n                                              aten::mul         0.63%      12.583ms         6.42%     128.069ms     169.403us     220.577ms        11.18%     223.117ms     295.128us           756  \n_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us     153.759ms         7.79%     153.759ms     439.312us           350  \n_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_15g...         0.00%       0.000us         0.00%       0.000us       0.000us     149.386ms         7.57%     149.386ms     426.816us           350  \n                                aten::native_layer_norm         0.47%       9.290ms        16.80%     335.180ms     957.657us     145.604ms         7.38%     310.082ms     885.948us           350  \n_ZN2at6native53_GLOBAL__N__87a90936_20_layer_norm_ke...         0.00%       0.000us         0.00%       0.000us       0.000us     145.604ms         7.38%     145.604ms     416.012us           350  \n                                             aten::gelu         0.14%       2.723ms         0.24%       4.791ms      28.520us     144.244ms         7.31%     144.244ms     858.595us           168  \n_ZN2at6native29vectorized_elementwise_kernelILi4EZZZ...         0.00%       0.000us         0.00%       0.000us       0.000us     144.244ms         7.31%     144.244ms     858.595us           168  \n_ZN2at6native29vectorized_elementwise_kernelILi4EZNS...         0.00%       0.000us         0.00%       0.000us       0.000us     115.677ms         5.86%     115.677ms     141.070us           820  \n                     aten::_efficient_attention_forward         0.19%       3.840ms         1.04%      20.840ms     124.048us     108.234ms         5.49%     108.880ms     648.093us           168  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 1.995s\nSelf CUDA time total: 1.973s\n",
+    "trace": "C:\\Users\\niaib\\luad_work\\bench\\traces\\sampling_dit.json",
+    "model": "dit",
+    "solver": "heun",
+    "steps": 4,
+    "batch": 64,
+    "cfg": 1.5,
+    "dtype": "bf16"
+  },
+  "gan": {
+    "time_basis": "device (self)",
+    "per_step_ms_basis": "tiempo / 3 pasos activos",
+    "top": [
+      {
+        "name": "aten::native_batch_norm",
+        "calls": 21,
+        "self_time_ms": 140.471,
+        "pct": 15.25
+      },
+      {
+        "name": "_ZN2at6native47batch_norm_transform_input_channels_last_kernelIN3c108BFloat16EfS3_Li4EEEvPKT_S6_PKT0_S9_PKT1_SC_PS4_iib",
+        "calls": 18,
+        "self_time_ms": 140.434,
+        "pct": 15.25
+      },
+      {
+        "name": "aten::cudnn_convolution",
+        "calls": 39,
+        "self_time_ms": 123.055,
+        "pct": 13.36
+      },
+      {
+        "name": "_ZN17cutlass__5x_cudnn6KernelI73cutlass_tensorop_bf16_s16816fprop_optimized_bf16_128x128_32x3_nhwc_align8EEvNT_6ParamsE",
+        "calls": 12,
+        "self_time_ms": 66.129,
+        "pct": 7.18
+      },
+      {
+        "name": "aten::upsample_nearest2d",
+        "calls": 36,
+        "self_time_ms": 65.362,
+        "pct": 7.1
+      },
+      {
+        "name": "_ZN2at6native53_GLOBAL__N__84f135fe_20_UpSampleNearest2d_cu_18a27b3d33upsample_nearest2d_nhwc_out_frameIfXadL_ZNS0_37nearest_neighbor_compute_source_indexEfiiEEEEvPKT_PS3_yyyyyffy",
+        "calls": 18,
+        "self_time_ms": 65.362,
+        "pct": 7.1
+      },
+      {
+        "name": "aten::copy_",
+        "calls": 219,
+        "self_time_ms": 63.852,
+        "pct": 6.93
+      },
+      {
+        "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_25bfloat16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+        "calls": 174,
+        "self_time_ms": 57.383,
+        "pct": 6.23
+      },
+      {
+        "name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_execute_kernel__5x_cudnn",
+        "calls": 3,
+        "self_time_ms": 44.435,
+        "pct": 4.83
+      },
+      {
+        "name": "aten::mul",
+        "calls": 60,
+        "self_time_ms": 37.773,
+        "pct": 4.1
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c108BFloat16ES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+        "calls": 48,
+        "self_time_ms": 37.768,
+        "pct": 4.1
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_15CUDAFunctor_addIN3c108BFloat16EEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+        "calls": 21,
+        "self_time_ms": 17.806,
+        "pct": 1.93
+      },
+      {
+        "name": "aten::add",
+        "calls": 39,
+        "self_time_ms": 17.384,
+        "pct": 1.89
+      },
+      {
+        "name": "aten::sigmoid",
+        "calls": 39,
+        "self_time_ms": 8.855,
+        "pct": 0.96
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_19sigmoid_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE2_clEvEUlN3c108BFloat16EE_EEvS4_RKT_EUliE_EEviT1_",
+        "calls": 21,
+        "self_time_ms": 8.847,
+        "pct": 0.96
+      }
+    ],
+    "table": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us        1.393s       100.82%        1.393s     464.231ms             3  \n                                aten::native_batch_norm         0.02%     322.300us         0.08%       1.077ms      51.281us     421.412ms        30.51%     421.434ms      20.068ms            21  \n_ZN2at6native47batch_norm_transform_input_channels_l...         0.00%       0.000us         0.00%       0.000us       0.000us     421.302ms        30.50%     421.302ms      23.406ms            18  \n                                aten::cudnn_convolution         0.06%     857.100us         0.09%       1.298ms      33.277us     369.165ms        26.72%     369.165ms       9.466ms            39  \n_ZN17cutlass__5x_cudnn6KernelI73cutlass_tensorop_bf1...         0.00%       0.000us         0.00%       0.000us       0.000us     198.386ms        14.36%     198.386ms      16.532ms            12  \n                               aten::upsample_nearest2d         0.01%     185.100us         0.06%     808.900us      22.469us     196.086ms        14.20%     409.639ms      11.379ms            36  \n_ZN2at6native53_GLOBAL__N__84f135fe_20_UpSampleNeare...         0.00%       0.000us         0.00%       0.000us       0.000us     196.086ms        14.20%     196.086ms      10.894ms            18  \n                                            aten::copy_         0.06%     835.100us         0.17%       2.407ms      10.989us     191.555ms        13.87%     191.555ms     874.681us           219  \n_ZN2at6native29vectorized_elementwise_kernelILi4EZNS...         0.00%       0.000us         0.00%       0.000us       0.000us     172.149ms        12.46%     172.149ms     989.363us           174  \nsm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_n...         0.00%       0.000us         0.00%       0.000us       0.000us     133.305ms         9.65%     133.305ms      44.435ms             3  \n                                              aten::mul         0.03%     443.500us         0.05%     766.300us      12.772us     113.318ms         8.20%     113.318ms       1.889ms            60  \n_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us     113.304ms         8.20%     113.304ms       2.361ms            48  \n_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us      53.417ms         3.87%      53.417ms       2.544ms            21  \n                                              aten::add         0.02%     308.800us         0.04%     512.600us      13.144us      52.151ms         3.78%      52.151ms       1.337ms            39  \n                                          aten::sigmoid         0.02%     273.600us         0.04%     493.100us      12.644us      26.565ms         1.92%      26.565ms     681.155us            39  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 1.394s\nSelf CUDA time total: 1.381s\n",
+    "trace": "C:\\Users\\niaib\\luad_work\\bench\\traces\\sampling_gan.json",
+    "model": "gan",
+    "batch": 128,
+    "dtype": "bf16"
+  }
+}

@@ -1,0 +1,61 @@
+{
+ "type": "bench_clocks",
+ "source": "C:/Users/niaib/luad_work/logs/bench/gpu_clocks.csv",
+ "overall": {
+  "samples": 10922,
+  "samples_busy": 4486,
+  "sm_clock_median_mhz": 2490.0,
+  "sm_clock_p10_mhz": 2265.0,
+  "sm_clock_max_mhz": 3105.0,
+  "power_median_w": 79.705,
+  "temp_median_c": 68.0,
+  "throttle_reason_bitmask_counts": {
+   "0x0000000000000001": 279,
+   "0x0000000000000000": 873,
+   "0x0000000000000004": 3292,
+   "0x0000000000000024": 42
+  },
+  "mfu_correction_factor": 1.2469879518072289,
+  "note": "MFU al reloj medido = MFU (vs pico a reloj m\u00e1x.) \u00d7 mfu_correction_factor. Bitmask de throttling seg\u00fan NVML (0x1 idle, 0x4 SW power cap, 0x20 SW thermal, ...)."
+ },
+ "per_bench": {
+  "bench_train_step": {
+   "start": "2026-11-22T18:05:54",
+   "end": "2026-11-22T18:45:24",
+   "samples": 4649,
+   "samples_busy": 1396,
+   "sm_clock_median_mhz": 2595.0,
+   "sm_clock_p10_mhz": 2250.0,
+   "sm_clock_max_mhz": 3105.0,
+   "power_median_w": 60.75,
+   "temp_median_c": 61.0,
+   "throttle_reason_bitmask_counts": {
+    "0x0000000000000001": 87,
+    "0x0000000000000000": 708,
+    "0x0000000000000004": 577,
+    "0x0000000000000024": 24
+   },
+   "mfu_correction_factor": 1.1965317919075145,
+   "note": "MFU al reloj medido = MFU (vs pico a reloj m\u00e1x.) \u00d7 mfu_correction_factor. Bitmask de throttling seg\u00fan NVML (0x1 idle, 0x4 SW power cap, 0x20 SW thermal, ...)."
+  },
+  "bench_sampling": {
+   "start": "2026-11-22T18:45:24",
+   "end": "2026-11-22T19:38:34",
+   "samples": 6275,
+   "samples_busy": 3090,
+   "sm_clock_median_mhz": 2475.0,
+   "sm_clock_p10_mhz": 2265.0,
+   "sm_clock_max_mhz": 3105.0,
+   "power_median_w": 79.83,
+   "temp_median_c": 69.0,
+   "throttle_reason_bitmask_counts": {
+    "0x0000000000000001": 192,
+    "0x0000000000000000": 165,
+    "0x0000000000000004": 2715,
+    "0x0000000000000024": 18
+   },
+   "mfu_correction_factor": 1.2545454545454546,
+   "note": "MFU al reloj medido = MFU (vs pico a reloj m\u00e1x.) \u00d7 mfu_correction_factor. Bitmask de throttling seg\u00fan NVML (0x1 idle, 0x4 SW power cap, 0x20 SW thermal, ...)."
+  }
+ }
+}

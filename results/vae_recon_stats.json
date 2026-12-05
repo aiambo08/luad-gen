@@ -1,0 +1,81 @@
+{
+ "type": "vae_recon",
+ "vae": "stabilityai/sd-vae-ft-ema",
+ "device": "cuda",
+ "splits": {
+  "test": {
+   "split": "test",
+   "n": 2154,
+   "n_per_class_cap": null,
+   "out_dir": "C:\\Users\\niaib\\luad_work\\samples\\vae_recon_test",
+   "seconds_encode_decode": 125.19362639999235,
+   "img_per_s": 17.205348722130566,
+   "psnr_mean": 24.382347106933594,
+   "mse_mean": 257.8183898925781,
+   "per_class": {
+    "lepidic": {
+     "n": 539,
+     "psnr_mean": 24.94225311279297
+    },
+    "acinar": {
+     "n": 419,
+     "psnr_mean": 24.40941047668457
+    },
+    "papillary": {
+     "n": 382,
+     "psnr_mean": 24.429519653320312
+    },
+    "micropapillary": {
+     "n": 92,
+     "psnr_mean": 25.15369415283203
+    },
+    "solid": {
+     "n": 542,
+     "psnr_mean": 23.52771759033203
+    },
+    "cribriform": {
+     "n": 180,
+     "psnr_mean": 24.721776962280273
+    }
+   },
+   "source_indices_sha": "6f84f8d6ae6971cd"
+  },
+  "val": {
+   "split": "val",
+   "n": 1052,
+   "n_per_class_cap": 200,
+   "out_dir": "C:\\Users\\niaib\\luad_work\\samples\\vae_recon_val",
+   "seconds_encode_decode": 61.64788139999655,
+   "img_per_s": 17.064657796984065,
+   "psnr_mean": 25.01607894897461,
+   "mse_mean": 223.03350830078125,
+   "per_class": {
+    "lepidic": {
+     "n": 200,
+     "psnr_mean": 27.254806518554688
+    },
+    "acinar": {
+     "n": 200,
+     "psnr_mean": 24.58383560180664
+    },
+    "papillary": {
+     "n": 200,
+     "psnr_mean": 24.1861572265625
+    },
+    "micropapillary": {
+     "n": 92,
+     "psnr_mean": 25.804027557373047
+    },
+    "solid": {
+     "n": 200,
+     "psnr_mean": 23.835752487182617
+    },
+    "cribriform": {
+     "n": 160,
+     "psnr_mean": 24.817716598510742
+    }
+   },
+   "source_indices_sha": "0eb05af2c262e2cb"
+  }
+ }
+}

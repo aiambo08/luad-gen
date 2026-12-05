@@ -1,0 +1,53 @@
+{
+ "type": "ag_regression_logf",
+ "fractions_real": {
+  "flow_v2_slide": 1.0,
+  "flow_v2_slide_f50": 0.485,
+  "flow_v2_slide_f25": 0.225,
+  "flow_v2_slide_f10": 0.096
+ },
+ "delta_ag_per_seed": {
+  "flow_v2_slide": [
+   0.06398582349127035,
+   0.06488212710749375,
+   0.07777133330741426
+  ],
+  "flow_v2_slide_f50": [
+   0.0877073938286771,
+   0.0893282309709339,
+   0.10611068549177882
+  ],
+  "flow_v2_slide_f25": [
+   0.15868064983502383,
+   0.16327590615044507,
+   0.15316204285820567
+  ],
+  "flow_v2_slide_f10": [
+   0.20362503877920235,
+   0.20583741208856954,
+   0.21004376607924535
+  ]
+ },
+ "pooled_seeds": {
+  "intercept": 0.06220884855804464,
+  "slope_per_log_f": -0.061268201042543026,
+  "se": 0.003384334831226659,
+  "t": -18.103469100407022,
+  "p_two_sided": 5.670802409427096e-09,
+  "r2": 0.9703910390454411,
+  "n": 12
+ },
+ "means_only": {
+  "slope": -0.06126820104254303,
+  "intercept": 0.06220884855804461,
+  "r2": 0.9814791511366282,
+  "p_two_sided": 0.009303703884672719,
+  "n": 4
+ },
+ "slope_bootstrap_seeds_ci95": [
+  -0.0642541180595594,
+  -0.05793757335363323
+ ],
+ "monotone_H2": true,
+ "note": "\u0394_AG = 1 \u2212 FID(ii)/FID(i), FID intra Inception (5 oficiales), test, 3 semillas \u00d7 200/clase. Pendiente negativa = m\u00e1s beneficio con menos datos. \u0394 por duplicar datos = slope\u00b7ln2."
+}

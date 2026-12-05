@@ -1,0 +1,67 @@
+{
+  "baseline_macro_f1": 0.5307580635368948,
+  "n_boot": 2000,
+  "seed": 1234,
+  "n_groups": 8,
+  "n_patches": 2430,
+  "arms": {
+    "flow_v2_slide_f25_f25_s5": {
+      "n_seeds": 5,
+      "macro_f1": 0.5286318099782867,
+      "delta_macro_f1": -0.002126253558608071,
+      "delta_macro_f1_ci": [
+        -0.021109224274639907,
+        0.019395718812095338
+      ],
+      "p_macro_f1": 0.9865067466266867,
+      "delta_recall_focus": -0.014285714285714346,
+      "delta_recall_focus_ci": [
+        -0.03913043478260869,
+        0.007058823529411673
+      ],
+      "p_recall_focus": 0.673336668334167,
+      "p_macro_f1_holm": 0.9865067466266867,
+      "significant_holm": false
+    },
+    "flow_v2_slide_f25_f25_s5_r1": {
+      "n_seeds": 5,
+      "macro_f1": 0.5105126585320889,
+      "delta_macro_f1": -0.020245405004805872,
+      "delta_macro_f1_ci": [
+        -0.043343555620252834,
+        0.0009038361309451229
+      ],
+      "p_macro_f1": 0.06496751624187906,
+      "delta_recall_focus": 0.08095238095238094,
+      "delta_recall_focus_ci": [
+        0.040000000000000036,
+        0.11550387596899203
+      ],
+      "p_recall_focus": 0.03301650825412707,
+      "p_macro_f1_holm": 0.12993503248375812,
+      "significant_holm": false
+    },
+    "flow_v2_slide_f25_s5_r1": {
+      "n_seeds": 5,
+      "macro_f1": 0.6607732876403671,
+      "delta_macro_f1": 0.13001522410347233,
+      "delta_macro_f1_ci": [
+        0.006308750340415917,
+        0.2879061545635258
+      ],
+      "p_macro_f1": 0.03798100949525238,
+      "delta_recall_focus": 0.16666666666666657,
+      "delta_recall_focus_ci": [
+        -0.2164705882352942,
+        0.6000000000000001
+      ],
+      "p_recall_focus": 0.5652826413206603,
+      "p_macro_f1_holm": 0.11394302848575713,
+      "significant_holm": false
+    }
+  },
+  "baseline_file": "results\\slide\\downstream_preds\\real_baseline_resnet18_f25_s5.npz",
+  "metric": "macro-F1 (5 oficiales), media de semillas",
+  "focus_class": "micropapillary",
+  "group_key": "slide"
+}

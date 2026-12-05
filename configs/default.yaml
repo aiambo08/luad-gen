@@ -1,0 +1,71 @@
+# Configuración global LUAD-Gen. Todas las rutas pesadas viven fuera de OneDrive.
+seed: 1234
+
+paths:
+  raw_images: "../LUAD/anorakGradingData/10016027/trainset/image"
+  raw_masks: "../LUAD/anorakGradingData/10016027/trainset/mask"
+  work: "C:/Users/niaib/luad_work"
+  cache: "C:/Users/niaib/luad_work/cache"
+  ckpt: "C:/Users/niaib/luad_work/ckpt"
+  logs: "C:/Users/niaib/luad_work/logs"
+  results: "results"
+  gallery: "gallery"
+
+# Índices de clase del MODELO (orden fijo; las 5 oficiales primero).
+classes: [lepidic, acinar, papillary, micropapillary, solid, cribriform]
+official_classes: [lepidic, acinar, papillary, micropapillary, solid]
+
+# Mapeo valor-de-máscara ANORAK -> patrón. VERIFICADO (tabla oficial Zenodo 10.5281/zenodo.10016027,
+# código del repo, paleta figshare e inspección visual; ver docs/research_notes.md §0.1).
+# OJO: el orden de columnas de fig5b_*.txt NO es el orden de índices.
+mask_label_map:
+  0: background
+  1: cribriform
+  2: micropapillary
+  3: solid
+  4: papillary
+  5: acinar
+  6: lepidic
+
+data:
+  patch_size: 256        # tamaño de SALIDA (a target_mpp)
+  native_window: 281     # ventana nativa a 0.456 µm/px -> resize a 256 (= 128 µm a 0.5 µm/px)
+  stride: 140            # paso en px NATIVOS (50 % solape)
+  per_class_stride: {micropapillary: 70}   # clase limitante (~365 parches a stride 140)
+  # Pureza (redefinida, ver research_notes §0.3): las anotaciones solo trazan epitelio tumoral,
+  # estroma/luces/aire quedan en 0. Se exige:
+  #   dominancia = px_k / px_anotados(1..6) >= min_purity   (sin contaminación de otro patrón)
+  #   cobertura  = px_anotados / px_ventana  >= min_coverage
+  min_purity: 0.90
+  per_class_min_purity: {}
+  min_coverage: 0.40
+  per_class_min_coverage: {}
+  min_tissue: 0.60       # fracción de tejido (no blanco) del parche
+  # micropapilar: penachos flotando en espacios alveolares; lepídico: crecimiento sobre paredes
+  # alveolares intactas (mucho aire). Con 0.6 se perdía el 37 % de lepídico (sesgo a lepídico colapsado).
+  per_class_min_tissue: {micropapillary: 0.40, lepidic: 0.40}
+  min_blur_var: 30.0     # varianza Laplaciana mínima (desenfoque)
+  tissue: {sat_thresh_min: 8, sat_thresh_max: 25}   # umbral S = clip(Otsu(S), min, max)
+  num_workers: null      # null -> os.cpu_count()
+  source_mpp: 0.456      # VERIFICADO: TRACERx ×40 (0.228 µm/px) reducido ×2 -> ×20
+  target_mpp: 0.5
+  # Split agrupado por DaNNN. ATENCIÓN: DaNNN es el índice de tile dentro de una WSI (proxy),
+  # NO un ID de paciente (49 pacientes TRACERx, ID no disponible) -> limitación declarada en el informe.
+  split: {train: 0.70, val: 0.15, test: 0.15}
+  split_alpha: 0.5       # estratificación: peso parches (1.0) vs nº de casos (0.0) por clase
+  max_patches_per_case_class: 400   # evita que un caso domine una clase
+  max_patches_per_class: {solid: 4000}   # tope por clase (water-filling entre Da: conserva diversidad)
+  # Dedup perceptual (dHash 16x16 = 256 bits; no relacionados ~128 +- 8):
+  #  crops con Hamming <= crop_hamming -> mismo grupo de split; parches de val/test a
+  #  Hamming <= patch_hamming de otro split -> eliminados.
+  dedup: {crop_hamming: 24, patch_hamming: 24, drop_cross_split: true}
+
+latent:
+  vae: "stabilityai/sd-vae-ft-ema"
+  scale: 0.18215
+  dihedral_aug: true     # precomputa 8 transformaciones (rot90 x flip) en latente
+
+eval:
+  n_per_class: 200
+  prdc_k: 5
+  feature_extractor: inception   # inception (FID/PRDC/DCR) + dominio opcional

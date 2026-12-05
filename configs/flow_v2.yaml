@@ -1,0 +1,64 @@
+# FM-UNet v2 (Etapa 2, PRE-REGISTRADO 23/11/2026 antes de entrenar; ver docs/STATUS.md "Etapa 2").
+# MISMA UNet (75.4M), objetivo, datos, batch, lr y presupuesto (150 min) que flow.yaml.
+# Cambios respecto a v1 (prioridad 6 del informe): lr WSD por tiempo (1-sqrt, último 20 %), torch.compile,
+# EMAs 0.999 / 0.9995 / 0.9999 (elegida en VAL) y guías de autoguidance al 6.25 / 12.5 / 25 % (EMA 0.999).
+# (logit-normal ya estaba en v1.)
+base: configs/default.yaml
+
+latent:
+  normalize: true
+
+model:
+  kind: flow
+  name: flow_v2
+  net:
+    type: unet
+    block_out_channels: [128, 256, 256, 512]
+    layers_per_block: 2
+    down_block_types: [DownBlock2D, AttnDownBlock2D, AttnDownBlock2D, AttnDownBlock2D]
+    up_block_types: [AttnUpBlock2D, AttnUpBlock2D, AttnUpBlock2D, UpBlock2D]
+    attention_head_dim: 64
+    dropout: 0.0
+  objective:
+    t_sampling: logit_normal
+    ln_mean: 0.0
+    ln_std: 1.0
+  sampler:
+    solver: dpm++
+    steps: 10
+    shift: 1.0
+    cfg: 1.0
+    batch: 64
+    decode_batch: 16
+
+train:
+  split: train
+  batch_size: 64
+  grad_accum: 2
+  lr: 1.0e-4
+  lr_schedule: wsd
+  wsd_decay_frac: 0.2
+  wsd_min_ratio: 0.0
+  wsd_shape: 1-sqrt
+  warmup_steps: 1000
+  weight_decay: 0.0
+  betas: [0.9, 0.999]
+  grad_clip: 1.0
+  ema_decay: 0.9995
+  ema_extra_decays: [0.999, 0.9999]
+  ema_warmup: true
+  guide_snapshots:
+    fractions: [0.0625, 0.125, 0.25]
+    ema: 0.999
+  label_dropout: 0.1
+  class_power: 0.5
+  latents_on_gpu: auto
+  max_latent_gpu_gb: 2.0
+  amp: bf16
+  channels_last: true
+  compile: true
+  max_steps: 1000000
+  log_every: 100
+  ckpt_every: 5000
+  preview_every: 5000
+  preview_per_class: 8

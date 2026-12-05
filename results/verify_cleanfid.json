@@ -1,0 +1,23 @@
+{
+ "source": "real test patches",
+ "n_per_set": 300,
+ "fid_cleanfid_compute_fid_folder_raw": 63.717316006394014,
+ "cleanfid_folder_listed_files_for_n": [
+  600,
+  300
+ ],
+ "fid_cleanfid_files": 63.81511127110082,
+ "fid_ours_in_memory": 63.81441927401352,
+ "abs_diff": 0.0006919970873013881,
+ "feat_maxabs_diff_array_vs_cleanfid": 0.00400543212890625,
+ "feat_maxabs_diff_png_vs_cleanfid": 0.0034694671630859375,
+ "feat_scale_mean_abs": 0.3185606300830841,
+ "seconds_cleanfid": 45.84527689999959,
+ "seconds_ours": 4.1028831000003265,
+ "passed": true,
+ "bench_inception_img_per_s": 362.40432072928274,
+ "bench_n": 1000,
+ "cpu_resize_single_thread_img_per_s": 253.44732718201337,
+ "gpu_forward_only_img_per_s": 447.3426949225288,
+ "vram_peak_gb": 1.7375744
+}

@@ -1,0 +1,103 @@
+{
+  "baseline_macro_f1": 0.6762388310499686,
+  "n_boot": 2000,
+  "seed": 1234,
+  "n_groups": 8,
+  "n_patches": 2430,
+  "arms": {
+    "flow_v2_slide_s5_r0.5": {
+      "n_seeds": 5,
+      "macro_f1": 0.6615513416911918,
+      "delta_macro_f1": -0.01468748935877684,
+      "delta_macro_f1_ci": [
+        -0.028472895095263257,
+        0.009238819504601037
+      ],
+      "p_macro_f1": 0.2108945527236382,
+      "delta_recall_focus": -0.011904761904761862,
+      "delta_recall_focus_ci": [
+        -0.068235294117647,
+        0.047008547008547064
+      ],
+      "p_recall_focus": 0.8754377188594297,
+      "p_macro_f1_holm": 0.623688155922039,
+      "significant_holm": false
+    },
+    "flow_v2_slide_s5_r1": {
+      "n_seeds": 5,
+      "macro_f1": 0.6847757353693696,
+      "delta_macro_f1": 0.008536904319401017,
+      "delta_macro_f1_ci": [
+        -0.0028579956025888446,
+        0.01962765584466622
+      ],
+      "p_macro_f1": 0.12293853073463268,
+      "delta_recall_focus": 0.03809523809523807,
+      "delta_recall_focus_ci": [
+        -1.1102230246251565e-16,
+        0.08347826086956533
+      ],
+      "p_recall_focus": 0.6023011505752877,
+      "p_macro_f1_holm": 0.6146926536731634,
+      "significant_holm": false
+    },
+    "flow_v2_slide_s5_r2": {
+      "n_seeds": 5,
+      "macro_f1": 0.6623508502746385,
+      "delta_macro_f1": -0.013887980775330155,
+      "delta_macro_f1_ci": [
+        -0.031244769339303778,
+        0.004712216019898871
+      ],
+      "p_macro_f1": 0.15592203898050974,
+      "delta_recall_focus": 0.010714285714285676,
+      "delta_recall_focus_ci": [
+        -0.03058823529411764,
+        0.054782608695652324
+      ],
+      "p_recall_focus": 0.7373686843421711,
+      "p_macro_f1_holm": 0.623688155922039,
+      "significant_holm": false
+    },
+    "flow_v2_slide_s5": {
+      "n_seeds": 5,
+      "macro_f1": 0.6527706913228196,
+      "delta_macro_f1": -0.023468139727149007,
+      "delta_macro_f1_ci": [
+        -0.04553732664286239,
+        0.011954855913765383
+      ],
+      "p_macro_f1": 0.17891054472763618,
+      "delta_recall_focus": -0.12976190476190474,
+      "delta_recall_focus_ci": [
+        -0.1529411764705882,
+        0.0
+      ],
+      "p_recall_focus": 0.18809404702351176,
+      "p_macro_f1_holm": 0.623688155922039,
+      "significant_holm": false
+    },
+    "flow_v2_slide_s5_r1_synonly": {
+      "n_seeds": 5,
+      "macro_f1": 0.6551101339490262,
+      "delta_macro_f1": -0.02112869710094245,
+      "delta_macro_f1_ci": [
+        -0.0710033053691808,
+        0.006943036503042899
+      ],
+      "p_macro_f1": 0.1729135432283858,
+      "delta_recall_focus": 0.07857142857142863,
+      "delta_recall_focus_ci": [
+        0.039999999999999925,
+        0.09145299145299146
+      ],
+      "p_recall_focus": 0.03301650825412707,
+      "p_macro_f1_holm": 0.623688155922039,
+      "significant_holm": false
+    }
+  },
+  "baseline_file": "results\\slide\\downstream_preds\\real_baseline_resnet18_s5.npz",
+  "metric": "macro-F1 (5 oficiales), media de semillas",
+  "focus_class": "micropapillary",
+  "group_key": "slide"
+}

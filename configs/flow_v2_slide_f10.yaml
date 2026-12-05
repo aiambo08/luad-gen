@@ -1,0 +1,26 @@
+# Etapa 4, línea 2 (PRE-REGISTRADO 27/11/2026, docs/PLAN_ETAPA4.md): flow_v2_slide (receta flow_v2, 150 min:
+# "menos datos, mismo cómputo") sobre el subconjunto anidado del 10 % del train por láminas
+# (splits_subsets.json, semilla 1234). Además de los datos, solo cambia la normalización por canal del latente,
+# que se estima con el propio subconjunto.
+base: configs/flow_v2_slide.yaml
+
+data:
+  subset: 0.10
+
+model:
+  name: flow_v2_slide_f10
+
+# Enmienda 2 (05/12/2026, ANTES de entrenar; docs/PLAN_ETAPA4.md): parada temprana por VALIDACIÓN contra el
+# sobreajuste/memorización y para no gastar GPU sin mejora (src/luadgen/models/val_early_stop.py).
+train:
+  early_stop:
+    enabled: true
+    every_minutes: 12.5     # 12 evaluaciones en 150 min (tiempo de evaluación fuera del presupuesto)
+    n_per_class: 200        # val, EMA principal, dpm++ 10 pasos sin guía, semilla 2000 (pareado)
+    patience: 3             # 37.5 min sin mejora ≥ 1 % del FID intra 5 oficiales (Inception, val)
+    min_rel_improve: 0.01
+    min_frac: 0.25          # nunca antes de 37.5 min (ya guardados los guías de autoguidance)
+    recall_margin: 0.10     # anti-colapso
+    memo_abs: 0.10          # anti-memorización: frac. DCR < p5(val→train del subconjunto) ≤ max(0.10, mín+0.05)
+    memo_margin: 0.05
+    cooldown_frac: 0.25     # al disparar: enfriamiento WSD 1-sqrt de 0.25×(min hasta ahora) (= 20 % del total) y fin

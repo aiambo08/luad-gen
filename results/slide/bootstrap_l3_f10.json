@@ -1,0 +1,67 @@
+{
+  "baseline_macro_f1": 0.35699413156352683,
+  "n_boot": 2000,
+  "seed": 1234,
+  "n_groups": 8,
+  "n_patches": 2430,
+  "arms": {
+    "flow_v2_slide_f10_f10_s5": {
+      "n_seeds": 5,
+      "macro_f1": 0.34841356303806914,
+      "delta_macro_f1": -0.008580568525457688,
+      "delta_macro_f1_ci": [
+        -0.03795519156096126,
+        0.0066728345768895135
+      ],
+      "p_macro_f1": 0.21889055472263869,
+      "delta_recall_focus": -0.01428571428571429,
+      "delta_recall_focus_ci": [
+        -0.03529411764705883,
+        0.09
+      ],
+      "p_recall_focus": 0.6763381690845423,
+      "p_macro_f1_holm": 0.43778110944527737,
+      "significant_holm": false
+    },
+    "flow_v2_slide_f10_f10_s5_r1": {
+      "n_seeds": 5,
+      "macro_f1": 0.34914128106506326,
+      "delta_macro_f1": -0.00785285049846357,
+      "delta_macro_f1_ci": [
+        -0.0382297284005409,
+        0.015610375745787834
+      ],
+      "p_macro_f1": 0.3378310844577711,
+      "delta_recall_focus": -0.009523809523809525,
+      "delta_recall_focus_ci": [
+        -0.03058823529411765,
+        0.15
+      ],
+      "p_recall_focus": 0.7243621810905453,
+      "p_macro_f1_holm": 0.43778110944527737,
+      "significant_holm": false
+    },
+    "flow_v2_slide_f10_s5_r1": {
+      "n_seeds": 5,
+      "macro_f1": 0.574591597146805,
+      "delta_macro_f1": 0.21759746558327814,
+      "delta_macro_f1_ci": [
+        0.10502088047579365,
+        0.3256579271150362
+      ],
+      "p_macro_f1": 0.0009995002498750624,
+      "delta_recall_focus": 0.2488095238095238,
+      "delta_recall_focus_ci": [
+        0.1242603550295858,
+        0.5999999999999999
+      ],
+      "p_recall_focus": 0.0010005002501250625,
+      "p_macro_f1_holm": 0.0029985007496251873,
+      "significant_holm": true
+    }
+  },
+  "baseline_file": "results\\slide\\downstream_preds\\real_baseline_resnet18_f10_s5.npz",
+  "metric": "macro-F1 (5 oficiales), media de semillas",
+  "focus_class": "micropapillary",
+  "group_key": "slide"
+}

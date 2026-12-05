@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+*.npy
+*.npz
+*.safetensors
+*.pt
+*.ckpt
+runs/
+gallery/**/*.png
+!gallery/preview_*.png
+*.bin
+*.pth
+*.onnx
+*.log
+.env
+samples/
+
+# Contiene tejido real de ANORAK: no publicar (ver docs/security_review.md)
+report/figures/data_preview*.png
+
+# Temporales de LaTeX (el PDF sí se versiona)
+report/*.aux
+report/*.blg
+report/*.out
+report/*.synctex.gz

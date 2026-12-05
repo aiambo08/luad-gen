@@ -1,0 +1,2963 @@
+{
+ "type": "selection",
+ "model": "flow",
+ "name": "flow_v2",
+ "ckpt": "C:/Users/niaib/luad_work/ckpt/flow_v2",
+ "real_split": "val",
+ "protocol": {
+  "n_per_class": 100,
+  "seed": 1000,
+  "feature_extractor": "inception (clean-fid)",
+  "prdc_k": 5,
+  "prdc_repeats": 3,
+  "grid": "staged v6.1: A solver x steps (cfg 1.5) -> B cfg x sigma-interval -> C CADS ; v2: E EMA length (before A) ; v2: D autoguidance guide x w (after C)",
+  "weight_variants": [
+   "ema",
+   "ema_0.999",
+   "ema_0.9999"
+  ],
+  "guides": [
+   "guide_f0.0625",
+   "guide_f0.125",
+   "guide_f0.25"
+  ],
+  "criterion": "min mean FID intra (5 oficiales) vs val; s.a. recall_global >= max_grid_recall - 0.1; empate (<= 2% del mejor) -> menor n\u00ba de evaluaciones de red por imagen (contadas)",
+  "note": "FID con n=100/clase sesgado al alza; solo v\u00e1lido para ORDENAR configuraciones"
+ },
+ "stages": {
+  "E_winner": "ema_0.9999",
+  "A_winner": {
+   "stage": "E",
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.0
+  },
+  "AB_winner": {
+   "stage": "E",
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.0
+  },
+  "ABC_winner": {
+   "stage": "E",
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.0
+  }
+ },
+ "grid": [
+  {
+   "idx": 0,
+   "stage": "E",
+   "weights": "ema",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.0,
+   "net_evals_per_img": 10,
+   "fid_intra_official": 97.4992382488941,
+   "fid_intra_all": 98.46021560829992,
+   "fid_global": 51.25390548394694,
+   "precision_global": 0.668888888888889,
+   "recall_global": 0.48333333333333334,
+   "density_global": 0.4852222222222222,
+   "coverage_global": 0.6677777777777777,
+   "per_class": {
+    "lepidic": {
+     "fid": 92.80670217519318,
+     "precision": 0.7933333333333333,
+     "recall": 0.5499999999999999,
+     "density": 0.6606666666666666,
+     "coverage": 0.7733333333333334,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 100.40827131798957,
+     "precision": 0.82,
+     "recall": 0.42333333333333334,
+     "density": 0.7440000000000001,
+     "coverage": 0.68,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 106.18184058585499,
+     "precision": 0.6233333333333334,
+     "recall": 0.44,
+     "density": 0.31200000000000006,
+     "coverage": 0.5666666666666668,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 111.98559327855912,
+     "precision": 0.39855072463768115,
+     "recall": 0.6050724637681159,
+     "density": 0.16521739130434784,
+     "coverage": 0.36594202898550715,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 76.11378388687362,
+     "precision": 0.7366666666666667,
+     "recall": 0.5933333333333333,
+     "density": 0.5413333333333333,
+     "coverage": 0.77,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 103.26510240532903,
+     "precision": 0.6533333333333333,
+     "recall": 0.53,
+     "density": 0.4713333333333333,
+     "coverage": 0.6033333333333334,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 19.153980798962614,
+   "seconds_generate": 31.325081000002683,
+   "vram_peak_gb": 2.468496322631836,
+   "cond_accuracy": 0.8716666666666667
+  },
+  {
+   "idx": 1,
+   "stage": "E",
+   "weights": "ema_0.999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.0,
+   "net_evals_per_img": 10,
+   "fid_intra_official": 98.15451665755488,
+   "fid_intra_all": 99.17694539680122,
+   "fid_global": 51.87655260847441,
+   "precision_global": 0.6677777777777778,
+   "recall_global": 0.48,
+   "density_global": 0.48388888888888887,
+   "coverage_global": 0.6611111111111111,
+   "per_class": {
+    "lepidic": {
+     "fid": 93.6100087861492,
+     "precision": 0.7999999999999999,
+     "recall": 0.5266666666666667,
+     "density": 0.6760000000000002,
+     "coverage": 0.7866666666666667,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 101.08618422029022,
+     "precision": 0.8133333333333334,
+     "recall": 0.39666666666666667,
+     "density": 0.7360000000000001,
+     "coverage": 0.6666666666666666,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 105.94737676078992,
+     "precision": 0.6366666666666667,
+     "recall": 0.42333333333333334,
+     "density": 0.31933333333333336,
+     "coverage": 0.5666666666666665,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 112.52558560697037,
+     "precision": 0.4094202898550725,
+     "recall": 0.6231884057971014,
+     "density": 0.16739130434782612,
+     "coverage": 0.34782608695652173,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 77.60342791357473,
+     "precision": 0.7433333333333333,
+     "recall": 0.61,
+     "density": 0.5406666666666667,
+     "coverage": 0.77,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 104.28908909303283,
+     "precision": 0.6333333333333333,
+     "recall": 0.49333333333333335,
+     "density": 0.4646666666666666,
+     "coverage": 0.6233333333333334,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 19.24735773876701,
+   "seconds_generate": 31.173110000003362,
+   "vram_peak_gb": 2.7541146278381348,
+   "cond_accuracy": 0.8633333333333333
+  },
+  {
+   "idx": 2,
+   "stage": "E",
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.0,
+   "net_evals_per_img": 10,
+   "fid_intra_official": 97.17571252267508,
+   "fid_intra_all": 98.15234399782037,
+   "fid_global": 51.09760772604264,
+   "precision_global": 0.6627777777777778,
+   "recall_global": 0.48888888888888893,
+   "density_global": 0.48166666666666674,
+   "coverage_global": 0.6683333333333333,
+   "per_class": {
+    "lepidic": {
+     "fid": 92.77652416561142,
+     "precision": 0.7866666666666667,
+     "recall": 0.5466666666666667,
+     "density": 0.6633333333333333,
+     "coverage": 0.7866666666666666,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 100.20569091413421,
+     "precision": 0.8233333333333333,
+     "recall": 0.4200000000000001,
+     "density": 0.7386666666666667,
+     "coverage": 0.6966666666666667,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 106.22896736564576,
+     "precision": 0.61,
+     "recall": 0.44999999999999996,
+     "density": 0.3046666666666667,
+     "coverage": 0.5533333333333332,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 111.21017222373771,
+     "precision": 0.44202898550724634,
+     "recall": 0.6014492753623188,
+     "density": 0.17608695652173914,
+     "coverage": 0.38768115942028986,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 75.45720794424636,
+     "precision": 0.7366666666666667,
+     "recall": 0.6233333333333334,
+     "density": 0.5333333333333333,
+     "coverage": 0.7833333333333333,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 103.03550137354677,
+     "precision": 0.6433333333333334,
+     "recall": 0.5366666666666667,
+     "density": 0.47000000000000003,
+     "coverage": 0.6066666666666666,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 19.190790999555713,
+   "seconds_generate": 31.264995800011093,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.875
+  },
+  {
+   "idx": 3,
+   "stage": "A",
+   "weights": "ema_0.9999",
+   "solver": "heun",
+   "steps": 10,
+   "cfg": 1.5,
+   "net_evals_per_img": 38,
+   "fid_intra_official": 100.73865163512865,
+   "fid_intra_all": 102.3922974554655,
+   "fid_global": 53.694156685029554,
+   "precision_global": 0.6433333333333334,
+   "recall_global": 0.56,
+   "density_global": 0.47433333333333333,
+   "coverage_global": 0.6377777777777778,
+   "per_class": {
+    "lepidic": {
+     "fid": 81.62890472146978,
+     "precision": 0.8333333333333334,
+     "recall": 0.5866666666666668,
+     "density": 0.8620000000000001,
+     "coverage": 0.7933333333333333,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 106.981467834928,
+     "precision": 0.7999999999999999,
+     "recall": 0.42333333333333334,
+     "density": 0.7126666666666667,
+     "coverage": 0.6133333333333333,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 112.30269471652909,
+     "precision": 0.5633333333333334,
+     "recall": 0.4766666666666666,
+     "density": 0.3213333333333334,
+     "coverage": 0.6133333333333333,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 120.53727440400019,
+     "precision": 0.4057971014492754,
+     "recall": 0.6884057971014492,
+     "density": 0.15507246376811593,
+     "coverage": 0.3115942028985508,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 82.24291649871614,
+     "precision": 0.7333333333333334,
+     "recall": 0.6133333333333333,
+     "density": 0.46799999999999997,
+     "coverage": 0.73,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 110.6605265571497,
+     "precision": 0.6566666666666667,
+     "recall": 0.4066666666666667,
+     "density": 0.40199999999999997,
+     "coverage": 0.53,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 10.898712184371554,
+   "seconds_generate": 55.052375900006155,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.9616666666666667
+  },
+  {
+   "idx": 4,
+   "stage": "A",
+   "weights": "ema_0.9999",
+   "solver": "heun",
+   "steps": 20,
+   "cfg": 1.5,
+   "net_evals_per_img": 78,
+   "fid_intra_official": 101.1364473372709,
+   "fid_intra_all": 102.94240092471193,
+   "fid_global": 54.35032628294698,
+   "precision_global": 0.6549999999999999,
+   "recall_global": 0.5133333333333333,
+   "density_global": 0.46966666666666673,
+   "coverage_global": 0.63,
+   "per_class": {
+    "lepidic": {
+     "fid": 83.2589815434967,
+     "precision": 0.8766666666666666,
+     "recall": 0.5033333333333333,
+     "density": 0.8753333333333333,
+     "coverage": 0.7599999999999999,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 107.5735535010283,
+     "precision": 0.7766666666666667,
+     "recall": 0.4033333333333333,
+     "density": 0.6726666666666667,
+     "coverage": 0.6033333333333334,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 112.21919139690547,
+     "precision": 0.5566666666666666,
+     "recall": 0.4666666666666666,
+     "density": 0.3126666666666667,
+     "coverage": 0.6066666666666667,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 119.64434947612617,
+     "precision": 0.39855072463768115,
+     "recall": 0.6123188405797101,
+     "density": 0.14420289855072466,
+     "coverage": 0.322463768115942,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 82.98616076879787,
+     "precision": 0.7600000000000001,
+     "recall": 0.6,
+     "density": 0.48266666666666663,
+     "coverage": 0.7166666666666667,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 111.97216886191711,
+     "precision": 0.6366666666666667,
+     "recall": 0.3833333333333333,
+     "density": 0.38933333333333336,
+     "coverage": 0.51,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 6.80195189718587,
+   "seconds_generate": 88.2099739999976,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.96
+  },
+  {
+   "idx": 5,
+   "stage": "A",
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.5,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 98.18740054291361,
+   "fid_intra_all": 99.90859282359968,
+   "fid_global": 51.214747985824204,
+   "precision_global": 0.6738888888888889,
+   "recall_global": 0.5027777777777778,
+   "density_global": 0.4976666666666667,
+   "coverage_global": 0.6661111111111111,
+   "per_class": {
+    "lepidic": {
+     "fid": 84.13868809559926,
+     "precision": 0.8233333333333333,
+     "recall": 0.48333333333333334,
+     "density": 0.8186666666666668,
+     "coverage": 0.8033333333333333,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 98.8995755314319,
+     "precision": 0.8633333333333333,
+     "recall": 0.44,
+     "density": 0.7920000000000001,
+     "coverage": 0.6866666666666666,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 113.4091680575406,
+     "precision": 0.58,
+     "recall": 0.39333333333333337,
+     "density": 0.2806666666666667,
+     "coverage": 0.5066666666666667,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 117.52431329463568,
+     "precision": 0.4492753623188406,
+     "recall": 0.6050724637681159,
+     "density": 0.1565217391304348,
+     "coverage": 0.3731884057971014,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 76.96525773536061,
+     "precision": 0.7866666666666666,
+     "recall": 0.6,
+     "density": 0.5746666666666667,
+     "coverage": 0.7799999999999999,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 108.51455422702995,
+     "precision": 0.71,
+     "recall": 0.3833333333333333,
+     "density": 0.43933333333333335,
+     "coverage": 0.5366666666666666,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.055407777387469,
+   "seconds_generate": 39.85278970000218,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.9416666666666667
+  },
+  {
+   "idx": 6,
+   "stage": "A",
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 20,
+   "cfg": 1.5,
+   "net_evals_per_img": 40,
+   "fid_intra_official": 101.0647199370275,
+   "fid_intra_all": 102.88907522123101,
+   "fid_global": 54.616353786465424,
+   "precision_global": 0.6461111111111112,
+   "recall_global": 0.523888888888889,
+   "density_global": 0.45333333333333337,
+   "coverage_global": 0.6211111111111111,
+   "per_class": {
+    "lepidic": {
+     "fid": 82.35783554458939,
+     "precision": 0.84,
+     "recall": 0.54,
+     "density": 0.8860000000000001,
+     "coverage": 0.7533333333333333,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 107.11344349295953,
+     "precision": 0.7866666666666666,
+     "recall": 0.4033333333333333,
+     "density": 0.672,
+     "coverage": 0.62,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 113.47954104937193,
+     "precision": 0.5466666666666666,
+     "recall": 0.42333333333333334,
+     "density": 0.2793333333333334,
+     "coverage": 0.5299999999999999,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 119.28601858820119,
+     "precision": 0.4057971014492754,
+     "recall": 0.6702898550724637,
+     "density": 0.1565217391304348,
+     "coverage": 0.3115942028985508,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 83.08676101001552,
+     "precision": 0.7166666666666667,
+     "recall": 0.6066666666666666,
+     "density": 0.4526666666666667,
+     "coverage": 0.7166666666666668,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 112.01085164224855,
+     "precision": 0.63,
+     "recall": 0.4033333333333333,
+     "density": 0.3706666666666667,
+     "coverage": 0.5,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 10.630654111604793,
+   "seconds_generate": 56.440553300009924,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.9533333333333334
+  },
+  {
+   "idx": 7,
+   "stage": "B",
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.5,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 98.18740054291361,
+   "fid_intra_all": 99.90859282359968,
+   "fid_global": 51.214747985824204,
+   "precision_global": 0.6738888888888889,
+   "recall_global": 0.5027777777777778,
+   "density_global": 0.4976666666666667,
+   "coverage_global": 0.6661111111111111,
+   "per_class": {
+    "lepidic": {
+     "fid": 84.13868809559926,
+     "precision": 0.8233333333333333,
+     "recall": 0.48333333333333334,
+     "density": 0.8186666666666668,
+     "coverage": 0.8033333333333333,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 98.8995755314319,
+     "precision": 0.8633333333333333,
+     "recall": 0.44,
+     "density": 0.7920000000000001,
+     "coverage": 0.6866666666666666,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 113.4091680575406,
+     "precision": 0.58,
+     "recall": 0.39333333333333337,
+     "density": 0.2806666666666667,
+     "coverage": 0.5066666666666667,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 117.52431329463568,
+     "precision": 0.4492753623188406,
+     "recall": 0.6050724637681159,
+     "density": 0.1565217391304348,
+     "coverage": 0.3731884057971014,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 76.96525773536061,
+     "precision": 0.7866666666666666,
+     "recall": 0.6,
+     "density": 0.5746666666666667,
+     "coverage": 0.7799999999999999,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 108.51455422702995,
+     "precision": 0.71,
+     "recall": 0.3833333333333333,
+     "density": 0.43933333333333335,
+     "coverage": 0.5366666666666666,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.055407777387469,
+   "seconds_generate": 39.85278970000218,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.9416666666666667
+  },
+  {
+   "idx": 8,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 2.0,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 100.46991958218489,
+   "fid_intra_all": 102.70468876517741,
+   "fid_global": 51.74398085854665,
+   "precision_global": 0.6711111111111111,
+   "recall_global": 0.5116666666666666,
+   "density_global": 0.4891111111111111,
+   "coverage_global": 0.6444444444444445,
+   "per_class": {
+    "lepidic": {
+     "fid": 81.05015850348485,
+     "precision": 0.85,
+     "recall": 0.5266666666666667,
+     "density": 0.9273333333333333,
+     "coverage": 0.7966666666666665,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 99.58885378501142,
+     "precision": 0.87,
+     "recall": 0.42333333333333334,
+     "density": 0.8186666666666667,
+     "coverage": 0.6833333333333332,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 117.56288407152866,
+     "precision": 0.52,
+     "recall": 0.3233333333333333,
+     "density": 0.278,
+     "coverage": 0.5433333333333333,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 123.05274045290264,
+     "precision": 0.4130434782608696,
+     "recall": 0.5905797101449276,
+     "density": 0.15507246376811593,
+     "coverage": 0.2681159420289855,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 81.09496109799687,
+     "precision": 0.7466666666666667,
+     "recall": 0.5633333333333334,
+     "density": 0.5613333333333334,
+     "coverage": 0.7433333333333333,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 113.87853468013992,
+     "precision": 0.6999999999999998,
+     "recall": 0.3499999999999999,
+     "density": 0.4053333333333334,
+     "coverage": 0.49,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.102448440655314,
+   "seconds_generate": 39.7286574000027,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.9833333333333333
+  },
+  {
+   "idx": 9,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 3.0,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 105.77912809308043,
+   "fid_intra_all": 108.64216407908738,
+   "fid_global": 53.36686668116164,
+   "precision_global": 0.67,
+   "recall_global": 0.5116666666666666,
+   "density_global": 0.48855555555555563,
+   "coverage_global": 0.6333333333333334,
+   "per_class": {
+    "lepidic": {
+     "fid": 85.87371870829142,
+     "precision": 0.8766666666666666,
+     "recall": 0.5266666666666667,
+     "density": 0.944,
+     "coverage": 0.7600000000000001,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 96.68711617552404,
+     "precision": 0.8333333333333334,
+     "recall": 0.37333333333333335,
+     "density": 0.8906666666666667,
+     "coverage": 0.7133333333333334,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 122.39693538280721,
+     "precision": 0.5166666666666667,
+     "recall": 0.29000000000000004,
+     "density": 0.23933333333333331,
+     "coverage": 0.44,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 133.56462827620868,
+     "precision": 0.4601449275362319,
+     "recall": 0.40942028985507245,
+     "density": 0.18260869565217394,
+     "coverage": 0.2753623188405797,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 90.37324192257083,
+     "precision": 0.7566666666666667,
+     "recall": 0.57,
+     "density": 0.5546666666666668,
+     "coverage": 0.6966666666666667,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 122.95734400912212,
+     "precision": 0.77,
+     "recall": 0.37666666666666665,
+     "density": 0.4546666666666667,
+     "coverage": 0.49666666666666665,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.113425655003864,
+   "seconds_generate": 39.69980159999977,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.995
+  },
+  {
+   "idx": 10,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 1.5,
+   "interval": [
+    0.34,
+    1.02
+   ],
+   "net_evals_per_img": 13,
+   "fid_intra_official": 97.10461728459033,
+   "fid_intra_all": 98.14492656323607,
+   "fid_global": 50.94891479966503,
+   "precision_global": 0.6644444444444445,
+   "recall_global": 0.5066666666666667,
+   "density_global": 0.466,
+   "coverage_global": 0.6583333333333333,
+   "per_class": {
+    "lepidic": {
+     "fid": 92.06647162658157,
+     "precision": 0.7866666666666666,
+     "recall": 0.56,
+     "density": 0.6513333333333334,
+     "coverage": 0.7766666666666667,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 99.70538397022091,
+     "precision": 0.8466666666666667,
+     "recall": 0.4433333333333333,
+     "density": 0.754,
+     "coverage": 0.69,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 106.88097556774204,
+     "precision": 0.5866666666666667,
+     "recall": 0.44333333333333336,
+     "density": 0.29666666666666663,
+     "coverage": 0.5566666666666666,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 111.71269376840635,
+     "precision": 0.44202898550724634,
+     "recall": 0.6268115942028986,
+     "density": 0.1782608695652174,
+     "coverage": 0.38405797101449274,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 75.1575614900008,
+     "precision": 0.7233333333333333,
+     "recall": 0.6266666666666666,
+     "density": 0.5093333333333333,
+     "coverage": 0.77,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 103.34647295646471,
+     "precision": 0.68,
+     "recall": 0.5666666666666668,
+     "density": 0.46599999999999997,
+     "coverage": 0.6066666666666666,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 17.74350683834342,
+   "seconds_generate": 33.81518689999939,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.8933333333333333
+  },
+  {
+   "idx": 11,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 2.0,
+   "interval": [
+    0.34,
+    1.02
+   ],
+   "net_evals_per_img": 13,
+   "fid_intra_official": 97.28055233714717,
+   "fid_intra_all": 98.30244257229852,
+   "fid_global": 50.87356215901505,
+   "precision_global": 0.6633333333333332,
+   "recall_global": 0.5094444444444445,
+   "density_global": 0.46188888888888885,
+   "coverage_global": 0.6561111111111111,
+   "per_class": {
+    "lepidic": {
+     "fid": 91.46003572118866,
+     "precision": 0.8099999999999999,
+     "recall": 0.5333333333333333,
+     "density": 0.6593333333333334,
+     "coverage": 0.7833333333333332,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 99.44450412033453,
+     "precision": 0.8466666666666667,
+     "recall": 0.44999999999999996,
+     "density": 0.7466666666666666,
+     "coverage": 0.6666666666666666,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 108.08271917596073,
+     "precision": 0.59,
+     "recall": 0.42,
+     "density": 0.30933333333333335,
+     "coverage": 0.5666666666666665,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 112.16058773972694,
+     "precision": 0.47463768115942023,
+     "recall": 0.6123188405797101,
+     "density": 0.19420289855072467,
+     "coverage": 0.38768115942028986,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 75.25491492852504,
+     "precision": 0.7166666666666667,
+     "recall": 0.63,
+     "density": 0.5166666666666667,
+     "coverage": 0.7966666666666667,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 103.4118937480552,
+     "precision": 0.7033333333333333,
+     "recall": 0.53,
+     "density": 0.47,
+     "coverage": 0.62,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 17.812968550653935,
+   "seconds_generate": 33.68332450000162,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.915
+  },
+  {
+   "idx": 12,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 3.0,
+   "interval": [
+    0.34,
+    1.02
+   ],
+   "net_evals_per_img": 13,
+   "fid_intra_official": 97.11628524277401,
+   "fid_intra_all": 98.12107799323529,
+   "fid_global": 50.27248974633244,
+   "precision_global": 0.6666666666666666,
+   "recall_global": 0.5216666666666666,
+   "density_global": 0.4551111111111112,
+   "coverage_global": 0.6483333333333333,
+   "per_class": {
+    "lepidic": {
+     "fid": 90.59693250862748,
+     "precision": 0.8166666666666668,
+     "recall": 0.5466666666666667,
+     "density": 0.646,
+     "coverage": 0.7966666666666665,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 98.42197751941691,
+     "precision": 0.86,
+     "recall": 0.4166666666666667,
+     "density": 0.7473333333333333,
+     "coverage": 0.6699999999999999,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 108.76203829219205,
+     "precision": 0.56,
+     "recall": 0.39666666666666667,
+     "density": 0.2953333333333334,
+     "coverage": 0.54,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 112.21343904944962,
+     "precision": 0.46014492753623193,
+     "recall": 0.6376811594202899,
+     "density": 0.18115942028985507,
+     "coverage": 0.35507246376811596,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 75.58703884418398,
+     "precision": 0.6933333333333334,
+     "recall": 0.6266666666666666,
+     "density": 0.48733333333333334,
+     "coverage": 0.7733333333333333,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 103.1450417455417,
+     "precision": 0.6766666666666667,
+     "recall": 0.5433333333333333,
+     "density": 0.4626666666666667,
+     "coverage": 0.59,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 17.606618130567583,
+   "seconds_generate": 34.07809469998756,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.935
+  },
+  {
+   "idx": 13,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 4.0,
+   "interval": [
+    0.34,
+    1.02
+   ],
+   "net_evals_per_img": 13,
+   "fid_intra_official": 97.14365633590818,
+   "fid_intra_all": 98.14159271758403,
+   "fid_global": 49.77335881370803,
+   "precision_global": 0.6749999999999999,
+   "recall_global": 0.5266666666666667,
+   "density_global": 0.45588888888888884,
+   "coverage_global": 0.6616666666666666,
+   "per_class": {
+    "lepidic": {
+     "fid": 90.12257300355412,
+     "precision": 0.8266666666666667,
+     "recall": 0.54,
+     "density": 0.6486666666666667,
+     "coverage": 0.7966666666666667,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 97.04877353561162,
+     "precision": 0.8433333333333333,
+     "recall": 0.4666666666666666,
+     "density": 0.7593333333333335,
+     "coverage": 0.6833333333333335,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 109.74447835089228,
+     "precision": 0.5599999999999999,
+     "recall": 0.38000000000000006,
+     "density": 0.2846666666666667,
+     "coverage": 0.5033333333333333,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 112.82406831358637,
+     "precision": 0.46014492753623193,
+     "recall": 0.6449275362318841,
+     "density": 0.18768115942028984,
+     "coverage": 0.39855072463768115,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 75.97838847589645,
+     "precision": 0.6866666666666666,
+     "recall": 0.63,
+     "density": 0.4666666666666666,
+     "coverage": 0.7633333333333333,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 103.13127462596333,
+     "precision": 0.7066666666666667,
+     "recall": 0.49333333333333335,
+     "density": 0.48,
+     "coverage": 0.5833333333333334,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 17.75796467727156,
+   "seconds_generate": 33.78765589999966,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.955
+  },
+  {
+   "idx": 14,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 1.5,
+   "interval": [
+    0.3,
+    2.0
+   ],
+   "net_evals_per_img": 14,
+   "fid_intra_official": 97.39533344631317,
+   "fid_intra_all": 98.43206391018019,
+   "fid_global": 51.071022432341664,
+   "precision_global": 0.6633333333333332,
+   "recall_global": 0.5266666666666667,
+   "density_global": 0.4628888888888889,
+   "coverage_global": 0.6544444444444445,
+   "per_class": {
+    "lepidic": {
+     "fid": 91.52757991078286,
+     "precision": 0.7933333333333333,
+     "recall": 0.5433333333333333,
+     "density": 0.6493333333333333,
+     "coverage": 0.77,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 99.34045731660208,
+     "precision": 0.8500000000000001,
+     "recall": 0.45,
+     "density": 0.7546666666666667,
+     "coverage": 0.6866666666666666,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 108.2380919173448,
+     "precision": 0.6033333333333334,
+     "recall": 0.4000000000000001,
+     "density": 0.2906666666666667,
+     "coverage": 0.5333333333333333,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 112.21109139611622,
+     "precision": 0.44202898550724634,
+     "recall": 0.6413043478260869,
+     "density": 0.1760869565217391,
+     "coverage": 0.38768115942028986,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 75.6594466907199,
+     "precision": 0.7166666666666667,
+     "recall": 0.6133333333333333,
+     "density": 0.522,
+     "coverage": 0.7766666666666667,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 103.61571622951527,
+     "precision": 0.6933333333333334,
+     "recall": 0.54,
+     "density": 0.4653333333333333,
+     "coverage": 0.61,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 17.33274043420567,
+   "seconds_generate": 34.61656870000297,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.905
+  },
+  {
+   "idx": 15,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 2.0,
+   "interval": [
+    0.3,
+    2.0
+   ],
+   "net_evals_per_img": 14,
+   "fid_intra_official": 97.21103524103819,
+   "fid_intra_all": 98.26952901027904,
+   "fid_global": 50.64482583196053,
+   "precision_global": 0.6766666666666667,
+   "recall_global": 0.525,
+   "density_global": 0.4647777777777778,
+   "coverage_global": 0.6577777777777777,
+   "per_class": {
+    "lepidic": {
+     "fid": 90.44252406317435,
+     "precision": 0.8066666666666666,
+     "recall": 0.5466666666666667,
+     "density": 0.6626666666666667,
+     "coverage": 0.7866666666666667,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 97.9517046062567,
+     "precision": 0.85,
+     "recall": 0.4533333333333333,
+     "density": 0.7713333333333333,
+     "coverage": 0.7133333333333334,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 109.24153228258172,
+     "precision": 0.5766666666666667,
+     "recall": 0.38999999999999996,
+     "density": 0.29200000000000004,
+     "coverage": 0.5466666666666667,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 112.5370886696121,
+     "precision": 0.4239130434782608,
+     "recall": 0.6376811594202899,
+     "density": 0.17246376811594202,
+     "coverage": 0.35507246376811596,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 75.88232658356605,
+     "precision": 0.71,
+     "recall": 0.6233333333333334,
+     "density": 0.49666666666666665,
+     "coverage": 0.79,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 103.56199785648332,
+     "precision": 0.6733333333333333,
+     "recall": 0.49,
+     "density": 0.46466666666666673,
+     "coverage": 0.57,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 17.36758194248715,
+   "seconds_generate": 34.54712359998666,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.93
+  },
+  {
+   "idx": 16,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 3.0,
+   "interval": [
+    0.3,
+    2.0
+   ],
+   "net_evals_per_img": 14,
+   "fid_intra_official": 96.67937467387293,
+   "fid_intra_all": 97.8476976543488,
+   "fid_global": 49.42272344195288,
+   "precision_global": 0.6711111111111111,
+   "recall_global": 0.5294444444444445,
+   "density_global": 0.4732222222222222,
+   "coverage_global": 0.6555555555555556,
+   "per_class": {
+    "lepidic": {
+     "fid": 89.41376152109737,
+     "precision": 0.8033333333333333,
+     "recall": 0.5366666666666667,
+     "density": 0.6426666666666668,
+     "coverage": 0.79,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 95.40327803991315,
+     "precision": 0.86,
+     "recall": 0.4433333333333333,
+     "density": 0.8326666666666668,
+     "coverage": 0.7600000000000001,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 110.38249558514212,
+     "precision": 0.57,
+     "recall": 0.4033333333333333,
+     "density": 0.2933333333333334,
+     "coverage": 0.5266666666666667,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 112.78387364150717,
+     "precision": 0.38405797101449274,
+     "recall": 0.6195652173913043,
+     "density": 0.16956521739130437,
+     "coverage": 0.35144927536231885,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 75.41346458170483,
+     "precision": 0.6933333333333334,
+     "recall": 0.6033333333333334,
+     "density": 0.47533333333333333,
+     "coverage": 0.7633333333333333,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 103.68931255672817,
+     "precision": 0.6966666666666667,
+     "recall": 0.44,
+     "density": 0.46399999999999997,
+     "coverage": 0.5733333333333334,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 17.364923254413192,
+   "seconds_generate": 34.552413000012166,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.9633333333333334
+  },
+  {
+   "idx": 17,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 4.0,
+   "interval": [
+    0.3,
+    2.0
+   ],
+   "net_evals_per_img": 14,
+   "fid_intra_official": 96.30126803636804,
+   "fid_intra_all": 97.58736137570304,
+   "fid_global": 48.688729363545576,
+   "precision_global": 0.6661111111111112,
+   "recall_global": 0.5633333333333334,
+   "density_global": 0.46644444444444444,
+   "coverage_global": 0.6577777777777778,
+   "per_class": {
+    "lepidic": {
+     "fid": 88.88601370515963,
+     "precision": 0.7966666666666667,
+     "recall": 0.5466666666666667,
+     "density": 0.6186666666666666,
+     "coverage": 0.7866666666666666,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 93.70965474246589,
+     "precision": 0.8333333333333334,
+     "recall": 0.4766666666666666,
+     "density": 0.7933333333333334,
+     "coverage": 0.7366666666666667,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 110.8903827263442,
+     "precision": 0.58,
+     "recall": 0.3833333333333333,
+     "density": 0.308,
+     "coverage": 0.5533333333333332,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 112.7192372190521,
+     "precision": 0.4673913043478261,
+     "recall": 0.6847826086956522,
+     "density": 0.19637681159420292,
+     "coverage": 0.39855072463768115,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 75.3010517888184,
+     "precision": 0.6866666666666666,
+     "recall": 0.6033333333333334,
+     "density": 0.4566666666666667,
+     "coverage": 0.7666666666666666,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 104.017828072378,
+     "precision": 0.71,
+     "recall": 0.52,
+     "density": 0.4673333333333334,
+     "coverage": 0.5533333333333333,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 17.22231663081121,
+   "seconds_generate": 34.838518700009445,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.985
+  },
+  {
+   "idx": 18,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 1.5,
+   "interval": [
+    0.6,
+    5.0
+   ],
+   "net_evals_per_img": 15,
+   "fid_intra_official": 98.19585412882319,
+   "fid_intra_all": 99.10556241858559,
+   "fid_global": 51.129092792955845,
+   "precision_global": 0.668888888888889,
+   "recall_global": 0.525,
+   "density_global": 0.4725555555555556,
+   "coverage_global": 0.6722222222222222,
+   "per_class": {
+    "lepidic": {
+     "fid": 90.58725084082548,
+     "precision": 0.8266666666666667,
+     "recall": 0.49666666666666665,
+     "density": 0.6853333333333333,
+     "coverage": 0.7833333333333333,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 98.79879762027846,
+     "precision": 0.8466666666666667,
+     "recall": 0.45999999999999996,
+     "density": 0.7679999999999999,
+     "coverage": 0.7266666666666666,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 110.47047300892194,
+     "precision": 0.61,
+     "recall": 0.4166666666666667,
+     "density": 0.2966666666666667,
+     "coverage": 0.57,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 115.38843161322467,
+     "precision": 0.38768115942028986,
+     "recall": 0.6195652173913043,
+     "density": 0.1644927536231884,
+     "coverage": 0.36594202898550715,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 75.73431756086535,
+     "precision": 0.7200000000000001,
+     "recall": 0.63,
+     "density": 0.5233333333333333,
+     "coverage": 0.8066666666666666,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 103.65410386739771,
+     "precision": 0.6933333333333334,
+     "recall": 0.5266666666666667,
+     "density": 0.43,
+     "coverage": 0.5466666666666667,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 16.805825531027843,
+   "seconds_generate": 35.70190580000053,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.9333333333333333
+  },
+  {
+   "idx": 19,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 2.0,
+   "interval": [
+    0.6,
+    5.0
+   ],
+   "net_evals_per_img": 15,
+   "fid_intra_official": 98.44882600395172,
+   "fid_intra_all": 99.72571111541781,
+   "fid_global": 51.055365660500115,
+   "precision_global": 0.6533333333333333,
+   "recall_global": 0.5061111111111111,
+   "density_global": 0.45188888888888884,
+   "coverage_global": 0.6472222222222223,
+   "per_class": {
+    "lepidic": {
+     "fid": 88.68298062750478,
+     "precision": 0.81,
+     "recall": 0.5566666666666666,
+     "density": 0.6706666666666666,
+     "coverage": 0.7866666666666667,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 98.3845528188912,
+     "precision": 0.84,
+     "recall": 0.44,
+     "density": 0.7806666666666667,
+     "coverage": 0.6933333333333334,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 112.41560380874435,
+     "precision": 0.5633333333333334,
+     "recall": 0.47,
+     "density": 0.27066666666666667,
+     "coverage": 0.52,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 116.4619154855749,
+     "precision": 0.391304347826087,
+     "recall": 0.641304347826087,
+     "density": 0.14057971014492754,
+     "coverage": 0.3297101449275362,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 76.2990772790433,
+     "precision": 0.7000000000000001,
+     "recall": 0.61,
+     "density": 0.49666666666666665,
+     "coverage": 0.7966666666666667,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 106.11013667274827,
+     "precision": 0.6866666666666666,
+     "recall": 0.5466666666666667,
+     "density": 0.42533333333333334,
+     "coverage": 0.5366666666666666,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 16.868470742118102,
+   "seconds_generate": 35.56931799999438,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.9616666666666667
+  },
+  {
+   "idx": 20,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 3.0,
+   "interval": [
+    0.6,
+    5.0
+   ],
+   "net_evals_per_img": 15,
+   "fid_intra_official": 98.9764717633594,
+   "fid_intra_all": 100.53896657941819,
+   "fid_global": 50.236617876883486,
+   "precision_global": 0.6333333333333333,
+   "recall_global": 0.5161111111111111,
+   "density_global": 0.44733333333333336,
+   "coverage_global": 0.6561111111111111,
+   "per_class": {
+    "lepidic": {
+     "fid": 87.22109060604964,
+     "precision": 0.77,
+     "recall": 0.55,
+     "density": 0.6793333333333335,
+     "coverage": 0.7733333333333334,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 97.82802918025757,
+     "precision": 0.8266666666666667,
+     "recall": 0.39999999999999997,
+     "density": 0.8026666666666668,
+     "coverage": 0.6933333333333334,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 113.06713058659196,
+     "precision": 0.5466666666666666,
+     "recall": 0.3833333333333333,
+     "density": 0.29400000000000004,
+     "coverage": 0.5633333333333334,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 120.24646985202719,
+     "precision": 0.4275362318840579,
+     "recall": 0.6304347826086957,
+     "density": 0.15797101449275364,
+     "coverage": 0.30797101449275366,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 76.5196385918706,
+     "precision": 0.7133333333333334,
+     "recall": 0.5333333333333333,
+     "density": 0.52,
+     "coverage": 0.7433333333333333,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 108.35144065971224,
+     "precision": 0.7133333333333333,
+     "recall": 0.47333333333333333,
+     "density": 0.4073333333333333,
+     "coverage": 0.49666666666666665,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 16.888777690677976,
+   "seconds_generate": 35.526549699992756,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.9933333333333333
+  },
+  {
+   "idx": 21,
+   "stage": "B",
+   "solver": "dpm++",
+   "steps": 10,
+   "weights": "ema_0.9999",
+   "cfg": 4.0,
+   "interval": [
+    0.6,
+    5.0
+   ],
+   "net_evals_per_img": 15,
+   "fid_intra_official": 100.2708956570846,
+   "fid_intra_all": 102.03276726342897,
+   "fid_global": 49.85055978916023,
+   "precision_global": 0.6272222222222222,
+   "recall_global": 0.5677777777777777,
+   "density_global": 0.4243333333333334,
+   "coverage_global": 0.6372222222222222,
+   "per_class": {
+    "lepidic": {
+     "fid": 87.1122418446596,
+     "precision": 0.7666666666666666,
+     "recall": 0.57,
+     "density": 0.6733333333333335,
+     "coverage": 0.7533333333333333,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 97.61663708589049,
+     "precision": 0.7966666666666667,
+     "recall": 0.4166666666666667,
+     "density": 0.8106666666666666,
+     "coverage": 0.7333333333333334,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 116.85414858719281,
+     "precision": 0.5266666666666666,
+     "recall": 0.4000000000000001,
+     "density": 0.25533333333333336,
+     "coverage": 0.52,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 123.0077398311958,
+     "precision": 0.4202898550724638,
+     "recall": 0.5543478260869565,
+     "density": 0.15942028985507248,
+     "coverage": 0.29710144927536236,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 76.76371093648424,
+     "precision": 0.7033333333333333,
+     "recall": 0.5333333333333333,
+     "density": 0.486,
+     "coverage": 0.7333333333333334,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 110.84212529515082,
+     "precision": 0.7866666666666666,
+     "recall": 0.4633333333333333,
+     "density": 0.43,
+     "coverage": 0.49,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 16.738753223339636,
+   "seconds_generate": 35.84496360000048,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.995
+  },
+  {
+   "idx": 22,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.5,
+   "stage": "C",
+   "cads": [
+    0.05,
+    0.6,
+    0.9
+   ],
+   "net_evals_per_img": 20,
+   "fid_intra_official": 104.23683555291629,
+   "fid_intra_all": 103.55979808276452,
+   "fid_global": 50.183232491864146,
+   "precision_global": 0.6883333333333334,
+   "recall_global": 0.5022222222222222,
+   "density_global": 0.4597777777777778,
+   "coverage_global": 0.6172222222222222,
+   "per_class": {
+    "lepidic": {
+     "fid": 128.07087774214472,
+     "precision": 0.6566666666666666,
+     "recall": 0.48666666666666664,
+     "density": 0.3246666666666667,
+     "coverage": 0.42,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 96.24464459526132,
+     "precision": 0.8133333333333335,
+     "recall": 0.4466666666666667,
+     "density": 0.7246666666666667,
+     "coverage": 0.6699999999999999,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 104.12540814422064,
+     "precision": 0.59,
+     "recall": 0.48333333333333334,
+     "density": 0.36533333333333334,
+     "coverage": 0.5933333333333333,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 111.3728486716906,
+     "precision": 0.4384057971014492,
+     "recall": 0.6594202898550725,
+     "density": 0.21449275362318843,
+     "coverage": 0.39492753623188404,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 81.37039861126428,
+     "precision": 0.6900000000000001,
+     "recall": 0.59,
+     "density": 0.4293333333333333,
+     "coverage": 0.7066666666666667,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 100.17461073200562,
+     "precision": 0.7766666666666667,
+     "recall": 0.4666666666666666,
+     "density": 0.558,
+     "coverage": 0.6966666666666667,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.031547912130526,
+   "seconds_generate": 39.916048799990676,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.915
+  },
+  {
+   "idx": 23,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.5,
+   "stage": "C",
+   "cads": [
+    0.1,
+    0.6,
+    0.9
+   ],
+   "net_evals_per_img": 20,
+   "fid_intra_official": 104.3615944966426,
+   "fid_intra_all": 103.67679842564071,
+   "fid_global": 50.216417733044466,
+   "precision_global": 0.6877777777777777,
+   "recall_global": 0.49333333333333335,
+   "density_global": 0.4588888888888889,
+   "coverage_global": 0.6122222222222222,
+   "per_class": {
+    "lepidic": {
+     "fid": 128.57732736924467,
+     "precision": 0.6633333333333334,
+     "recall": 0.49333333333333335,
+     "density": 0.31200000000000006,
+     "coverage": 0.4033333333333333,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 96.26887761387195,
+     "precision": 0.8033333333333333,
+     "recall": 0.4166666666666667,
+     "density": 0.7146666666666667,
+     "coverage": 0.6533333333333333,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 104.14941668748537,
+     "precision": 0.6,
+     "recall": 0.48333333333333334,
+     "density": 0.38333333333333336,
+     "coverage": 0.5933333333333333,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 111.3830928111617,
+     "precision": 0.4528985507246377,
+     "recall": 0.6557971014492754,
+     "density": 0.21666666666666667,
+     "coverage": 0.39855072463768115,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 81.42925800144931,
+     "precision": 0.69,
+     "recall": 0.5933333333333333,
+     "density": 0.438,
+     "coverage": 0.7133333333333333,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 100.25281807063124,
+     "precision": 0.7733333333333333,
+     "recall": 0.48333333333333334,
+     "density": 0.5566666666666668,
+     "coverage": 0.7133333333333333,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.007483706859064,
+   "seconds_generate": 39.98005340000964,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.91
+  },
+  {
+   "idx": 24,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.5,
+   "stage": "C",
+   "cads": [
+    0.25,
+    0.6,
+    0.9
+   ],
+   "net_evals_per_img": 20,
+   "fid_intra_official": 104.29540591391779,
+   "fid_intra_all": 103.54320679026974,
+   "fid_global": 50.35175165085431,
+   "precision_global": 0.6805555555555555,
+   "recall_global": 0.49,
+   "density_global": 0.4644444444444445,
+   "coverage_global": 0.6244444444444445,
+   "per_class": {
+    "lepidic": {
+     "fid": 128.80200399320427,
+     "precision": 0.68,
+     "recall": 0.36999999999999994,
+     "density": 0.33,
+     "coverage": 0.41999999999999993,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 96.26977480707131,
+     "precision": 0.8166666666666668,
+     "recall": 0.42333333333333334,
+     "density": 0.7146666666666667,
+     "coverage": 0.66,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 104.18636023288278,
+     "precision": 0.59,
+     "recall": 0.5233333333333333,
+     "density": 0.37200000000000005,
+     "coverage": 0.57,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 110.72146967695363,
+     "precision": 0.35507246376811596,
+     "recall": 0.6811594202898551,
+     "density": 0.19927536231884058,
+     "coverage": 0.4166666666666667,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 81.4974208594769,
+     "precision": 0.6666666666666666,
+     "recall": 0.6,
+     "density": 0.442,
+     "coverage": 0.7333333333333334,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 99.78221117202958,
+     "precision": 0.7833333333333333,
+     "recall": 0.47,
+     "density": 0.544,
+     "coverage": 0.7000000000000001,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 14.875207754277719,
+   "seconds_generate": 40.33557110000402,
+   "vram_peak_gb": 3.0400991439819336,
+   "cond_accuracy": 0.8966666666666666
+  },
+  {
+   "idx": 25,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.0625",
+   "cfg": 1.5,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 104.25515574806404,
+   "fid_intra_all": 106.17458462331513,
+   "fid_global": 53.01696991753613,
+   "precision_global": 0.6038888888888888,
+   "recall_global": 0.561111111111111,
+   "density_global": 0.39000000000000007,
+   "coverage_global": 0.6038888888888888,
+   "per_class": {
+    "lepidic": {
+     "fid": 104.7436958173925,
+     "precision": 0.66,
+     "recall": 0.6466666666666666,
+     "density": 0.4426666666666667,
+     "coverage": 0.6933333333333334,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 84.89194656701144,
+     "precision": 0.7833333333333333,
+     "recall": 0.6333333333333333,
+     "density": 0.7006666666666668,
+     "coverage": 0.8533333333333334,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 109.48818481278664,
+     "precision": 0.49666666666666665,
+     "recall": 0.5333333333333333,
+     "density": 0.2993333333333334,
+     "coverage": 0.5566666666666666,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 128.08300796823764,
+     "precision": 0.40217391304347827,
+     "recall": 0.5942028985507246,
+     "density": 0.17536231884057973,
+     "coverage": 0.2934782608695652,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 94.06894357489196,
+     "precision": 0.58,
+     "recall": 0.6266666666666666,
+     "density": 0.39799999999999996,
+     "coverage": 0.6033333333333334,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 115.77172899957057,
+     "precision": 0.7233333333333333,
+     "recall": 0.44,
+     "density": 0.38933333333333336,
+     "coverage": 0.56,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 14.95706697321443,
+   "seconds_generate": 40.114816699991934,
+   "vram_peak_gb": 3.3276705741882324,
+   "cond_accuracy": 0.9266666666666666
+  },
+  {
+   "idx": 26,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.0625",
+   "cfg": 2.0,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 135.3616287307252,
+   "fid_intra_all": 139.60625166231412,
+   "fid_global": 83.72046656622629,
+   "precision_global": 0.32944444444444443,
+   "recall_global": 0.42944444444444446,
+   "density_global": 0.13944444444444445,
+   "coverage_global": 0.2627777777777778,
+   "per_class": {
+    "lepidic": {
+     "fid": 135.42187121630593,
+     "precision": 0.4466666666666666,
+     "recall": 0.49333333333333335,
+     "density": 0.24066666666666667,
+     "coverage": 0.44333333333333336,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 110.55719702172578,
+     "precision": 0.54,
+     "recall": 0.4566666666666667,
+     "density": 0.27133333333333337,
+     "coverage": 0.5,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 134.0144553788346,
+     "precision": 0.3633333333333333,
+     "recall": 0.59,
+     "density": 0.1506666666666667,
+     "coverage": 0.32,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 159.71560798940334,
+     "precision": 0.19202898550724637,
+     "recall": 0.5362318840579711,
+     "density": 0.04710144927536233,
+     "coverage": 0.14855072463768115,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 137.0990120473563,
+     "precision": 0.30666666666666664,
+     "recall": 0.47333333333333333,
+     "density": 0.112,
+     "coverage": 0.26,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 160.82936632025877,
+     "precision": 0.3466666666666667,
+     "recall": 0.16666666666666666,
+     "density": 0.11133333333333334,
+     "coverage": 0.18000000000000002,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.011551351235973,
+   "seconds_generate": 39.9692200999998,
+   "vram_peak_gb": 3.3276705741882324,
+   "cond_accuracy": 0.8883333333333333
+  },
+  {
+   "idx": 27,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.0625",
+   "cfg": 2.5,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 165.94710656572903,
+   "fid_intra_all": 171.46146772797218,
+   "fid_global": 114.69250102754268,
+   "precision_global": 0.16555555555555557,
+   "recall_global": 0.26722222222222225,
+   "density_global": 0.055333333333333325,
+   "coverage_global": 0.13,
+   "per_class": {
+    "lepidic": {
+     "fid": 156.32392408205382,
+     "precision": 0.33,
+     "recall": 0.54,
+     "density": 0.12933333333333333,
+     "coverage": 0.2866666666666667,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 137.5590114802962,
+     "precision": 0.36999999999999994,
+     "recall": 0.2333333333333333,
+     "density": 0.14133333333333334,
+     "coverage": 0.23666666666666666,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 168.1764151230922,
+     "precision": 0.21333333333333335,
+     "recall": 0.43333333333333335,
+     "density": 0.06466666666666666,
+     "coverage": 0.1466666666666667,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 188.05896738993417,
+     "precision": 0.10507246376811595,
+     "recall": 0.38405797101449274,
+     "density": 0.025362318840579712,
+     "coverage": 0.06884057971014494,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 179.61721475326874,
+     "precision": 0.18333333333333335,
+     "recall": 0.2733333333333334,
+     "density": 0.06733333333333334,
+     "coverage": 0.15666666666666668,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 199.033273539188,
+     "precision": 0.13,
+     "recall": 0.15333333333333335,
+     "density": 0.03266666666666667,
+     "coverage": 0.07333333333333333,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.044903772045402,
+   "seconds_generate": 39.88061399999424,
+   "vram_peak_gb": 3.3276705741882324,
+   "cond_accuracy": 0.82
+  },
+  {
+   "idx": 28,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.0625",
+   "cfg": 3.0,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 188.8629603293191,
+   "fid_intra_all": 196.96465316103823,
+   "fid_global": 139.12367611192582,
+   "precision_global": 0.09000000000000001,
+   "recall_global": 0.17055555555555554,
+   "density_global": 0.028555555555555556,
+   "coverage_global": 0.07666666666666666,
+   "per_class": {
+    "lepidic": {
+     "fid": 175.0185794994884,
+     "precision": 0.22999999999999998,
+     "recall": 0.38000000000000006,
+     "density": 0.08,
+     "coverage": 0.18000000000000002,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 163.07302730372126,
+     "precision": 0.25333333333333335,
+     "recall": 0.11,
+     "density": 0.07466666666666667,
+     "coverage": 0.12333333333333334,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 189.74927465244627,
+     "precision": 0.17666666666666667,
+     "recall": 0.3433333333333333,
+     "density": 0.04733333333333334,
+     "coverage": 0.09000000000000001,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 207.8657718338082,
+     "precision": 0.07246376811594203,
+     "recall": 0.3804347826086956,
+     "density": 0.015942028985507246,
+     "coverage": 0.036231884057971016,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 208.60814835713137,
+     "precision": 0.08,
+     "recall": 0.11,
+     "density": 0.018,
+     "coverage": 0.05666666666666667,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 237.47311731963387,
+     "precision": 0.053333333333333344,
+     "recall": 0.10333333333333333,
+     "density": 0.011333333333333334,
+     "coverage": 0.02,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 14.92362836912957,
+   "seconds_generate": 40.20469990000129,
+   "vram_peak_gb": 3.3276705741882324,
+   "cond_accuracy": 0.7266666666666667
+  },
+  {
+   "idx": 29,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.125",
+   "cfg": 1.5,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 93.93748529570952,
+   "fid_intra_all": 94.84794522718535,
+   "fid_global": 43.88308791384645,
+   "precision_global": 0.6894444444444444,
+   "recall_global": 0.6411111111111111,
+   "density_global": 0.4962222222222222,
+   "coverage_global": 0.7255555555555556,
+   "per_class": {
+    "lepidic": {
+     "fid": 93.16164842670241,
+     "precision": 0.75,
+     "recall": 0.6166666666666667,
+     "density": 0.5686666666666667,
+     "coverage": 0.7666666666666666,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 80.11708642955423,
+     "precision": 0.84,
+     "recall": 0.6766666666666666,
+     "density": 0.8033333333333333,
+     "coverage": 0.8666666666666667,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 101.04642639398477,
+     "precision": 0.6033333333333334,
+     "recall": 0.6366666666666667,
+     "density": 0.32600000000000007,
+     "coverage": 0.66,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 117.29675063505837,
+     "precision": 0.5072463768115942,
+     "recall": 0.7282608695652174,
+     "density": 0.21811594202898554,
+     "coverage": 0.4239130434782609,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 78.06551459324777,
+     "precision": 0.6866666666666666,
+     "recall": 0.6999999999999998,
+     "density": 0.5680000000000001,
+     "coverage": 0.7933333333333333,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 99.4002448845645,
+     "precision": 0.77,
+     "recall": 0.6666666666666666,
+     "density": 0.5086666666666667,
+     "coverage": 0.6666666666666666,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 14.620880602526723,
+   "seconds_generate": 41.03719990000536,
+   "vram_peak_gb": 3.6095046997070312,
+   "cond_accuracy": 0.9266666666666666
+  },
+  {
+   "idx": 30,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.125",
+   "cfg": 2.0,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 107.68814226750771,
+   "fid_intra_all": 109.74486234141193,
+   "fid_global": 56.048153782375266,
+   "precision_global": 0.5555555555555555,
+   "recall_global": 0.6561111111111111,
+   "density_global": 0.3353333333333333,
+   "coverage_global": 0.5627777777777778,
+   "per_class": {
+    "lepidic": {
+     "fid": 104.93126395907478,
+     "precision": 0.67,
+     "recall": 0.6266666666666666,
+     "density": 0.41133333333333333,
+     "coverage": 0.6733333333333333,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 87.05839024002765,
+     "precision": 0.7266666666666666,
+     "recall": 0.6933333333333334,
+     "density": 0.5760000000000001,
+     "coverage": 0.7866666666666666,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 113.42527513178831,
+     "precision": 0.4466666666666667,
+     "recall": 0.6033333333333334,
+     "density": 0.26066666666666666,
+     "coverage": 0.5733333333333334,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 133.895862692324,
+     "precision": 0.4673913043478261,
+     "recall": 0.6847826086956522,
+     "density": 0.20434782608695654,
+     "coverage": 0.40217391304347827,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 99.12991931432387,
+     "precision": 0.52,
+     "recall": 0.7133333333333334,
+     "density": 0.2873333333333334,
+     "coverage": 0.5466666666666667,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 120.02846271093304,
+     "precision": 0.6666666666666666,
+     "recall": 0.5133333333333333,
+     "density": 0.334,
+     "coverage": 0.5166666666666667,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.156127360092631,
+   "seconds_generate": 39.58794919999491,
+   "vram_peak_gb": 3.6095046997070312,
+   "cond_accuracy": 0.9366666666666666
+  },
+  {
+   "idx": 31,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.125",
+   "cfg": 2.5,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 126.65068573898031,
+   "fid_intra_all": 129.61685927856533,
+   "fid_global": 73.6724349452657,
+   "precision_global": 0.3894444444444444,
+   "recall_global": 0.5933333333333334,
+   "density_global": 0.19722222222222222,
+   "coverage_global": 0.3844444444444444,
+   "per_class": {
+    "lepidic": {
+     "fid": 120.89080938475988,
+     "precision": 0.5499999999999999,
+     "recall": 0.6233333333333334,
+     "density": 0.2906666666666667,
+     "coverage": 0.5533333333333333,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 103.70326639894014,
+     "precision": 0.5800000000000001,
+     "recall": 0.5633333333333334,
+     "density": 0.3453333333333333,
+     "coverage": 0.5766666666666667,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 133.41345889753433,
+     "precision": 0.32,
+     "recall": 0.7599999999999999,
+     "density": 0.1433333333333333,
+     "coverage": 0.35000000000000003,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 152.70823387726517,
+     "precision": 0.2717391304347826,
+     "recall": 0.5471014492753623,
+     "density": 0.11666666666666665,
+     "coverage": 0.2898550724637681,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 122.53766013640205,
+     "precision": 0.31666666666666665,
+     "recall": 0.6366666666666667,
+     "density": 0.14333333333333334,
+     "coverage": 0.33666666666666667,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 144.4477269764903,
+     "precision": 0.5099999999999999,
+     "recall": 0.42,
+     "density": 0.20866666666666667,
+     "coverage": 0.37333333333333335,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.064440290020306,
+   "seconds_generate": 39.82889430000796,
+   "vram_peak_gb": 3.6095046997070312,
+   "cond_accuracy": 0.9183333333333333
+  },
+  {
+   "idx": 32,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.125",
+   "cfg": 3.0,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 145.01607738828181,
+   "fid_intra_all": 149.28382152470763,
+   "fid_global": 91.94660577656188,
+   "precision_global": 0.25722222222222224,
+   "recall_global": 0.5111111111111111,
+   "density_global": 0.10577777777777779,
+   "coverage_global": 0.24055555555555555,
+   "per_class": {
+    "lepidic": {
+     "fid": 136.63754582346033,
+     "precision": 0.4133333333333334,
+     "recall": 0.6066666666666666,
+     "density": 0.18333333333333335,
+     "coverage": 0.39999999999999997,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 120.70414769381895,
+     "precision": 0.4633333333333334,
+     "recall": 0.4433333333333333,
+     "density": 0.20466666666666666,
+     "coverage": 0.38666666666666666,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 150.83352048258268,
+     "precision": 0.2733333333333334,
+     "recall": 0.63,
+     "density": 0.09733333333333334,
+     "coverage": 0.21666666666666667,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 171.49643359537072,
+     "precision": 0.17753623188405795,
+     "recall": 0.5507246376811594,
+     "density": 0.06521739130434782,
+     "coverage": 0.15217391304347824,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 145.40873934617642,
+     "precision": 0.17666666666666667,
+     "recall": 0.5800000000000001,
+     "density": 0.05933333333333334,
+     "coverage": 0.12333333333333334,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 170.6225422068367,
+     "precision": 0.24333333333333337,
+     "recall": 0.32666666666666666,
+     "density": 0.08933333333333333,
+     "coverage": 0.20666666666666667,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.095916927593338,
+   "seconds_generate": 39.74584669999604,
+   "vram_peak_gb": 3.6095046997070312,
+   "cond_accuracy": 0.885
+  },
+  {
+   "idx": 33,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.25",
+   "cfg": 1.5,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 92.82271996931308,
+   "fid_intra_all": 93.3765410130742,
+   "fid_global": 44.32423659268835,
+   "precision_global": 0.6927777777777777,
+   "recall_global": 0.5983333333333333,
+   "density_global": 0.511,
+   "coverage_global": 0.725,
+   "per_class": {
+    "lepidic": {
+     "fid": 90.27302071500526,
+     "precision": 0.77,
+     "recall": 0.56,
+     "density": 0.652,
+     "coverage": 0.81,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 86.97580549576668,
+     "precision": 0.8333333333333334,
+     "recall": 0.6333333333333333,
+     "density": 0.7473333333333333,
+     "coverage": 0.7366666666666667,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 102.48129841291333,
+     "precision": 0.6,
+     "recall": 0.56,
+     "density": 0.3113333333333333,
+     "coverage": 0.5633333333333334,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 110.14678405329119,
+     "precision": 0.5471014492753623,
+     "recall": 0.7246376811594203,
+     "density": 0.2210144927536232,
+     "coverage": 0.4239130434782608,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 74.236691169589,
+     "precision": 0.7333333333333334,
+     "recall": 0.7233333333333333,
+     "density": 0.5619999999999999,
+     "coverage": 0.8133333333333334,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 96.1456462318798,
+     "precision": 0.7799999999999999,
+     "recall": 0.65,
+     "density": 0.484,
+     "coverage": 0.6499999999999999,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 14.694650921502616,
+   "seconds_generate": 40.8311842999974,
+   "vram_peak_gb": 3.89170503616333,
+   "cond_accuracy": 0.9033333333333333
+  },
+  {
+   "idx": 34,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.25",
+   "cfg": 2.0,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 94.99922615565113,
+   "fid_intra_all": 95.88819246872812,
+   "fid_global": 44.36504786298889,
+   "precision_global": 0.6572222222222222,
+   "recall_global": 0.66,
+   "density_global": 0.44900000000000007,
+   "coverage_global": 0.6872222222222222,
+   "per_class": {
+    "lepidic": {
+     "fid": 93.68761686204843,
+     "precision": 0.7533333333333333,
+     "recall": 0.58,
+     "density": 0.5913333333333334,
+     "coverage": 0.8233333333333333,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 82.48960078204976,
+     "precision": 0.8166666666666668,
+     "recall": 0.6933333333333334,
+     "density": 0.694,
+     "coverage": 0.7633333333333333,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 104.00021895355988,
+     "precision": 0.58,
+     "recall": 0.6666666666666666,
+     "density": 0.3246666666666667,
+     "coverage": 0.66,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 115.57556956265742,
+     "precision": 0.48188405797101447,
+     "recall": 0.6195652173913043,
+     "density": 0.23695652173913043,
+     "coverage": 0.4057971014492754,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 79.24312461794014,
+     "precision": 0.65,
+     "recall": 0.7399999999999999,
+     "density": 0.40599999999999997,
+     "coverage": 0.7833333333333333,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 100.33302403411312,
+     "precision": 0.7633333333333333,
+     "recall": 0.6733333333333333,
+     "density": 0.43,
+     "coverage": 0.62,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.049496552577333,
+   "seconds_generate": 39.86844330000167,
+   "vram_peak_gb": 3.89170503616333,
+   "cond_accuracy": 0.93
+  },
+  {
+   "idx": 35,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.25",
+   "cfg": 2.5,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 99.4191886147427,
+   "fid_intra_all": 100.79707266372662,
+   "fid_global": 47.824176631698776,
+   "precision_global": 0.6138888888888889,
+   "recall_global": 0.6905555555555556,
+   "density_global": 0.3935555555555556,
+   "coverage_global": 0.66,
+   "per_class": {
+    "lepidic": {
+     "fid": 96.82513481157514,
+     "precision": 0.7333333333333334,
+     "recall": 0.6133333333333333,
+     "density": 0.5246666666666667,
+     "coverage": 0.75,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 84.90851377081009,
+     "precision": 0.7766666666666667,
+     "recall": 0.7266666666666666,
+     "density": 0.5906666666666668,
+     "coverage": 0.7833333333333333,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 106.75690250616705,
+     "precision": 0.5233333333333333,
+     "recall": 0.63,
+     "density": 0.3046666666666667,
+     "coverage": 0.5966666666666667,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 121.76226694084804,
+     "precision": 0.47826086956521746,
+     "recall": 0.5108695652173914,
+     "density": 0.22173913043478263,
+     "coverage": 0.3442028985507246,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 86.84312504431324,
+     "precision": 0.5466666666666667,
+     "recall": 0.7200000000000001,
+     "density": 0.3133333333333334,
+     "coverage": 0.6433333333333334,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 107.68649290864622,
+     "precision": 0.6833333333333332,
+     "recall": 0.6633333333333334,
+     "density": 0.39666666666666667,
+     "coverage": 0.59,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 15.052120035288374,
+   "seconds_generate": 39.861494500000845,
+   "vram_peak_gb": 3.89170503616333,
+   "cond_accuracy": 0.9316666666666666
+  },
+  {
+   "idx": 36,
+   "weights": "ema_0.9999",
+   "solver": "dpm++",
+   "steps": 10,
+   "stage": "D",
+   "guide": "guide_f0.25",
+   "cfg": 3.0,
+   "net_evals_per_img": 20,
+   "fid_intra_official": 108.03759677738631,
+   "fid_intra_all": 109.6638043197267,
+   "fid_global": 54.626006395309275,
+   "precision_global": 0.5244444444444444,
+   "recall_global": 0.6855555555555556,
+   "density_global": 0.2916666666666667,
+   "coverage_global": 0.5544444444444444,
+   "per_class": {
+    "lepidic": {
+     "fid": 105.35922586164475,
+     "precision": 0.6833333333333332,
+     "recall": 0.6766666666666667,
+     "density": 0.4093333333333334,
+     "coverage": 0.6933333333333334,
+     "n_real": 359,
+     "n_syn": 100
+    },
+    "acinar": {
+     "fid": 91.35584901231223,
+     "precision": 0.7066666666666667,
+     "recall": 0.7166666666666667,
+     "density": 0.46,
+     "coverage": 0.6866666666666666,
+     "n_real": 381,
+     "n_syn": 100
+    },
+    "papillary": {
+     "fid": 114.25534438882707,
+     "precision": 0.4633333333333333,
+     "recall": 0.8133333333333334,
+     "density": 0.19933333333333336,
+     "coverage": 0.4566666666666666,
+     "n_real": 262,
+     "n_syn": 100
+    },
+    "micropapillary": {
+     "fid": 131.82939682289876,
+     "precision": 0.3913043478260869,
+     "recall": 0.6231884057971014,
+     "density": 0.17173913043478262,
+     "coverage": 0.29347826086956524,
+     "n_real": 92,
+     "n_syn": 100
+    },
+    "solid": {
+     "fid": 97.38816780124881,
+     "precision": 0.45999999999999996,
+     "recall": 0.7600000000000001,
+     "density": 0.24466666666666667,
+     "coverage": 0.5266666666666667,
+     "n_real": 581,
+     "n_syn": 100
+    },
+    "cribriform": {
+     "fid": 117.79484203142863,
+     "precision": 0.63,
+     "recall": 0.5966666666666667,
+     "density": 0.3133333333333334,
+     "coverage": 0.49666666666666665,
+     "n_real": 160,
+     "n_syn": 100
+    }
+   },
+   "img_per_s": 14.981646359583277,
+   "seconds_generate": 40.04900300000736,
+   "vram_peak_gb": 3.89170503616333,
+   "cond_accuracy": 0.9266666666666666
+  }
+ ],
+ "chosen_idx": 33,
+ "chosen": {
+  "stage": "D",
+  "weights": "ema_0.9999",
+  "solver": "dpm++",
+  "steps": 10,
+  "cfg": 1.5,
+  "guide": "guide_f0.25"
+ },
+ "chosen_cli": [
+  "--solver",
+  "dpm++",
+  "--steps",
+  "10",
+  "--cfg",
+  "1.5",
+  "--weights",
+  "ema_0.9999",
+  "--guide",
+  "guide_f0.25"
+ ],
+ "chosen_val_fid_intra_official": 92.82271996931308,
+ "seconds_total": 1651.6082191000023
+}

@@ -1,0 +1,31 @@
+{
+  "model": "ldm",
+  "name": "ldm",
+  "ckpt": "C:/Users/niaib/luad_work/ckpt/ldm",
+  "n_images": 1200,
+  "classes": [
+    "lepidic",
+    "acinar",
+    "papillary",
+    "micropapillary",
+    "solid",
+    "cribriform"
+  ],
+  "steps": 20,
+  "solver": "dpm++",
+  "nfe_per_image": 20,
+  "net_evals_per_image": 20,
+  "cfg": 1.0,
+  "cfg_interval": null,
+  "cads": null,
+  "truncation": null,
+  "batch": 64,
+  "dtype": "bf16",
+  "img_per_s": 14.828934065387758,
+  "seconds_generate_incl_vae_decode": 80.92287649999889,
+  "seconds_png_write_tail": 0.009674199998698896,
+  "vram_peak_gb": 2.224895477294922,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "seed": 0,
+  "torch": "2.11.0+cu128"
+}

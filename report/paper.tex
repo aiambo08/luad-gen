@@ -1,0 +1,1004 @@
+% LUAD-Gen — informe técnico completo (sin límite de páginas, decisión del usuario 05/12/2026). Compilar con:
+%   tectonic paper.tex      (XeTeX + BibTeX automáticos)
+% Todas las cifras proceden de results/ (Etapas 1/2: results/*.json; Etapa 4: results/slide/*.json,
+% results/calibration*.json) y de los registros de entrenamiento en luad_work/logs. Figuras de la Etapa 4:
+% report/make_stage4_figs.py. Copia anterior (versión de 6–8 págs.): luad_work/paper_backup_20261205.tex.
+\documentclass[conference,10pt]{IEEEtran}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands,es-nolists]{babel}
+\usepackage{amsmath}
+\usepackage[varg]{newtxmath}            % matemáticas estilo Times
+\usepackage{fontspec}                   % XeTeX (tectonic): Times = TeX Gyre Termes
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.95]
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\x}{\ensuremath{\times}}
+\newcommand{\FID}{\mathrm{FID}}
+\newcommand{\DCR}{\mathrm{DCR}}
+\newcommand{\DAG}{\ensuremath{\Delta_\mathrm{AG}}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator*{\med}{med}
+
+\begin{document}
+
+\title{Síntesis condicionada de patrones de crecimiento del adenocarcinoma de pulmón en una GPU de 8\,GB:
+comparación de familias generativas, calibración de la evaluación y utilidad con pocos datos}
+
+\author{\IEEEauthorblockN{Aibo Ni}
+\IEEEauthorblockA{Aceleradores (APMD) --- Universidad Politécnica de Madrid}}
+
+\maketitle
+
+% =====================================================================================
+\begin{abstract}
+Los patrones micropapilar y papilar del adenocarcinoma de pulmón (LUAD) están infrarrepresentados en los
+biobancos, lo que penaliza a los clasificadores de graduación IASLC/OMS. Entrenamos generadores de parches H\&E
+(256\x256, 0.5\,\um/px) condicionados por patrón sobre ANORAK con 2.5\,GPU-h cada uno en una RTX~4060 Laptop de
+8\,GB: cuatro modelos base (LDM-DDPM, FM-UNet, DiT-S/2-FM y Projected GAN) y tres versiones v2 pre-registradas
+(WSD, \texttt{torch.compile}, REPA, autoguía, LeCam). El mejor, FM-UNet v2, queda a 1.06\x\ de un suelo
+real-vs-real al mismo $n$ en FID intra-clase, con recall 0.61 y sin indicios de copia. Después descubrimos que el
+split original comparte láminas (pacientes) entre train, val y test, y repetimos el estudio, pre-registrado,
+sobre un split por lámina inferida. Tres resultados: (1) \emph{calibración}: en cinco espacios de
+características (Inception, DINOv2, Phikon, CLIP y H-optimus-0), el suelo real-vs-real sin agrupar al estilo
+medigan es entre 2 y 5 veces más optimista que el agrupado; la fuga entre splits rebaja el FID del suelo a
+0.77--0.94\x\ e infla el recall hasta 3.4\x; y el orden de los modelos ya es estable con 50 muestras por clase.
+(2) \emph{Autoguía frente a datos}: con FM-UNet v2 entrenado con distintas fracciones de los parches, la
+mejora en test de la autoguía sobre la mejor configuración sin ella crece de forma monótona al bajar los datos
+(+6.9, +9.4, +15.8 y +20.7\,\% con el 100, 48.5, 22.5 y 9.6\,\%; +4.2 puntos por cada reducción a la mitad,
+$R^2=0.98$, $p=0.009$). Una parada
+temprana en val con guarda de memorización recortó un 37--48\,\% del cómputo con el 10 y el 25\,\%.
+(3) \emph{Utilidad}: un generador entrenado con el \emph{mismo} subconjunto escaso no mejora al clasificador en
+ninguna fracción (resultado negativo pre-registrado); solo ayuda uno entrenado con más láminas (+0.218 de
+macro-F1 con el 10\,\%, IC95 agrupado [0.105, 0.326], $p_\text{Holm}=0.003$). En aceleración, el histograma
+deslizante en Numba es 411\x\ más rápido que Python en la pureza por ventana y \texttt{torch.compile} acelera
+1.4--1.5\x\ el entrenamiento latente.
+\end{abstract}
+
+% =====================================================================================
+\section{Introducción}
+El LUAD es el subtipo histológico más frecuente de cáncer de pulmón y combina patrones lepídico, acinar,
+papilar, micropapilar, sólido y complejos como el cribiforme~\cite{who2021thoracic}. La graduación
+IASLC~\cite{moreira2020iaslc} asigna G3 a todo tumor con $\geq$20\,\% de patrón de alto grado (sólido,
+micropapilar, cribiforme), así que un 20\,\% de micropapilar cambia el grado. En ANORAK~\cite{pan2024anorak} el
+micropapilar ocupa solo el 3.7\,\% de los píxeles anotados. Rebalancear con parches sintéticos \emph{puros} es
+útil solo si son fieles, diversos, no copian el entrenamiento y ayudan al clasificador.
+
+\textbf{Trabajo previo.} El estado del arte en síntesis histológica usa unas $10^4$ veces más cómputo:
+PixCell, unas 3000 horas-nodo DGX-A100~\cite{yellapragada2025pixcell}; CytoSyn, unas 40\,000 GPU-h~\cite{cytosyn2026};
+y también ZoomLDM~\cite{yellapragada2025zoomldm}, STREAM~\cite{stream2026} y PathLDM~\cite{yellapragada2024pathldm}. En
+LUAD, Sprockel Díaz et al.~\cite{sprockel2026luad} generan subtipos con LoRA sobre Stable Diffusion a partir de
+LC25000 (sin papilar ni cribiforme), y no obtienen mejora \textit{downstream}. Zhang et al.~\cite{zhang2026jbhi}
+usan una LDM para la adaptación de dominio, no condicionada por patrón. Las comparaciones entre familias en imagen
+médica~\cite{mullerfranzes2023medfusion,stream2026} no igualan el presupuesto. La fuga de datos entre parches de
+una misma lámina es un problema conocido en patología computacional~\cite{bussola2021leakage}, pero las
+evaluaciones generativas rara vez la controlan.
+
+\textbf{Contribuciones.} El trabajo tiene dos partes. La primera (Etapas~1--2) compara familias generativas a
+igual presupuesto:
+(i) hasta donde sabemos, los primeros generadores condicionados por patrón entrenados sobre ANORAK, con el
+conjunto IASLC completo (cribiforme incluido), curación reproducible y pureza redefinida (\S\ref{sec:datos});
+(ii) una comparación a igual presupuesto (2.5\,GPU-h, 8\,GB) de difusión latente, \textit{flow matching} con UNet
+y Transformer, y una GAN, más una segunda ronda \emph{pre-registrada}, incluida la primera aplicación de la
+autoguía a H\&E que conocemos (\S\ref{sec:metodos}); (iii) un protocolo con selección solo en val, test una vez y
+un suelo real-vs-real refinado (\S\ref{sec:eval}). La segunda parte (Etapa~4, \S\ref{sec:etapa4}) nace de
+detectar que el split original no es disjunto por paciente, y se pre-registró antes de ver resultados:
+(iv) una \emph{calibración} de la evaluación generativa con $n$ pequeño (agrupación, tamaño de muestra, espacio de
+características y fuga); (v) la primera medida, que sepamos, de cómo cambia el beneficio de la autoguía con la
+cantidad de datos de entrenamiento; (vi) un resultado negativo sobre la utilidad de los sintéticos con pocos
+datos, con un brazo oráculo que identifica de dónde sale la ganancia; y (vii) una parada temprana por validación
+con guarda de memorización para generadores latentes. Cierra (viii) un estudio de aceleración CPU/GPU con
+resultados negativos documentados (\S\ref{sec:hpc}).
+
+% =====================================================================================
+\section{Datos}\label{sec:datos}
+\subsection{Fuente y curación}
+\textbf{Fuente.} \textit{Training set} de ANORAK~\cite{pan2024anorak,pan2024zenodo}: 731 crops de hasta
+2000\x2000\,px de 49 WSI de TRACERx con máscaras dispersas por patólogos, solo para uso académico no comercial
+(no redistribuimos parches reales). \textbf{Mapeo.} El orden de columnas de los ficheros auxiliares no coincide
+con los índices de la máscara; fijamos 1\,=\,cribiforme, 2\,=\,micropapilar, 3\,=\,sólido, 4\,=\,papilar,
+5\,=\,acinar, 6\,=\,lepídico, verificado con la tabla de Zenodo, el código, la paleta de las figuras e
+inspección visual (con el orden ingenuo el acinar sería un inverosímil 3.7\,\% de los píxeles).
+\textbf{Resolución.} Los crops están a $\approx$0.456\,\um/px, no a 0.5: evaluamos ventanas nativas de 281\,px
+y las reducimos a 256 con \texttt{INTER\_AREA}.
+
+\textbf{Pureza redefinida.} Las anotaciones trazan solo el epitelio (estroma y luces valen 0), y con la regla
+literal ``$\geq$90\,\% de píxeles del patrón'' sobreviven 21 parches acinares. Exigimos \emph{dominancia}
+$n_k/n_\text{anot}\geq0.9$ y \emph{cobertura} $n_\text{anot}/281^2\geq0.4$, más filtros de tejido (Otsu en
+saturación) y desenfoque (varianza del Laplaciano $\geq$30); paso de 140\,px (70 en micropapilar). dHash no
+encontró casi-duplicados. Resultan 17\,354 parches puros.
+
+\subsection{Split de las Etapas 1--2 (con fuga)}
+El sufijo \texttt{DaNNN} de cada crop parecía identificar el tile de origen. El split 70/15/15 de las Etapas~1--2
+se agrupa por \texttt{DaNNN} y se estratifica por clase (334/85/67 grupos sin intersección, SHA-256 en
+\texttt{splits.json}; Tabla~\ref{tab:datos}).
+
+\textbf{Fuga entre láminas (detectada después).} \texttt{DaNNN} es el índice fila-mayor de la rejilla de tiles
+\emph{dentro} de una lámina, así que el mismo número en dos láminas no relaciona nada. ANORAK no publica el mapa
+de crop a lámina ni a paciente. Ordenando los ficheros \texttt{trainNNN\_DaK} por NNN, K crece en 47 tramos (unos
+366 esperados si el orden fuera aleatorio), que el color y la fecha de las máscaras confirman como láminas (49 en
+ANORAK, una por paciente). Las 47 aparecen en dos o más splits: \textbf{en las Etapas~1--2, train, val y test
+comparten pacientes}. Mantenemos esos resultados (\S\ref{sec:resultados}) con la fuga declarada y medimos su
+efecto en la Etapa~4.
+
+\begin{table}[t]
+\centering
+\caption{Split de las Etapas 1--2 (con fuga): parches por clase (grupos \texttt{DaNNN} entre paréntesis).}
+\label{tab:datos}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{llrrr}
+\toprule
+Patrón & Grado & Train & Val & Test \\
+\midrule
+Lepídico      & bajo        & 2682 (56)  & 359 (17) & 539 (13) \\
+Acinar        & intermedio  & 2788 (106) & 381 (33) & 419 (31) \\
+Papilar       & intermedio  & 2312 (77)  & 262 (26) & 382 (21) \\
+Micropapilar  & alto        & 1131 (38)  & 92 (16)  & 92 (17)  \\
+Sólido        & alto        & 2877 (70)  & 581 (16) & 542 (17) \\
+Cribiforme$^\dagger$ & alto & 1575 (45)  & 160 (17) & 180 (16) \\
+\midrule
+Total         &             & 13\,365    & 1835     & 2154     \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\scriptsize $^\dagger$Clase condicional extra; las métricas se resumen sobre las 5 oficiales.}
+\end{table}
+
+\subsection{Split por lámina de la Etapa 4}\label{sec:split_slide}
+Fusionamos las 4 caídas pequeñas de K que podrían quedar dentro de una misma lámina, lo que da 43 grupos
+conservadores; 42 aportan parches puros. Con tan pocas láminas, y de tamaños desiguales, la estratificación voraz
+se desvía hasta un 117\,\% del 70/15/15 en alguna clase. Por eso buscamos al azar (400\,000 asignaciones, semilla
+1234) la de mínima desviación relativa máxima por clase, con al menos 2 láminas por clase en val y test. El
+criterio solo usa recuentos de etiquetas. Resultado: 26/8/8 láminas, desviación máxima 0.38, y ninguna lámina en
+más de un split (comprobado también con los 47 tramos sin fusionar; Tabla~\ref{tab:slide}). Los parches, filtros
+y topes son los mismos.
+
+\textbf{Subconjuntos anidados.} Para estudiar el régimen de pocos datos construimos subconjuntos del train
+\emph{por lámina} y anidados (10\,\%\,$\subset$\,25\,\%\,$\subset$\,50\,\%), por búsqueda aleatoria de 20\,000
+órdenes de láminas (semilla 1234) que minimiza la desviación por clase. Las fracciones reales de parches son
+0.096, 0.225 y 0.485; por clase van del 6.6 al 13.4\,\% (10\,\%), del 18 al 30\,\% (25\,\%) y del 45 al
+53\,\% (50\,\%). En el 10\,\% el micropapilar, el sólido y el cribiforme salen de \emph{una sola lámina cada
+uno}, una limitación que declaramos.
+
+\begin{table*}[t]
+\centering
+\caption{Split por lámina inferida (Etapa 4): parches por clase y número de láminas entre paréntesis. Los
+subconjuntos f10/f25/f50 son del train y están anidados; la última fila da la fracción real de parches.}
+\label{tab:slide}
+\setlength{\tabcolsep}{5pt}
+\footnotesize
+\begin{tabular}{lrrr|rrr}
+\toprule
+Patrón & Train & Val & Test & f10 & f25 & f50 \\
+\midrule
+Lepídico     & 2671 (8)  & 404 (3) & 505 (2) & 211 (3) & 478 (4) & 1273 (5) \\
+Acinar       & 2607 (19) & 494 (6) & 487 (6) & 313 (3) & 598 (7) & 1214 (12) \\
+Papilar      & 2114 (12) & 283 (3) & 559 (3) & 140 (2) & 645 (5) & 945 (8) \\
+Micropapilar & 1016 (10) & 131 (4) & 168 (4) & 107 (1) & 299 (5) & 500 (8) \\
+Sólido       & 2758 (11) & 709 (3) & 533 (4) & 252 (1) & 497 (5) & 1467 (8) \\
+Cribiforme   & 1376 (11) & 361 (4) & 178 (4) & 185 (1) & 307 (3) & 690 (6) \\
+\midrule
+Total (láminas) & 12\,542 (26) & 2382 (8) & 2430 (8) & 1208 (5) & 2824 (10) & 6089 (18) \\
+Fracción real   & 1 & & & 0.096 & 0.225 & 0.485 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% =====================================================================================
+\section{Métodos}\label{sec:metodos}
+\textbf{Latente.} LDM, FM y DiT trabajan en el latente $4\x32\x32$ del VAE congelado \texttt{sd-vae-ft-ema},
+normalizado por canal. Como la histología es invariante al grupo diédrico $D_4$ y transformar en el latente
+no equivale a hacerlo en la imagen (error relativo 0.71--1.02), se codifican las 8 versiones (106\,920 latentes
+en el split con fuga, residentes en GPU).
+
+\textbf{Modelos base (v1).} \emph{LDM-DDPM}~\cite{ho2020ddpm,rombach2022ldm}: UNet de 75.4\,M parámetros,
+parametrización $v$ y Min-SNR-$\gamma$~\cite{hang2023minsnr}. \emph{FM-UNet}~\cite{lipman2023fm,liu2023rf}: la
+misma UNet con \textit{rectified flow} y $t\sim$ logit-normal~\cite{esser2024sd3}. \emph{DiT-S/2-FM}%
+~\cite{peebles2023dit,ma2024sit}: DiT desde cero (patch 2, dim.\ 384, 12 bloques adaLN-Zero, 32.5\,M) con el
+mismo objetivo FM. LDM frente a FM aísla el \emph{objetivo} y FM-UNet frente a DiT la \emph{arquitectura}. Los
+tres usan token nulo y \textit{label dropout} 0.1 para CFG~\cite{ho2022cfg}, muestreo de clases
+$p_c\propto n_c^{0.5}$, AdamW $10^{-4}$, lote efectivo 128 ($64\x2$) y EMA. \emph{Projected
+GAN}~\cite{sauer2021projected}: generador FastGAN-lite~\cite{liu2021fastgan} condicional (25.2\,M) en píxeles,
+discriminador sobre EfficientNet-lite0 congelada, DiffAugment~\cite{zhao2020diffaug} y pérdida \textit{hinge}.
+StyleGAN2-ADA~\cite{karras2020ada} se descartó porque sus \textit{custom ops} exigen \texttt{nvcc}. La GAN usa el
+\textit{snapshot} con mejor FID intra en val (450\,kimg); la difusión, el checkpoint final.
+
+\textbf{Modelos v2 (pre-registrados).} Tras analizar la Etapa~1 fijamos, \emph{antes} de entrenar, tres
+recetas de la literatura: (a) \emph{FM-UNet v2}: LR WSD~\cite{hagele2024wsd} (decaimiento en el último 20\,\%
+del reloj), \texttt{torch.compile} y tres EMA en paralelo (0.999/0.9995/0.9999); (b) \emph{DiT v2}: lo
+anterior más RMSNorm, SwiGLU, RoPE 2D, QK-norm, pérdida de dirección de velocidad~\cite{yao2025lightningdit} y
+REPA~\cite{yu2025repa} ($\lambda=0.5$, bloque 4) contra Kaiko ViT-B/16~\cite{kaiko2024}, un codificador que
+\emph{no} se usa en ninguna métrica. En histología la evidencia sobre REPA es mixta: en MUPAD no mejora a
+SiT~\cite{mupad2026}, y CytoSyn usa REPA-E~\cite{cytosyn2026} (véase también U-REPA~\cite{urepa2025}); (c)
+\emph{GAN v2}: \textit{fine-tune} con LeCam~\cite{tseng2021lecam} ($\lambda=0.3$) durante 38\,min desde el
+último estado completo (602\,kimg), con \textit{snapshot} elegido por FD Phikon en val. Los v2 de difusión
+guardan además la EMA 0.999 al 6.25/12.5/25\,\% del presupuesto como \emph{guía} para
+autoguía~\cite{karras2024autoguidance}: $\hat v=g+w\,(c-g)$, con $g$ la red poco entrenada. Al ser una
+instantánea del mismo entrenamiento, la guía no cuesta cómputo extra. Los generadores de patología de referencia
+usan CFG~\cite{cytosyn2026,mupad2026}, y fuera de la imagen natural la evidencia sobre la autoguía es
+mixta~\cite{autolora2024,etta2024}.
+
+\textbf{Presupuesto.} 150\,min de reloj por modelo (GAN v2: 150+38), uno tras otro con semilla 1234; las
+interrupciones se reanudaron desde checkpoint descontando el tiempo ya consumido. DiT v2 perdió $\approx$8\,min
+de presupuesto por una suspensión del portátil.
+
+\textbf{Selección en val.} Para cada modelo final se barre, solo en val: solver\x pasos (DPM-Solver++%
+~\cite{lu2022dpmpp} a 10/20 pasos, más UniPC en LDM y Heun en FM/DiT); CFG $\{1,1.5,2,3,4\}$ completa o en
+intervalo~\cite{kynkaanniemi2024interval}; CADS~\cite{sadat2024cads}; y, en v2, EMA y autoguía (guía\x
+$w\in\{1.5,2,2.5,3\}$), entre 22 y 37 configuraciones. El criterio, fijado de antemano, es el mínimo FID intra
+(5 oficiales) con recall $\geq$ mejor$-0.10$; un empate dentro del 2\,\% se resuelve a favor de la opción con
+menos evaluaciones de red (NFE). En la GAN se barre la truncación. En todas las etapas se usan 100 sintéticos
+por clase (semilla 1000) frente a val: con ese $n$ el FID está sesgado al alza y solo sirve para ordenar
+configuraciones.
+
+\subsection{Parada temprana por validación (Etapa 4)}\label{sec:earlystop}
+Con el 10\,\% (1208 parches, 9664 latentes con $D_4$) y 150\,min ($\approx$24\,000 pasos de lote 128), cada
+latente se vería $\approx$300 veces: el régimen en que la difusión memoriza~\cite{somepalli2023forgery,
+kadkhodaie2024generalization}. Para no gastar GPU sin mejora y, sobre todo, para no sobreajustar, los modelos con
+subconjunto usan una parada temprana~\cite{prechelt1998early} fijada antes de entrenarlos (Enmienda~2 del
+pre-registro):
+\begin{itemize}
+\item \emph{Evaluación}: cada 12.5\,min de entrenamiento se generan 200 sintéticos por clase con la EMA
+principal (DPM++ 10 pasos, sin guía, semilla fija, emparejada entre evaluaciones). La puntuación es el FID intra
+Inception (5 oficiales) frente a val. El tiempo de evaluación queda fuera del presupuesto.
+\item \emph{Guardas de admisibilidad}: anti-colapso, recall $\geq$ mejor visto $-0.10$; anti-memorización, la
+fracción de sintéticos con DCR por debajo del percentil 5 de DCR val$\to$train debe ser
+$\leq\max(0.10,\ \text{mínima vista}+0.05)$. El DCR se mide sobre características Inception normalizadas frente
+al \emph{subconjunto usado para entrenar}, expandido a las 8 transformaciones $D_4$.
+\item \emph{Disparo}: tras 3 evaluaciones sin mejora relativa $\geq$1\,\%, nunca antes del 25\,\% del presupuesto
+(37.5\,min). Al disparar se adelanta el enfriamiento WSD (1-$\sqrt{\cdot}$ durante 0.25\x\ los minutos
+transcurridos, el 20\,\% del total como en la receta) y después se para.
+\item \emph{Modelo final}: la mejor evaluación admisible, incluida la final. Si no es la final, el
+post-entrenamiento usa una copia (\texttt{best/}) con sus 3 EMA y solo las guías anteriores a ella.
+\end{itemize}
+Consecuencia declarada: ``mismo cómputo'' pasa a ser ``como mucho 150\,min''. La métrica primaria de la
+línea~2 no se ve afectada, porque compara dos configuraciones de muestreo del \emph{mismo} modelo entrenado.
+
+% =====================================================================================
+\section{Protocolo de evaluación}\label{sec:eval}
+La referencia es el \textbf{test real} y cada modelo final genera 200 sintéticos por clase. Usamos varios
+espacios de características: Inception-v3 con el redimensionado \textit{clean}~\cite{parmar2022cleanfid}, y como
+jueces de dominio DINOv2 ViT-L/14~\cite{oquab2024dinov2,stein2023exposing} y Phikon~\cite{filiot2023phikon}. En
+la Etapa~4 se añaden CLIP ViT-L/14@336~\cite{radford2021clip} con CMMD~\cite{jayasumana2024cmmd} (MMD con kernel
+RBF, $\sigma=10$, sobre CLIP normalizado; robusto con $n$ pequeño) y el modelo fundacional de patología
+H-optimus-0~\cite{hoptimus0}. Ninguno interviene en el entrenamiento. CytoSyn compara siete
+extractores~\cite{cytosyn2026}. En radiología, los extractores médicos no concuerdan mejor con los
+expertos~\cite{woodland2024fid}, así que no damos por supuesto que un espacio ``tenga razón''.
+
+\textbf{FID}~\cite{heusel2017fid} global e intra-clase (media de las 5 oficiales). Con $n<d$ usamos la forma
+exacta $\Tr(\Sigma_r\Sigma_g)^{1/2}=\lVert AB^\top\rVert_*$, donde $A,B$ son las matrices de características
+centradas y escaladas por $1/\sqrt{n-1}$. Es la identidad de FastFID~\cite{mathiasen2020fastfid}, equivalente
+a calcular los autovalores de $\Sigma_r\Sigma_g$ como hace \texttt{torchmetrics}~\cite{detlefsen2022torchmetrics}
+(véase también~\cite{wu2022fid}). Damos IC95 por \textit{bootstrap} y FID$_\infty$~\cite{chong2020fidinf}, que
+se ajustó para $N\geq5000$: con $n=200$ por clase es una extrapolación orientativa. \textbf{Precisión/recall de
+variedad}~\cite{kynkaanniemi2019pr} y \textit{density/coverage}~\cite{naeem2020prdc} ($k=5$, submuestreo
+equilibrado, 5 repeticiones), y \textbf{KID}~\cite{binkowski2018kid}.
+
+\textbf{Memorización}~\cite{platzer2021holdout}. Calculamos el DCR relativo sobre características normalizadas:
+\begin{equation}
+\DCR_{\text{rel}}=\med_i \min_j d(s_i,t_j)\,\big/\,\med_i \min_j d(h_i,t_j),
+\end{equation}
+con $s$ los sintéticos, $t$ el train expandido a las 8 transformaciones $D_4$ (detecta copias rotadas) y $h$ el
+test real. Un valor $\approx$1 es ideal y $\ll$1 indica copia. La \emph{copy rate} es la fracción de sintéticos
+más cerca de train que el percentil 1 de $h\!\to\!t$. No es una garantía de privacidad~\cite{dar2023memorization}.
+La memorización en difusión está documentada, también en imagen
+médica~\cite{carlini2023extracting,gu2023memorization,akbar2025memorization}. No hemos encontrado ningún trabajo
+que expanda el train con $D_4$ para detectar copias rotadas.
+
+\textbf{Utilidad.} La \emph{exactitud condicional} mide qué fracción de sintéticos clasifica en su clase un
+ResNet18~\cite{he2016resnet} entrenado solo con reales. Para el \emph{downstream} se entrena el mismo ResNet18
+(preentrenado en ImageNet, muestreo equilibrado por clase, aumentos diédricos y \textit{color jitter} ligero,
+AdamW, \textit{label smoothing} 0.1, parada temprana en macro-F1 de val con paciencia 4 y restauración del mejor
+epoch, $\leq$5\,min por entrenamiento) con real frente a real más sintéticos, y se compara la macro-F1 en test
+real. En las Etapas~1--2 con 3 semillas y rebalanceo hasta la clase mayoritaria; en la Etapa~4 con 5 semillas y
+los brazos de \S\ref{sec:l3}.
+
+\textbf{Suelo real-vs-real.} medigan~\cite{osuala2023medigan} propone informar de un FID real-real como cota
+inferior y del cociente $r_\FID=\FID_{rr}/\FID_{rs}$, el inverso de nuestro $\times$s, y CytoSyn usa una
+línea base real-real~\cite{cytosyn2026}. Nuestro refinamiento consiste en usar el mismo $n$, agrupar, calcularlo
+por clase y repetirlo en varios espacios. En el split con fuga, las mismas métricas entre val y test dan en
+Inception FID global 19.2 [18.0, 20.4] y FID intra 69.0 (FID$_\infty$ 60.1), con $P=0.64$ y $R=0.70$. Con val
+submuestreado a 200 por clase (5 repeticiones), como los sintéticos, salen 25.0$\pm$0.15 y 76.6$\pm$0.3, con
+$P=0.67$ y $R=0.75$. Train frente a test da FID intra 52.4. \textbf{Los umbrales del enunciado (FID intra
+$<$25, $P>0.75$) no los cumplen ni los datos reales a estos $n$}, así que informamos del cociente frente al suelo
+a igual $n$. La línea~1 de la Etapa~4 (\S\ref{sec:l1}) mide cuánto depende ese suelo de la agrupación, de $n$ y
+de la fuga.
+
+% =====================================================================================
+\section{Resultados de las Etapas 1--2 (split con fuga)}\label{sec:resultados}
+\textit{Todas las cifras de esta sección proceden del split por \texttt{DaNNN}, que comparte pacientes entre
+splits. Son comparaciones internas válidas entre modelos (todos se miden igual), pero los valores absolutos son
+optimistas; la \S\ref{sec:etapa4} los repite sin fuga.}
+
+\begin{table*}[t]
+\centering
+\caption{Etapas 1--2 (split con fuga). Tabla multiaxial en test (Inception, 200 sintéticos/clase,
+configuración elegida en val). Suelo = val$\le$200/clase frente a test. $\times$s = FID intra / FID intra del
+suelo. DCR = DCR relativo; Cop. = copias (\%); Acc. = exactitud condicional. img/s = muestreo extremo a extremo
+con la configuración elegida (incluye decodificar el VAE); VRAM = pico de entrenamiento (GB). Muestreo: $^a$DPM++
+10 pasos (LDM 20) sin CFG; $^b$\textit{snapshot} 450\,kimg, sin truncar; $^c$DPM++ 10, EMA y autoguía ($w$=1.5
+FM, 2 DiT); $^d$LeCam, 725\,kimg, truncación 1. En negrita, el mejor modelo en cada columna.}
+\label{tab:multi}
+\setlength{\tabcolsep}{3.3pt}
+\footnotesize
+\begin{tabular}{lcccccccccccccc}
+\toprule
+& \multicolumn{4}{c}{Calidad} & Fidel. & \multicolumn{2}{c}{Diversidad} & \multicolumn{2}{c}{Memorización} & \multicolumn{2}{c}{Utilidad} & \multicolumn{3}{c}{Coste hardware} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(lr){13-15}
+Modelo & FID gl.\,$\downarrow$ & FID int.\,$\downarrow$ & $\times$s & KID$\cdot10^3$ & $P\uparrow$ & $R\uparrow$ & Cov.\,$\uparrow$ & DCR & Cop. & Acc. & $\Delta$F1 & img/s & VRAM & GPU-h \\
+\midrule
+Suelo (val$_{200}$/test) & 25.0 & 76.6 & 1.00 & 4.1 & 0.67 & 0.75 & 0.66 & 1.02 & 1.0 & 0.74 & --- & --- & --- & --- \\
+Rec.\ VAE val & 34.5 & 86.2 & 1.13 & 16.7 & 0.55 & 0.72 & 0.53 & 1.08 & 0.1 & 0.72 & --- & --- & --- & --- \\
+\midrule
+LDM-DDPM$^a$ & 44.3 & 89.9  & 1.17 & 35.3 & 0.57 & 0.46 & 0.46 & 1.03 & 0.2 & 0.84 & +0.005 & 14.8 & 5.3 & 2.5 \\
+FM-UNet$^a$ & 45.3 & 92.1  & 1.20 & 35.5 & 0.54 & 0.43 & 0.44 & 1.04 & 0.1 & 0.86 & $-$0.002 & 19.0 & 5.3 & 2.5 \\
+DiT-S/2-FM$^a$ & 87.2 & 129.9 & 1.70 & 93.6 & 0.34 & 0.18 & 0.22 & 1.11 & 0.0 & 0.63 & $-$0.008 & 19.9 & 5.2 & 2.5 \\
+Proj.\ GAN$^b$ & 45.0 & 102.3 & 1.34 & 20.2 & 0.77 & 0.07 & 0.52 & 0.96 & 1.2 & \textbf{0.99} & +0.004 & 469 & 5.9 & 2.5 \\
+\midrule
+FM-UNet v2$^c$ & \textbf{34.0} & \textbf{80.9} & \textbf{1.06} & \textbf{19.2} & 0.57 & \textbf{0.61} & 0.55 & 1.01 & 0.25 & 0.92 & +0.008 & 14.2 & 5.2 & 2.5 \\
+DiT v2$^c$ & 36.5 & 86.9 & 1.13 & 19.5 & 0.53 & 0.60 & 0.47 & 1.03 & 0.25 & 0.90 & \textbf{+0.011} & 14.9 & 5.6 & 2.5 \\
+GAN v2$^d$ & 44.8 & 102.7 & 1.34 & 21.5 & \textbf{0.82} & 0.09 & \textbf{0.59} & 0.94 & 2.0 & 0.88 & +0.003 & \textbf{487} & 6.2 & 3.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Etapas 1--2 (split con fuga). FID Inception intra-clase en test (200 sintéticos/clase). Suelo @200 =
+val submuestreado al $n$ de los sintéticos; train--test = todo el train (13\,365) frente a test, una cota
+optimista de lo alcanzable.}
+\label{tab:clase}
+\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\begin{tabular}{lrcc|cccc|ccc}
+\toprule
+Clase & $n_\text{test}$ & Suelo @200 & Train--test & LDM & FM-UNet & DiT-S/2 & GAN & FM-UNet v2 & DiT v2 & GAN v2 \\
+\midrule
+Lepídico     & 539 & 81.4  & 49.9  & 73.1  & 73.2  & 93.3  & 85.4  & \textbf{71.9}  & 76.8  & 74.8 \\
+Acinar       & 419 & 63.4  & 40.0  & 84.5  & 90.2  & 129.7 & 84.0  & \textbf{68.9}  & 74.6  & 106.8 \\
+Papilar      & 382 & 67.6  & 39.5  & 84.6  & 86.0  & 117.1 & 87.1  & \textbf{77.3}  & 79.1  & 86.9 \\
+Micropapilar & 92  & 120.3 & 103.6 & 128.8 & 129.8 & 168.9 & 150.3 & \textbf{116.9} & 125.3 & 167.5 \\
+Sólido       & 542 & 50.4  & 28.9  & 78.5  & 81.4  & 140.4 & 104.9 & \textbf{69.5}  & 78.5  & 77.5 \\
+\midrule
+Media 5 ofic.&     & 76.6  & 52.4  & 89.9  & 92.1  & 129.9 & 102.3 & \textbf{80.9}  & 86.9  & 102.7 \\
+Cribiforme   & 180 & 76.2  & 57.5  & 87.7  & 88.7  & 148.8 & 119.9 & \textbf{76.4}  & 79.0  & 109.4 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{gallery_models.jpg}
+\caption{Muestras de test de cuatro modelos (Etapa 2): las tres primeras de cada carpeta, sin selección.
+Columnas con el mismo índice comparten semilla. Los tres modelos latentes convierten el mismo ruido en casi la
+misma composición y solo difieren en los detalles. La GAN no comparte ese mapa.}
+\label{fig:galeria}
+\end{figure*}
+
+La Tabla~\ref{tab:multi} resume las seis dimensiones y la Tabla~\ref{tab:clase} desglosa el FID por clase. Las
+cifras de test corresponden a la configuración elegida en val, y el test se evaluó una sola vez por modelo.
+
+\textbf{Calidad frente al suelo.} FM-UNet v2 es el mejor modelo en FID global (34.0), FID intra (80.9,
+1.06\x\ el suelo), KID y recall (0.61), seguido de DiT v2 (1.13\x) y LDM (1.17\x). Ningún modelo cae dentro
+del IC del suelo (76.6$\pm$0.3), pero en lepídico casi todos quedan \emph{por debajo} del suelo, y FM-UNet v2
+también en micropapilar (Tabla~\ref{tab:clase}). Esto es posible porque el suelo compara dos muestras pequeñas de
+grupos distintos, mientras que el generador aprende de todo el train. Esto matiza la ``cota inferior óptima'' de
+medigan~\cite{osuala2023medigan}: con grupos disjuntos y $n$ pequeño, el suelo val--test no es una cota inferior
+estricta, y train--test (52.4) es más baja. La precisión de los mejores modelos de difusión (0.53--0.57) queda
+por debajo de la del suelo (0.67); la GAN invierte el compromiso ($P=0.82$, $R=0.09$).
+
+\textbf{Objetivo, arquitectura y receta.} A igual presupuesto, el objetivo FM y el DDPM empatan con la misma UNet
+(92.1 frente a 89.9; en imagen médica, FM se ha propuesto sobre todo por su muestreo con pocos
+pasos~\cite{motfm2025,geneflow2025}), y la arquitectura sí importa: DiT-S/2 desde cero es el peor (129.9). Las
+recetas v2 lo cambian. La Tabla~\ref{tab:sel} separa el efecto del entrenamiento del de la guía, siempre en val.
+Sin guía, la receta v2 mejora el FID intra de DiT un 11\,\% (130.8$\to$116.4), pero el de FM-UNet solo un 2\,\%
+(98.9$\to$97.2). En ambos, la autoguía con la guía al 25\,\% del presupuesto es la palanca dominante
+($-$18\,\% y $-$5\,\% frente a sin guía, con recall de 0.33$\to$0.61 en DiT). En cambio, CFG, CFG en intervalo y
+CADS quedan dentro del empate del 2\,\% o empeoran, por lo que en v1 val eligió siempre ``sin CFG''. La longitud
+de la EMA apenas influye ($\le$1\,\%).
+
+\begin{table}[t]
+\centering
+\caption{Etapas 1--2. FID intra (5 oficiales) en \emph{val} ($n=100$/clase, solo para ordenar) según la guía:
+el mejor de cada familia y su recall. DPM++ 10 pasos (LDM: 20).}
+\label{tab:sel}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Modelo & Sin guía & Mejor CFG & CADS & Autoguía & $R$ (elegido) \\
+\midrule
+LDM        & \textbf{96.4} & 96.5  & 99.0  & ---  & 0.44 \\
+FM-UNet    & 98.9 & 98.7  & 105.4 & ---  & 0.47 \\
+DiT-S/2    & 130.8 & 128.7 & 137.4 & --- & 0.22 \\
+FM-UNet v2 & 97.2 & 96.3  & 104.2 & \textbf{92.8} & 0.60 \\
+DiT v2     & 116.4 & 111.8 & 123.1 & \textbf{95.1} & 0.61 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{La GAN y LeCam.} El \textit{fine-tune} con LeCam deja la GAN casi igual (FID intra 102.7 frente a
+102.3, $R$ 0.09 frente a 0.07) y desplaza el error de clase: mejora lepídico y sólido, empeora acinar y
+micropapilar, y la exactitud condicional baja de 0.99 a 0.88. Es la única familia con $\DCR_\text{rel}<1$
+(0.94--0.96) y con más copias que el suelo (1.2--2.0\,\% frente a 1.0\,\%). Junto con el recall nulo en DINOv2 y
+Phikon (Tabla~\ref{tab:enc}), esto describe un colapso de modos hacia regiones densas del train, que LeCam no
+corrige con 38\,min adicionales. El colapso por clase con pocos datos ya se ha descrito en GAN
+condicionales~\cite{shahbazi2023collapse,gsr2022}. Lo que muestra nuestro experimento es que un \textit{fine-tune}
+con LeCam no lo repara.
+
+\textbf{Codificadores.} La Tabla~\ref{tab:enc} repite el cociente frente al suelo en DINOv2-L y Phikon.
+El ranking de los modelos de difusión se mantiene (FM-UNet v2 y DiT v2 primeros en los tres espacios), pero la
+GAN pasa de 1.34\x\ en Inception a 3.7--4.0\x\ en DINOv2. Es lo que cabe esperar de un discriminador proyectado
+sobre características de ImageNet, que optimiza justo lo que mide Inception~\cite{kynkaanniemi2023imagenet}. El
+FD intra DINOv2 de LDM (132.8) coincide con el de la reconstrucción VAE de val (132.6): ese modelo ya está en el
+techo del VAE, y solo los v2 lo superan. La línea~1 (\S\ref{sec:l1}) extiende este análisis a cinco espacios y a
+varios $n$.
+
+\begin{table}[t]
+\centering
+\caption{Etapas 1--2. Cociente FD intra / suelo@200 por codificador y recall global en DINOv2 (suelo 0.72).}
+\label{tab:enc}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Modelo & Inception & DINOv2-L & Phikon & $R_\text{DINOv2}$ \\
+\midrule
+Rec.\ VAE val & 1.13 & 1.90 & 1.27 & 0.42 \\
+\midrule
+LDM        & 1.17 & 1.90 & 1.24 & 0.08 \\
+FM-UNet    & 1.20 & 2.22 & 1.28 & 0.08 \\
+DiT-S/2    & 1.70 & 3.85 & 1.65 & 0.01 \\
+GAN        & 1.34 & 4.00 & 1.80 & 0.00 \\
+FM-UNet v2 & \textbf{1.06} & \textbf{1.69} & \textbf{1.21} & \textbf{0.31} \\
+DiT v2     & 1.13 & 1.74 & 1.30 & 0.23 \\
+GAN v2     & 1.34 & 3.72 & 1.74 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Memorización.} No detectamos plagio en los modelos de difusión: el $\DCR_\text{rel}$ va de 1.01 a
+1.11, y hay $\le$0.25\,\% de copias frente al 1.0\,\% del suelo. En micropapilar, la clase con más riesgo
+(1131 parches de 38 grupos con solape del 75\,\%), el DCR relativo va de 0.97 a 1.13, con $\le$0.5\,\% de
+copias.
+
+\textbf{Utilidad.} Los sintéticos de FM-UNet v2 y DiT v2 se clasifican bien (exactitud condicional 0.92/0.90
+frente a 0.74 de los reales, de modo que son más ``prototípicos'' que los reales). Aun así, el aumento
+\emph{downstream} es pequeño: la macro-F1 pasa de 0.727$\pm$0.005 a 0.738$\pm$0.002 con DiT v2 (+0.011) y el
+recall de micropapilar de 0.786$\pm$0.035 a 0.855$\pm$0.013. Con 3 semillas, el $t$ de Welch da $p=0.055$
+(F1) y $p=0.063$ (micropapilar) sin corregir, y DiT v2 es el mejor de siete generadores. $+0.069$ de recall
+equivale a unos 6 de 92 parches de test, procedentes de 17 grupos correlacionados. Por eso lo tomamos como un
+indicio, no como una ganancia demostrada. Los modelos v1 dan $|\Delta\text{F1}|\le0.008$. Esto encaja con la
+literatura: las ganancias grandes aparecen con pocas etiquetas reales~\cite{graikos2024}, son de menos de un
+punto con datos completos~\cite{pcam2024synthetic}, el rebalanceo ingenuo no siempre
+ayuda~\cite{benitodelvalle2025midog}, y en LUAD no se había observado mejora~\cite{sprockel2026luad}. La línea~3
+(\S\ref{sec:l3}) lo estudia sin fuga y con pocos datos.
+
+\textbf{Cualitativo.} En la Fig.~\ref{fig:galeria}, con la misma semilla, LDM, FM-UNet v2 y DiT v2 (objetivos
+y arquitecturas distintos) generan la misma composición, y solo cambian la nitidez y los detalles. Es la
+reproducibilidad entre modelos descrita en imagen
+natural~\cite{zhang2024reproducibility,kadkhodaie2024generalization,straightfm}, que aquí confirmamos en H\&E.
+Hay un factor de confusión: los tres comparten el VAE. Aparecen también artefactos verdes (tinta de marcado del
+tejido) en papilar, aprendidos del train. CytoSyn filtra estos artefactos~\cite{cytosyn2026}, y otros trabajos
+los sintetizan a propósito~\cite{destroyme}.
+
+% =====================================================================================
+\section{Etapa 4: split por lámina, calibración, autoguía con pocos datos y utilidad}\label{sec:etapa4}
+\textbf{Pre-registro.} El plan de la Etapa~4 (tres líneas, métricas primarias, hipótesis y análisis) se fijó
+por escrito antes de cualquier resultado. Hubo dos enmiendas, también anteriores a los resultados que afectan:
+la Enmienda~1 traslada todo al split por lámina (\S\ref{sec:split_slide}) y sustituye los modelos de
+referencia por \texttt{flow\_v2\_slide} (FM-UNet v2 con la misma receta y 150\,min, entrenado con el split por
+lámina); la Enmienda~2 añade la parada temprana de \S\ref{sec:earlystop} a los modelos con subconjunto. DiT v2
+queda fuera de la Etapa~4 por presupuesto de GPU. Las hipótesis y su resultado se resumen en la
+Tabla~\ref{tab:prereg}.
+
+\begin{table}[t]
+\centering
+\caption{Hipótesis pre-registradas de la Etapa 4 y resultado.}
+\label{tab:prereg}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{p{0.60\columnwidth}p{0.30\columnwidth}}
+\toprule
+Hipótesis / medida & Resultado \\
+\midrule
+L1 (descriptiva): diferencia suelo agrupado / no agrupado; $n$ con orden estable ($\tau\geq0.8$); concordancia
+entre espacios & No agrupado 2--5\x\ optimista; estable desde $n=50$; $\tau$ 0.52--0.90 \\
+H2: $\DAG(10\%)>\DAG(25\%)>\DAG(50\%)>\DAG(100\%)$, tendencia en $\log f$ & \textbf{Se cumple} (pendiente
+$-0.061$, $p=0.009$) \\
+H2b: $\DAG(100\%)>0$ en test & \textbf{Se cumple} (+0.069$\pm$0.008) \\
+H3: con $f\leq25\%$ y generador del mismo subconjunto, $\Delta$F1$>0$ con IC95 sin 0 tras Holm &
+\textbf{No se cumple} \\
+H3b: ganancia pequeña con 100\,\% real; saturación o inversión con 2\x\ & Ninguna significativa; 2\x\ peor que
+1\x \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -------------------------------------------------------------------------------------
+\subsection{Línea 1: calibración de la evaluación}\label{sec:l1}
+\textbf{Diseño.} Todo se calcula sobre características ya cacheadas, con 200 réplicas y láminas inferidas como
+grupos, en los dos splits y en cinco espacios: (1a) el suelo \emph{no agrupado} al estilo
+medigan~\cite{osuala2023medigan} (dos mitades aleatorias del mismo test, que comparten láminas) frente al suelo
+val$\to$test; (1c) un barrido de $n\in\{50,100,200,400\}$ por clase (en el split por lámina, hasta 200) para el
+suelo y para los siete modelos de las Etapas~1--2, con 400 sintéticos nuevos por clase (semilla 2); (1d) la
+estabilidad del orden de los modelos con la $\tau$ de Kendall~\cite{kendall1938} entre valores de $n$ y entre
+espacios; (1e) el cociente frente al suelo en cada espacio; y (1f) el inflado del suelo por la fuga, comparando
+val$\to$test en ambos splits. En CLIP la métrica principal es CMMD.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{s4_calibration.png}
+\caption{Línea 1. (a) Cociente entre el FID intra (5 oficiales) del suelo no agrupado (mitades del mismo test) y
+el del suelo val$\to$test, por espacio y split: valores $<1$ indican optimismo. (b) Efecto de la fuga a $n=200$:
+cociente del FID val$\to$test con fuga frente a por lámina ($<1$: la fuga lo rebaja) y del recall ($>1$: lo
+infla).}
+\label{fig:calib}
+\end{figure*}
+
+\textbf{1a: el suelo sin agrupar es optimista.} Dos mitades del mismo test que comparten láminas parecen mucho
+más cercanas entre sí que val y test (Fig.~\ref{fig:calib}a): el FID intra baja a 0.60\x\ (Inception), 0.40\x\
+(DINOv2), 0.25\x\ (Phikon), 0.44\x\ (CLIP) y 0.34\x\ (H-optimus-0) en el split con fuga, y a 0.51/0.36/0.18/0.34/
+0.30\x\ en el split por lámina. El recall sube entre +0.18 y +0.74 y la cobertura entre +0.38 y +0.90. Los
+espacios de patología (Phikon, H-optimus-0) son los más sensibles a la identidad de la lámina. Si las mitades se
+hacen disjuntas por lámina dentro del test, el suelo \emph{sube} (1.29--1.76\x\ el de val$\to$test), porque cada
+mitad tiene la mitad de láminas. \emph{Un suelo real-vs-real sin agrupar es entre 2 y 5 veces más optimista que
+el agrupado}, y un generador comparado con él parecería mucho peor de lo que es.
+
+\textbf{1c--1d: tamaño de muestra y estabilidad del orden.} El FID intra depende mucho de $n$: el suelo Inception
+del split con fuga pasa de 108.0$\pm$1.6 ($n=50$) a 88.9, 76.6 y 69.7$\pm$0.1 ($n=400$). Por eso solo tiene
+sentido comparar con el suelo al mismo $n$. El cociente frente al suelo es casi constante para los buenos modelos
+de difusión (FM-UNet v2: 1.06, 1.07, 1.08, 1.06), pero \emph{crece} con $n$ para la GAN (1.17$\to$1.38) y para
+DiT-S/2 (1.47$\to$1.74): con pocas muestras su falta de diversidad no se ve. El orden de los siete modelos es
+estable ya con $n=50$ en los cinco espacios (mediana de $\tau(50\to100)$ entre 0.81 y 0.90; $\tau(200\to400)$
+entre 0.90 y 1.00). Lo que no es estable es el orden \emph{entre} espacios: a $n=400$, la $\tau$ mediana va de
+0.52 (Phikon--CLIP) a 0.90 (Inception--CLIP, DINOv2--Phikon y DINOv2--H-optimus-0).
+
+\begin{table}[t]
+\centering
+\caption{Línea 1e (split con fuga, $n=400$/clase): FD intra / suelo en cinco espacios. En CLIP, entre
+paréntesis, CMMD (\x$10^3$); suelo CMMD 0.059.}
+\label{tab:calib5}
+\setlength{\tabcolsep}{2.8pt}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Modelo & Inception & DINOv2 & Phikon & CLIP (CMMD) & H-opt.-0 \\
+\midrule
+LDM        & 1.16 & 1.93 & 1.24 & 2.66 (0.397) & 1.66 \\
+FM-UNet    & 1.20 & 2.24 & 1.30 & 3.23 (0.490) & 1.78 \\
+DiT-S/2    & 1.74 & 3.90 & 1.69 & 5.28 (0.877) & 2.30 \\
+GAN        & 1.38 & 4.08 & 1.83 & 4.25 (0.785) & 2.33 \\
+FM-UNet v2 & \textbf{1.06} & \textbf{1.67} & \textbf{1.21} & 2.56 (0.363) & \textbf{1.52} \\
+DiT v2     & 1.12 & 1.77 & 1.30 & \textbf{2.49 (0.340)} & 1.64 \\
+GAN v2     & 1.38 & 3.91 & 1.79 & 4.67 (0.875) & 2.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{1e: el espacio decide cuánto se castiga el colapso.} La Tabla~\ref{tab:calib5} extiende la
+Tabla~\ref{tab:enc}. FM-UNet v2 es el mejor en cuatro de cinco espacios; en CLIP, DiT v2 lo supera por poco
+(2.49 frente a 2.56; CMMD 0.340 frente a 0.363). La GAN sigue siendo el caso extremo: 1.38\x\ el suelo en
+Inception, pero 4.08\x\ en DINOv2, 4.25\x\ en CLIP y 2.33\x\ en H-optimus-0. Replica en H\&E lo descrito en
+imagen natural~\cite{kynkaanniemi2023imagenet,stein2023exposing}: Inception premia a quien optimiza contra
+características de ImageNet.
+
+\textbf{1f: cuánto infla la fuga.} A $n=200$, el FID intra val$\to$test con fuga es 0.86\x\ el del split por
+lámina en Inception (76.6 frente a 89.3), 0.94\x\ en DINOv2, 0.77\x\ en Phikon, 0.79\x\ en CLIP y 0.84\x\ en
+H-optimus-0 (Fig.~\ref{fig:calib}b). El recall del suelo se infla mucho más: 0.71 frente a 0.49 en Inception,
+0.48 frente a 0.17 en Phikon y 0.53 frente a 0.16 en H-optimus-0. La fuga también infla al clasificador: con el
+mismo protocolo (3 semillas), el ResNet18 con datos reales pasa de macro-F1 0.727 (con fuga) a 0.591 (por
+lámina).
+
+% -------------------------------------------------------------------------------------
+\subsection{El modelo de referencia sin fuga}\label{sec:ref_slide}
+\texttt{flow\_v2\_slide} (24\,294 pasos en 150\,min) eligió en val DPM++ 10 pasos, EMA 0.9999 y autoguía $w=2$
+con la guía del 25\,\%. La mejor configuración sin guía tenía un FID en val algo menor (111.1 frente a 112.2),
+pero su recall (0.47) quedaba más de 0.10 por debajo del mejor (0.62), y el criterio pre-registrado la descarta.
+En test (Tabla~\ref{tab:slide_models}) obtiene FID intra 93.3 frente a un suelo de 89.4 al mismo $n$: 1.04\x,
+frente a 1.06\x\ de FM-UNet v2 en el split con fuga. Es decir, \emph{la calidad relativa al suelo se mantiene sin
+fuga}; lo que cambia es la escala absoluta, que sube un 15--17\,\% en ambos (80.9$\to$93.3 y 76.6$\to$89.4),
+coherente con el 0.86\x\ de 1f. En DINOv2 el cociente es 1.70\x\ (1.69\x\ con fuga) y en Phikon 1.10\x. La
+exactitud condicional es 0.92, el DCR relativo 0.97 y la tasa de copias 2.0\,\%, más que con fuga (0.25\,\%):
+con test de láminas distintas, la referencia $h\!\to\!t$ está más lejos del train y el umbral del percentil 1 es
+más permisivo, así que la comparación de copias entre splits no es directa.
+
+% -------------------------------------------------------------------------------------
+\subsection{Línea 2: entrenar con menos datos y autoguía}\label{sec:l2}
+\textbf{Entrenamiento y parada temprana.} La Fig.~\ref{fig:early} muestra la evaluación periódica en val. Con el
+10\,\% el FID en val baja hasta 139.2 a los 62.5\,min, pero desde los 37.5\,min la fracción de sintéticos
+demasiado cerca del subconjunto supera la guarda (0.107, 0.128, 0.175) y la tasa de copias llega a 0.09 (lo
+esperado es $\approx$0.01): el modelo memoriza. La parada eligió la evaluación de los 25\,min (paso 4021; FID val
+154.7) y paró a los 78.1\,min tras el enfriamiento, durante el cual el FID en val \emph{empeoró} (146.1 al final,
+con 0.18 de memorización). Con el 25\,\% el patrón se repite más tarde: la mejor evaluación admisible es la de
+37.5\,min (paso 6113; 127.6); después el FID solo mejora un 4\,\% y siempre por encima de la guarda; paró a los
+93.8\,min. Con el 50\,\% la memorización nunca cruza la guarda (máximo 0.082), el modelo mejora hasta los
+112.5\,min (paso 17\,412; 106.9) y agota los 150\,min sin disparar. La parada ahorró 72 y 56\,min de GPU con el
+10 y el 25\,\% (48 y 37\,\% del presupuesto); las evaluaciones costaron 8.6, 10.7 y 28.9\,min, fuera del
+presupuesto.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{s4_early_stop.png}
+\caption{Línea 2. Parada temprana en val de FM-UNet v2 con el 10/25/50\,\% de los datos. (a) FID intra Inception
+en val (200/clase, EMA principal, sin guía, semilla fija). (b) Fracción de sintéticos con DCR por debajo del
+percentil 5 de val$\to$subconjunto ($D_4$); la línea discontinua es la guarda de memorización.}
+\label{fig:early}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Etapa 4 (split por lámina). Test con 200 sintéticos/clase y la configuración elegida en val. Suelo =
+val$\le$200/clase frente a test (5 repeticiones). $\times$s = FID intra / suelo (Inception) y FD intra / suelo
+(DINOv2). Cop. = copias (\%). Min. = minutos de entrenamiento (sin evaluaciones); paso = paso del modelo
+evaluado. Configuración: DPM++ 10 pasos, autoguía con la guía indicada (fracción del presupuesto nominal).}
+\label{tab:slide_models}
+\setlength{\tabcolsep}{3.2pt}
+\footnotesize
+\begin{tabular}{lcccccccccccccc}
+\toprule
+& \multicolumn{8}{c}{Inception} & \multicolumn{3}{c}{DINOv2-L} & \multicolumn{3}{c}{Entrenamiento} \\
+\cmidrule(lr){2-9}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+Modelo & FID gl. & FID int. & $\times$s & $P$ & $R$ & Cov. & DCR & Cop. & FD int. & $\times$s & $R$ & Min. & Paso & Guía ($w$) \\
+\midrule
+Suelo (val$_{200}$/test) & 36.5 & 89.4 & 1.00 & 0.54 & 0.57 & 0.51 & --- & --- & 74.9 & 1.00 & 0.55 & --- & --- & --- \\
+\midrule
+100\,\% (\texttt{flow\_v2\_slide}) & \textbf{41.7} & \textbf{93.3} & \textbf{1.04} & 0.38 & \textbf{0.61} & \textbf{0.41} & 0.97 & 2.0 & \textbf{127.7} & \textbf{1.70} & \textbf{0.33} & 150 & 24\,294 & 0.25 (2) \\
+48.5\,\% (f50) & 44.3 & 99.9 & 1.12 & 0.40 & 0.52 & 0.38 & 0.99 & 1.3 & 160.8 & 2.15 & 0.23 & 150 & 17\,412 & 0.25 (2.5) \\
+22.5\,\% (f25) & 49.8 & 111.2 & 1.24 & 0.38 & 0.38 & 0.35 & 1.00 & 2.2 & 185.4 & 2.48 & 0.16 & 93.8 & 6113 & 0.125 (2.5) \\
+9.6\,\% (f10) & 52.5 & 133.7 & 1.50 & \textbf{0.41} & 0.26 & 0.33 & 1.02 & 1.5 & 195.2 & 2.61 & 0.05 & 78.1 & 4021 & 0.0625 (2) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Calidad en test frente a la cantidad de datos.} La Tabla~\ref{tab:slide_models} muestra una degradación
+ordenada: el FID intra pasa de 93.3 (100\,\%) a 99.9, 111.2 y 133.7, y el recall de 0.61 a 0.52, 0.38 y 0.26. Con
+la mitad de los parches (18 de 26 láminas) se recupera el 84\,\% de la distancia en FID entre el 10\,\% y el 100\,\%, pero solo el
+75\,\% en recall: la fidelidad se recupera antes que la diversidad. La precisión apenas cambia (0.38--0.41): con
+pocos datos el modelo sigue generando parches plausibles, pero de menos modos. La exactitud condicional cae de
+0.92 a 0.88, 0.81 y 0.66, sobre todo en lepídico con el 25\,\% (0.48). Ningún modelo copia en test (DCR relativo
+0.97--1.02, copias 1.3--2.2\,\%), aunque ese DCR se mide frente al train completo y es menos sensible a copias del
+subconjunto que la guarda de entrenamiento. La Tabla~\ref{tab:slide_clase} da el detalle por clase.
+
+\begin{table}[t]
+\centering
+\caption{Etapa 4. FID Inception intra-clase en test por fracción (200 sintéticos/clase). Suelo @200 y
+train--test como en la Tabla~\ref{tab:clase}, en el split por lámina.}
+\label{tab:slide_clase}
+\setlength{\tabcolsep}{2.6pt}
+\footnotesize
+\begin{tabular}{lcc|cccc}
+\toprule
+Clase & Suelo & Tr.--test & 100\,\% & f50 & f25 & f10 \\
+\midrule
+Lepídico     & 102.6 & 62.1 & \textbf{115.9} & 130.0 & 131.5 & 164.3 \\
+Acinar       & 77.7  & 42.5 & \textbf{70.3}  & 70.4  & 90.6  & 85.5 \\
+Papilar      & 74.2  & 50.8 & \textbf{89.1}  & 90.0  & 101.2 & 131.1 \\
+Micropapilar & 113.9 & 99.9 & 120.2 & \textbf{111.5} & 116.1 & 162.7 \\
+Sólido       & 78.6  & 37.7 & \textbf{71.3}  & 97.6  & 116.6 & 124.9 \\
+\midrule
+Media 5 ofic.& 89.4  & 58.6 & \textbf{93.3}  & 99.9  & 111.2 & 133.7 \\
+Cribiforme   & 96.5  & 78.0 & 95.3  & 94.7  & 92.3  & \textbf{90.8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Ablación de la autoguía (métrica primaria de la línea~2).} Para cada modelo tomamos de la rejilla ya
+evaluada en val, con el mismo criterio de selección aplicado dentro de cada familia, (i) la mejor configuración
+\emph{sin} autoguía (sin guía, CFG, CFG en intervalo o CADS) y (ii) la mejor \emph{con} autoguía, y evaluamos
+ambas en test con 3 semillas de muestreo nuevas (10, 11, 12) $\times$ 200 por clase. La métrica es
+$\DAG=1-\FID(\text{ii})/\FID(\text{i})$, emparejada por semilla (Tabla~\ref{tab:ag}, Fig.~\ref{fig:ag}).
+
+\begin{table*}[t]
+\centering
+\caption{Línea 2. Ablación de la autoguía en test (3 semillas $\times$ 200/clase; media $\pm$ sd). (i) = mejor
+configuración sin autoguía; (ii) = mejor con autoguía; ambas elegidas en val. Todas con DPM++ 10 pasos.}
+\label{tab:ag}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\begin{tabular}{lcllcccccc}
+\toprule
+& & & & \multicolumn{2}{c}{FID int. Inception} & & \multicolumn{2}{c}{FD int. DINOv2} & Recall \\
+\cmidrule(lr){5-6}\cmidrule(lr){8-9}
+Modelo & $f$ & (i) & (ii) & (i) & (ii) & $\DAG$ & (i) & (ii) & (i)$\to$(ii) \\
+\midrule
+100\,\% & 1.000 & sin guía, EMA .9999 & guía 0.25, $w$=2 & 97.4$\pm$1.8 & 90.7$\pm$2.4 & +0.069$\pm$0.008 & 152.5 & 128.7 & 0.50$\to$0.67 \\
+f50 & 0.485 & sin guía, EMA .999 & guía 0.25, $w$=2.5 & 109.9$\pm$1.1 & 99.5$\pm$1.7 & +0.094$\pm$0.010 & 188.4 & 156.9 & 0.29$\to$0.51 \\
+f25 & 0.225 & CFG 1.5 + CADS & guía 0.125, $w$=2.5 & 129.7$\pm$0.1 & 109.2$\pm$0.6 & +0.158$\pm$0.005 & 258.1 & 180.9 & 0.15$\to$0.41 \\
+f10 & 0.096 & CFG 4 en intervalo & guía 0.0625, $w$=2 & 166.5$\pm$1.5 & 132.1$\pm$1.6 & +0.207$\pm$0.003 & 372.5 & 198.0 & 0.10$\to$0.31 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{s4_ag_fraction.png}
+\caption{Línea 2. (a) FID intra en test de la mejor configuración sin autoguía (i) y con ella (ii) frente a la
+fracción real de datos (3 semillas). (b) $\DAG$ por semilla (puntos claros) y media, con la regresión sobre
+$\ln f$.}
+\label{fig:ag}
+\end{figure*}
+
+\textbf{H2 se cumple.} $\DAG$ crece de forma monótona al reducir los datos: +0.069 (100\,\%), +0.094 (48.5\,\%),
++0.158 (22.5\,\%) y +0.207 (9.6\,\%), en las tres semillas y con desviaciones de 0.003--0.010. La regresión
+pre-registrada sobre $\ln f$ da $\DAG=0.062-0.061\ln f$: \textbf{unos 4.2 puntos más de mejora cada vez que los
+datos se reducen a la mitad} ($R^2=0.98$, $p=0.009$ con las 4 medias; con las 12 semillas, $R^2=0.97$; IC95 de la
+pendiente por remuestreo de semillas [$-$0.064, $-$0.058]). Las secundarias apuntan en la misma dirección y
+con más fuerza: en DINOv2 la autoguía reduce el FD un 16\,\% con el 100\,\% y un 47\,\% con el 10\,\%, y el recall
+se multiplica por 1.3--3.1. Sin autoguía, el recall con el 10--25\,\% es 0.10--0.15: los modelos sin guía
+colapsan, y una guía temprana del propio entrenamiento lo corrige en buena parte. La fracción óptima de la guía
+baja con los datos (0.25 con el 50--100\,\%, 0.125 con el 25\,\%, 0.0625 con el 10\,\%), coherente con que, al
+parar antes, la guía nominal del 25\,\% queda relativamente más entrenada.
+
+Hay dos matices. Primero, con el 100\,\% la configuración (i) ganaba en FID en val (111.1 frente a 112.2), pero
+(ii) gana un 7\,\% en test con tres semillas: la selección con 100 sintéticos por clase frente a val (8 láminas)
+es ruidosa para diferencias de este tamaño, como anticipaba 1c. Segundo, hay un solo entrenamiento por fracción, así que las semillas solo miden
+la variación del muestreo; la inferencia honesta es la de $n=4$ medias.
+
+% -------------------------------------------------------------------------------------
+\subsection{Línea 3: utilidad para clasificar}\label{sec:l3}
+\textbf{Diseño.} \emph{3a} (100\,\% real): baseline; real + sintéticos de \texttt{flow\_v2\_slide} en proporción
+0.5\x, 1\x\ y 2\x\ de $n_c$ por clase, y rebalanceo hasta la clase mayoritaria; y un brazo solo con sintéticos
+(1\x). \emph{3b} (fracción $f$): baseline con el subconjunto; subconjunto + sintéticos del generador entrenado
+con \emph{ese mismo} subconjunto (rebalanceo y 1\x); y un brazo \emph{oráculo}: subconjunto + sintéticos de
+\texttt{flow\_v2\_slide} (1\x), etiquetado de antemano como cota superior con fuga, porque ese generador vio las
+láminas que el subconjunto no tiene. Los sintéticos usan la configuración elegida en val de cada generador y una
+semilla nueva (3). Cada brazo se entrena con 5 semillas. \emph{Análisis}: $\Delta$macro-F1 (5 oficiales) frente
+al baseline de la misma fracción, con IC95 por \textit{bootstrap} agrupado por lámina de
+test~\cite{field2007clustered} (2000 réplicas; cada réplica repondera los parches según la multiplicidad de su
+lámina y promedia la métrica sobre las 5 semillas), $p$ bilateral por \textit{bootstrap} y
+Holm~\cite{holm1979} sobre los brazos de cada fracción. Secundaria: $\Delta$recall de micropapilar.
+
+\begin{table}[t]
+\centering
+\caption{Línea 3. Macro-F1 (5 oficiales) en test, media $\pm$ sd de 5 semillas, y $\Delta$ frente al baseline
+de la misma fracción con IC95 agrupado por lámina (8 láminas de test) y $p$ de Holm. $n_\text{sin}$ = sintéticos
+añadidos.}
+\label{tab:l3}
+\setlength{\tabcolsep}{2.2pt}
+\footnotesize
+\begin{tabular}{llrccc}
+\toprule
+$f$ & Brazo & $n_\text{sin}$ & macro-F1 & $\Delta$ [IC95] & $p_\text{Holm}$ \\
+\midrule
+\multirow{6}{*}{1} & baseline real & 0 & .676$\pm$.031 & --- & --- \\
+ & + gen.\ 0.5\x & 6272 & .662$\pm$.011 & $-$.015 [$-$.029, +.009] & .62 \\
+ & + gen.\ 1\x & 12\,542 & .685$\pm$.027 & +.009 [$-$.003, +.020] & .62 \\
+ & + gen.\ 2\x & 25\,084 & .662$\pm$.017 & $-$.014 [$-$.031, +.005] & .62 \\
+ & + gen.\ rebal. & 4006 & .653$\pm$.011 & $-$.024 [$-$.046, +.012] & .62 \\
+ & solo sint.\ 1\x & 12\,542 & .655$\pm$.016 & $-$.021 [$-$.071, +.007] & .62 \\
+\midrule
+\multirow{4}{*}{.485} & baseline f50 & 0 & .577$\pm$.022 & --- & --- \\
+ & + gen.\ f50 rebal. & 2713 & .552$\pm$.037 & $-$.025 [$-$.048, .000] & .16 \\
+ & + gen.\ f50 1\x & 6089 & .592$\pm$.018 & +.015 [$-$.009, +.056] & .35 \\
+ & + oráculo 1\x & 6089 & .657$\pm$.020 & +.080 [$-$.006, +.155] & .18 \\
+\midrule
+\multirow{4}{*}{.225} & baseline f25 & 0 & .531$\pm$.034 & --- & --- \\
+ & + gen.\ f25 rebal. & 1046 & .529$\pm$.039 & $-$.002 [$-$.021, +.019] & .99 \\
+ & + gen.\ f25 1\x & 2824 & .511$\pm$.034 & $-$.020 [$-$.043, +.001] & .13 \\
+ & + oráculo 1\x & 2824 & .661$\pm$.039 & +.130 [+.006, +.288] & .11 \\
+\midrule
+\multirow{4}{*}{.096} & baseline f10 & 0 & .357$\pm$.029 & --- & --- \\
+ & + gen.\ f10 rebal. & 670 & .348$\pm$.024 & $-$.009 [$-$.038, +.007] & .44 \\
+ & + gen.\ f10 1\x & 1208 & .349$\pm$.013 & $-$.008 [$-$.038, +.016] & .44 \\
+ & + oráculo 1\x & 1208 & \textbf{.575$\pm$.028} & \textbf{+.218 [+.105, +.326]} & \textbf{.003} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{s4_l3_forest.png}
+\caption{Línea 3. $\Delta$macro-F1 (5 oficiales) con IC95 \textit{bootstrap} agrupado por lámina, por fracción
+de datos reales y brazo; a la derecha, $\Delta$ [IC95] y $p$ de Holm.}
+\label{fig:forest}
+\end{figure*}
+
+\textbf{H3 no se cumple.} Un generador entrenado con el mismo subconjunto escaso \emph{no} mejora al clasificador
+en ninguna fracción (Tabla~\ref{tab:l3}, Fig.~\ref{fig:forest}): sus seis $\Delta$ están entre $-0.025$ y
+$+0.015$ y ningún IC excluye 0. En cambio, el oráculo mejora mucho, y más cuantos menos datos reales hay: +0.080
+(48.5\,\%), +0.130 (22.5\,\%) y +0.218 (9.6\,\%), este último significativo tras Holm. Con el 22.5\,\% el IC del
+oráculo excluye 0 sin ajustar, pero no tras Holm ($p=0.11$). Con el oráculo, el clasificador del 22.5\,\% llega a
+0.661, casi lo mismo que con el 100\,\% real (0.676).
+
+\textbf{Lectura.} El oráculo y el generador del subconjunto tienen la misma receta, el mismo número de sintéticos
+y la misma selección; difieren en las láminas que vieron. La ganancia procede, por tanto, de la
+\emph{información de láminas que el clasificador no tiene}, transportada por el generador, y no de la síntesis
+en sí: un generador no añade información que no esté en sus datos. Es el escenario de un generador preentrenado
+con más datos (por ejemplo, de otros centros) puesto al servicio de un problema con pocos, no el de un problema
+con pocos datos aislado. Con el 10\,\% esto es especialmente claro: el micropapilar sale de una sola lámina, el
+baseline tiene recall de micropapilar 0.035, el generador del subconjunto no lo cambia ($-0.01$) y el oráculo lo
+sube +0.25.
+
+\textbf{Con el 100\,\% real} ningún brazo es significativo. El mejor, 1\x, da +0.009 [$-$0.003, +0.020], dentro
+del rango de la literatura (+0.5 a +4 puntos~\cite{pcam2024synthetic,graikos2024}); 2\x\ es peor que 1\x\
+($-$0.014) y el rebalanceo, el peor ($-$0.024, con $-$0.13 en recall de micropapilar). Entrenar \emph{solo} con
+sintéticos queda a 2.1 puntos del real (0.655 frente a 0.676; IC [$-$0.071, +0.007]): los sintéticos del 100\,\%
+contienen casi toda la información útil para clasificar, pero no información nueva.
+
+% =====================================================================================
+\section{Aceleración y \textit{profiling}}\label{sec:hpc}
+\subsection{CPU: pureza por ventana}
+El núcleo del \textit{tiling} (718 máscaras, 193\,690 ventanas de $281^2$) se midió con la máquina ociosa,
+verificando que todas las variantes dan resultados idénticos (Fig.~\ref{fig:speedup}). Python puro procesa 99
+ventanas/s (1959\,s extrapolados). Una SAT (\textit{summed-area table}) \textit{one-hot} vectorizada en NumPy
+tarda 36\,s (\x54), y con Numba igual (37\,s); paralelizarla con \texttt{prange} \emph{no aporta nada} (0.96\x\
+con 28 hilos; Karp--Flatt $\approx$1). La SAT mueve $\approx$112\,MB por imagen con una suma por elemento
+cargado: está \textbf{limitada por ancho de banda de memoria}. Lo que funciona es cambiar el algoritmo. Un
+\emph{histograma deslizante por bandas} (cada píxel entra y sale una vez y la banda cabe en L2) tarda 4.8\,s con
+un hilo (\x411), y la fuerza bruta paralela, que reutiliza caché, 3.5\,s (\x558). Ambos algoritmos son clásicos:
+la SAT~\cite{crow1984sat} y el histograma deslizante~\cite{huang1979median}. Las herramientas de \textit{tiling}
+deciden si hay tejido con contornos o sondas puntuales~\cite{lu2021clam,atlaspatch2026}; no miden la fracción
+exacta de cada clase por ventana. En GPU, la SAT en \texttt{torch} con transferencias tarda 5.0\,s (\x392). Los
+hilos apenas ayudan al histograma (1.27\x\ con 28). Además, en esta CPU híbrida (20 núcleos físicos, 28 lógicos)
+los tiempos de un hilo varían hasta 2.9\x\ entre pasadas (1.65--4.77\,s), así que solo informamos de órdenes de
+magnitud. Una pasada anterior, con la máquina cargada, llevó a la misma conclusión. El paralelismo de grano grueso
+(un \texttt{Pool} por imagen con lectura, tejido, SAT, desenfoque y dHash) escala hasta 5.75\x\ con 16 procesos
+(eficiencia 0.84 con 4 y 0.66 con 8) y se estanca después (Amdahl, $f=0.13$, máximo 7.7\x).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{bench_tiling_speedup.png}
+\caption{Izq.: tiempo para las 718 máscaras y speedup frente a Python puro (escala log; * = extrapolado).
+Der.: coste por imagen frente a densidad de ventanas: la SAT es $O(1)$ por ventana pero con un coste fijo alto.}
+\label{fig:speedup}
+\end{figure*}
+
+\subsection{CPU: calibración de la línea 1}
+La calibración completa (5 espacios, 2 splits, 200 réplicas por medida) son miles de FID con matrices pequeñas
+($n\leq400$, $d\leq1536$): BLAS no escala con hilos sobre ellas, y la primera ejecución secuencial usaba un 16\,\%
+de la CPU, con una estimación de 9--10\,h a partir de su progreso (la interrumpimos). Como cada espacio tiene su
+propio generador aleatorio, los espacios son independientes: lanzamos un proceso por espacio y split (10 en
+total, 1--4 hilos cada uno, en prioridad baja para no frenar el entrenamiento que corría en paralelo) y un paso
+\texttt{--merge} que junta los resultados y calcula la estabilidad entre espacios. El resultado es idéntico al de
+un solo proceso (comprobado con 2 réplicas) y tardó \textbf{1\,h 24\,min}. El entrenamiento de la GPU no se
+resintió (2.82 it/s frente a 2.81 sin calibración).
+
+\subsection{GPU: entrenamiento}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{bench_train_opt.png}
+\caption{Escalera acumulativa de optimizaciones del paso de entrenamiento (img/s, speedup frente a fp32 y VRAM
+pico). La GAN en fp32/TF32 no cabe en 8\,GB.}
+\label{fig:train}
+\end{figure*}
+La Fig.~\ref{fig:train} muestra la escalera acumulativa de optimizaciones. En las UNet, TF32 da 1.2\x, bf16
+1.8\x\ y \texttt{torch.compile} (con \texttt{triton-windows}~\cite{tritonwindows}) sube a 2.6--2.7\x\ y reduce la
+VRAM de 4.0 a 2.8\,GB. \texttt{channels\_last} \emph{empeora} el rendimiento un 4--5\,\% y el AdamW
+\textit{fused} lo recupera. En DiT-S/2, fp32 puro es patológico (37\,img/s) y la cadena completa llega a 11.1\x\
+(412\,img/s). En la GAN, \texttt{compile} con \texttt{channels\_last} falla en \textit{inductor} (aserción de
+\textit{strides}) y en NCHW da 1.28\x. En las ejecuciones reales, \texttt{compile} permitió a FM-UNet v2 dar
+24\,199 pasos frente a 17\,722 (+37\,\%) en el mismo reloj. DiT v2 no ganó pasos (21\,100 frente a 21\,912;
+además perdió $\approx$8\,min), porque REPA ($\approx$+20\,\% FLOPs), SwiGLU y RoPE se comen la ganancia. El
+rendimiento efectivo es de 10--15\,TFLOPS bf16, de un pico de 38 al reloj máximo. Los registros de
+\texttt{nvidia-smi} (cada 500\,ms) muestran un reloj SM mediano de 2490\,MHz frente a 3105 de máximo, 80\,W y
+68\,$^\circ$C, con la mayoría de muestras marcadas como \textit{SW power cap}: el portátil está \textbf{limitado
+por potencia}, no por temperatura. En la Etapa~4, \texttt{flow\_v2\_slide} y los modelos con subconjunto
+entrenaron a 2.8\,it/s, salvo un tramo de 25\,min de f50 a $\approx$0.8\,it/s sin causa identificada (no hubo
+eventos de energía), que le costó $\approx$1400 pasos ($\approx$6\,\%).
+
+\textbf{Parada temprana como ahorro de cómputo.} Cada evaluación de la parada temprana (1200 sintéticos,
+características, DCR frente al subconjunto $\times$8) tarda 66--86\,s y se descuenta del reloj. Con el 10 y el
+25\,\% la parada devolvió 72 y 56\,min de GPU, y además entregó un modelo \emph{mejor} que el final (el
+enfriamiento con sobreajuste empeoró el FID en val).
+
+\textbf{WDDM.} En Windows, al agotarse la VRAM, el controlador WDDM desborda a memoria del sistema por PCIe en
+lugar de fallar. Es un comportamiento documentado por NVIDIA~\cite{crovella2025wddm}, y los controladores
+recientes permiten desactivarlo (``CUDA -- Sysmem Fallback Policy''). Nuestra aportación es medir el efecto: el
+proceso se ralentiza más de 50\x, y lo dispara la evaluación concurrente. Lo evitamos con un cerrojo
+inter-proceso (un solo proceso CUDA a la vez). \texttt{set\_per\_process\_memory\_fraction(0.92)} solo limita al
+asignador de PyTorch. El cerrojo se reveló también como salvaguarda: en la Etapa~4, un error en la orquestación
+lanzó antes de tiempo dos procesos de muestreo, que quedaron esperando al cerrojo sin tocar el entrenamiento en
+curso.
+
+\textbf{Memoria del sistema.} El clasificador de la línea~3 carga las imágenes en RAM (uint8, 196\,kB por
+parche). El brazo 2\x\ (37\,626 parches) habría tenido a la vez el train real, los sintéticos y su concatenación,
+$\approx$7\,GB más que el brazo 0.5\x, con la memoria comprometida del portátil al 94\,\% de su límite. Abrimos el
+train real como \textit{memmap} y reservamos el array final una sola vez, escribiendo cada PNG en su sitio: el
+resultado es idéntico bit a bit y el brazo 1\x, con el doble de datos que el 0.5\x, ocupó menos memoria privada
+(13.3 frente a 14.4\,GB).
+
+\subsection{Muestreo y evaluación}
+Con el solver por defecto y CFG, bf16 acelera el muestreo 1.5--1.7\x\ frente a fp32. Los CUDA
+\textit{graphs} no mejoran el rendimiento con lotes grandes, pero bajan la VRAM un 77\,\% (LDM, $B=128$:
+2.24$\to$0.52\,GB). \texttt{torch.compile} lo duplica: 17.5$\to$36.7\,img/s en LDM, 9.1$\to$18.6 en FM y
+11.4$\to$19.1 en DiT. Quitar la CFG duplica el rendimiento (una sola pasada), y por eso el criterio de empate a
+favor de menos NFE tiene valor práctico. La autoguía cuesta lo mismo que la CFG (dos pasadas) y no exige entrenar
+nada más. El cuello de botella final es decodificar el VAE (622\,GFLOP/img, 26\,img/s): con la configuración
+elegida de FM-UNet v2, el muestreo extremo a extremo da 14\,img/s, frente a 487 de la GAN (34\x). La evaluación
+\textit{clean} reimplementada en memoria coincide con \texttt{clean-fid} ($|\Delta\FID|=7\cdot10^{-4}$) y es
+11\x\ más rápida, y el FID exacto (FastFID) tarda 0.07\,s frente a 29\,s con \texttt{sqrtm}, lo que valida el
+método en nuestro caso y hace asequibles los IC por \textit{bootstrap} y las 200 réplicas de la línea~1.
+
+% =====================================================================================
+\section{Discusión crítica y limitaciones}\label{sec:discusion}
+\textbf{Qué cambia al quitar la fuga.} Las conclusiones \emph{relativas} de las Etapas~1--2 sobreviven: FM-UNet
+v2 queda a 1.04\x\ del suelo sin fuga (1.06\x\ con ella) y el orden de los modelos es estable. Lo que la fuga
+inflaba son las cifras \emph{absolutas}: el FID del suelo (0.77--0.94\x), el recall (hasta 3.4\x) y la macro-F1
+del clasificador real (0.727 frente a 0.591). Recomendamos agrupar por lámina o paciente \emph{y} comparar con un
+suelo agrupado al mismo $n$; sin las dos cosas, un valor absoluto de FID o de recall en patología dice poco.
+
+\textbf{Métricas.} Los umbrales absolutos no sirven con estos $n$: micropapilar no baja de 99.9 ni con todo el
+train frente a test en el split por lámina. El FID de Inception favorece a la GAN y penaliza la diversidad menos
+que DINOv2, CLIP o H-optimus-0. Por eso exigimos coherencia entre espacios, el recall y la prueba
+\textit{downstream}. La concordancia entre espacios es solo moderada ($\tau$ 0.52--0.90), así que ``el mejor
+modelo'' depende del juez cuando las diferencias son pequeñas. La selección de configuraciones en val es ruidosa:
+con el 100\,\% eligió bien por el filtro de recall, pero su FID ordenaba al revés que el test.
+
+\textbf{Datos.} (i) Las láminas son \emph{inferidas} (orden de ficheros, color y fecha de las máscaras), no
+oficiales; usamos la agrupación conservadora (43 grupos), y no podemos descartar que dos láminas distintas
+pertenezcan al mismo paciente fuera de lo que reconstruimos. (ii) El test por lámina tiene 8 láminas: los IC
+agrupados son gruesos y algunas clases dependen de 2--4 láminas (lepídico, 2). (iii) Con el 10\,\%, tres clases
+salen de una sola lámina. (iv) Con anotación dispersa, un 0 no garantiza la ausencia de otro patrón. (v)
+\emph{Sin validación por patólogo}: ni el realismo morfológico ni los artefactos (tinta) han sido juzgados por
+expertos.
+
+\textbf{Diseño de la Etapa 4.} Hay un solo entrenamiento por fracción: las semillas de muestreo y de clasificador
+no capturan la varianza entre entrenamientos del generador, y la regresión de H2 descansa en 4 puntos. La parada
+temprana hace que el cómputo de f10 y f25 sea menor que el de f50 y el 100\,\%; no afecta a $\DAG$, que compara
+configuraciones del mismo modelo, pero sí a la Tabla~\ref{tab:slide_models}. La guarda de memorización mide la
+cercanía a las láminas del subconjunto frente a val de otras láminas, así que mezcla copia con ajuste a la
+apariencia de esas láminas; la tasa de copias por debajo del percentil 1 (9\x\ lo esperado con el 10\,\%) sí
+indica copia. DiT v2 quedó fuera de la Etapa~4 por presupuesto. El tramo lento de f50 le quitó un 6\,\% de pasos.
+
+\textbf{Cómputo.} Los 8\,GB fijan el lote 64$\times$2, el latente 32\x32 del VAE de SD (no entrenado en
+H\&E; su reconstrucción de val ya cuesta 1.13\x\ el suelo en Inception y 1.90\x\ en DINOv2 con fuga) y 2.5\,GPU-h
+por modelo, unas $10^4$ veces menos que PixCell o CytoSyn~\cite{yellapragada2025pixcell,cytosyn2026}. Por eso no
+comparamos nuestros FID con los suyos (cambian los datos, el $n$ y el preprocesado). El presupuesto efectivo
+incluye además componentes preentrenados: el VAE de SD y, en REPA, Kaiko. La comparación v1/v2 mezcla el efecto
+de la receta y el de la autoguía, que la Tabla~\ref{tab:sel} separa solo en val. La GAN v2 tuvo 38\,min extra. El
+diseño factorial queda incompleto (sin DiT con difusión). No evaluamos la normalización de tinción: exigiría
+reentrenar todo.
+
+\textbf{Riesgos clínicos y éticos.} Los sintéticos pueden reproducir sesgos de tinción o artefactos, como la
+tinta, ``alucinar'' morfologías plausibles o mezclar patrones en la frontera G2/G3, lo que podría llevar a
+infra-graduar. La línea~3 añade un riesgo menos evidente: los sintéticos transportan información de las láminas
+con que se entrenó el generador, de modo que un generador entrenado con datos de un paciente puede filtrar esa
+información a otro modelo; los mismos controles de privacidad que se aplican a los datos deberían aplicarse al
+generador. Solo deben usarse para aumentar el entrenamiento, validando siempre en datos reales y nunca como
+evidencia diagnóstica. La galería se publica marcada como sintética.
+
+% =====================================================================================
+\section{Conclusiones}
+Con 2.5\,GPU-h y 8\,GB, un \textit{flow matching} latente bien entrenado (WSD, \texttt{compile}, EMA) y con
+autoguía se queda a 1.04--1.06\x\ del suelo real-vs-real en FID intra Inception, con recall 0.61 y sin indicios de
+copia, tanto con fuga entre splits como sin ella. Supera a la LDM, a DiT y a una GAN con colapso de modos que
+Inception no castiga pero DINOv2, CLIP y H-optimus-0 sí.
+
+La Etapa~4 deja tres mensajes. Para \emph{evaluar}: agrupar por lámina y comparar con un suelo agrupado al mismo
+$n$; sin agrupar, el suelo es 2--5 veces optimista, y la fuga infla recall y clasificadores. El orden de los
+modelos es estable con solo 50 muestras por clase, pero depende del espacio. Para \emph{generar con pocos
+datos}: la autoguía con una instantánea temprana del propio entrenamiento es gratis y su beneficio crece al
+reducir los datos (+4.2 puntos por cada mitad), y una parada temprana en val con guarda de memorización ahorra
+cómputo y evita entregar un modelo que memoriza. Para \emph{usar} los sintéticos: un generador no aporta a un
+clasificador información que no estuviera en sus propios datos; con pocos datos, solo ayuda un generador
+entrenado con más láminas.
+
+En aceleración, cambiar el algoritmo y la localidad superó con mucho a añadir hilos sobre un núcleo limitado por
+memoria, la paralelización por procesos independientes redujo la calibración de 9--10\,h a 1\,h 24\,min, y
+\texttt{torch.compile} fue la optimización GPU más rentable en un portátil limitado por potencia.
+
+\textbf{Reproducibilidad.} Semilla 1234, \texttt{configs/*.yaml} copiadas junto a cada checkpoint (Etapa~4:
+\texttt{configs/data\_slide.yaml} y \texttt{flow\_v2\_slide*.yaml}), versiones en \texttt{requirements-lock.txt}
+(torch 2.11.0+cu128, diffusers 0.42.1, triton-windows 3.7.1), SHA-256 de los splits, pesos en
+\texttt{safetensors} cargados con \texttt{weights\_only=True} y tests \texttt{pytest}. El plan de la Etapa~4 y sus
+enmiendas están en \texttt{docs/PLAN\_ETAPA4.md}; los resultados, en \texttt{results/slide/}; las figuras de la
+Etapa~4 se regeneran con \texttt{report/make\_stage4\_figs.py}. El entrenamiento es reproducible en
+distribución, no bit a bit (TF32, bf16, \texttt{cudnn.benchmark}). \textbf{Licencias}: ANORAK y Phikon, no
+comerciales (sin redistribuir parches reales; Phikon solo como métrica); H-optimus-0, Apache-2.0 con acceso
+condicionado; \texttt{sd-vae-ft-ema}, \texttt{clean-fid}, \texttt{prdc} y Projected GAN, MIT.
+
+\bibliographystyle{IEEEtran}
+{\let\footnotesize\scriptsize   % bibliografía compacta
+\bibliography{refs}}
+
+\end{document}

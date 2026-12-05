@@ -1,0 +1,406 @@
+{
+  "ldm": {
+    "time_basis": "device (self)",
+    "per_step_ms_basis": "tiempo / 3 pasos activos",
+    "top": [
+      {
+        "name": "aten::convolution_backward",
+        "calls": 198,
+        "self_time_ms": 61.58,
+        "pct": 16.79
+      },
+      {
+        "name": "aten::cudnn_convolution",
+        "calls": 198,
+        "self_time_ms": 28.658,
+        "pct": 7.81
+      },
+      {
+        "name": "_ZN17cutlass__5x_cudnn6KernelI86cutlass_tensorop_bf16_s16816dgrad_optimized_bf16_128x128_32x3_nhwc_unity_stride_align8EEvNT_6ParamsE",
+        "calls": 60,
+        "self_time_ms": 14.769,
+        "pct": 4.03
+      },
+      {
+        "name": "sm80_xmma_wgrad_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+        "calls": 36,
+        "self_time_ms": 11.641,
+        "pct": 3.17
+      },
+      {
+        "name": "Optimizer.step#AdamW.step",
+        "calls": 3,
+        "self_time_ms": 9.744,
+        "pct": 2.66
+      },
+      {
+        "name": "aten::_fused_adamw_",
+        "calls": 3,
+        "self_time_ms": 9.709,
+        "pct": 2.65
+      },
+      {
+        "name": "_ZN2at6native52_GLOBAL__N__aed75f65_19_fused_adamw_impl_cu_8b44fa2325multi_tensor_apply_kernelINS1_32FusedOptimizerTensorListMetadataILi4EEENS1_20FusedAdamMathFunctorIfLi4ELNS0_9ADAM_MODEE1ELb0EEEJPKfdddddbS9_S9_EEEvT_T0_DpT1_",
+        "calls": 39,
+        "self_time_ms": 9.709,
+        "pct": 2.65
+      },
+      {
+        "name": "aten::copy_",
+        "calls": 300,
+        "self_time_ms": 9.54,
+        "pct": 2.6
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE10_clEvEUlN3c108BFloat16EE_EEvS4_RKT_EUliE_EEviT1_",
+        "calls": 279,
+        "self_time_ms": 9.523,
+        "pct": 2.6
+      },
+      {
+        "name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+        "calls": 30,
+        "self_time_ms": 9.313,
+        "pct": 2.54
+      },
+      {
+        "name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_execute_kernel__5x_cudnn",
+        "calls": 33,
+        "self_time_ms": 8.05,
+        "pct": 2.19
+      },
+      {
+        "name": "_ZN17cutlass__5x_cudnn6KernelI72cutlass_tensorop_bf16_s16816wgrad_optimized_bf16_256x64_32x4_nhwc_align8EEvNT_6ParamsE",
+        "calls": 24,
+        "self_time_ms": 8.043,
+        "pct": 2.19
+      },
+      {
+        "name": "aten::mm",
+        "calls": 669,
+        "self_time_ms": 7.868,
+        "pct": 2.15
+      },
+      {
+        "name": "aten::_efficient_attention_backward",
+        "calls": 48,
+        "self_time_ms": 4.882,
+        "pct": 1.33
+      },
+      {
+        "name": "_Z52fmha_cutlassB_bf16_aligned_64x64_k64_seqaligned_sm80N22PyTorchMemEffAttention23AttentionBackwardKernelIN7cutlass4arch4Sm80ENS1_10bfloat16_tELb1ELb0ELb1ELi64ELi64ELi64ELb1EE6ParamsE",
+        "calls": 30,
+        "self_time_ms": 4.391,
+        "pct": 1.2
+      }
+    ],
+    "table": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us     561.388ms       104.82%     561.388ms     187.129ms             3  \n                             aten::convolution_backward         1.02%       9.260ms         5.25%      47.473ms     239.764us     184.739ms        34.49%     213.298ms       1.077ms           198  \n                                aten::cudnn_convolution         0.37%       3.376ms         0.57%       5.162ms      26.073us      85.973ms        16.05%      85.973ms     434.207us           198  \n_ZN17cutlass__5x_cudnn6KernelI86cutlass_tensorop_bf1...         0.00%       0.000us         0.00%       0.000us       0.000us      44.307ms         8.27%      44.307ms     738.444us            60  \nsm80_xmma_wgrad_implicit_gemm_indexed_bf16bf16_bf16f...         0.00%       0.000us         0.00%       0.000us       0.000us      34.924ms         6.52%      34.924ms     970.108us            36  \n                              Optimizer.step#AdamW.step         0.00%       0.000us         0.00%       0.000us       0.000us      29.232ms         5.46%      29.232ms       9.744ms             3  \n                                    aten::_fused_adamw_         0.13%       1.199ms         0.21%       1.875ms     624.900us      29.127ms         5.44%      29.127ms       9.709ms             3  \n_ZN2at6native52_GLOBAL__N__aed75f65_19_fused_adamw_i...         0.00%       0.000us         0.00%       0.000us       0.000us      29.127ms         5.44%      29.127ms     746.847us            39  \n                                            aten::copy_         0.22%       2.019ms         0.48%       4.357ms      14.523us      28.621ms         5.34%      28.621ms      95.402us           300  \n_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us      28.569ms         5.33%      28.569ms     102.398us           279  \nsm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_n...         0.00%       0.000us         0.00%       0.000us       0.000us      27.938ms         5.22%      27.938ms     931.266us            30  \nsm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_n...         0.00%       0.000us         0.00%       0.000us       0.000us      24.151ms         4.51%      24.151ms     731.858us            33  \n_ZN17cutlass__5x_cudnn6KernelI72cutlass_tensorop_bf1...         0.00%       0.000us         0.00%       0.000us       0.000us      24.128ms         4.51%      24.128ms       1.005ms            24  \n                                               aten::mm         1.44%      13.069ms         3.72%      33.692ms      50.361us      23.604ms         4.41%      23.604ms      35.282us           669  \n                    aten::_efficient_attention_backward         0.09%     777.700us         0.25%       2.240ms      46.675us      14.647ms         2.73%      15.136ms     315.341us            48  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 905.053ms\nSelf CUDA time total: 535.558ms\n",
+    "trace": "C:\\Users\\niaib\\luad_work\\bench\\traces\\train_ldm.json",
+    "model": "ldm",
+    "batch": 64,
+    "variant": "+torch.compile"
+  },
+  "flow": {
+    "time_basis": "device (self)",
+    "per_step_ms_basis": "tiempo / 3 pasos activos",
+    "top": [
+      {
+        "name": "aten::convolution_backward",
+        "calls": 198,
+        "self_time_ms": 60.554,
+        "pct": 16.62
+      },
+      {
+        "name": "aten::cudnn_convolution",
+        "calls": 198,
+        "self_time_ms": 28.03,
+        "pct": 7.69
+      },
+      {
+        "name": "_ZN17cutlass__5x_cudnn6KernelI86cutlass_tensorop_bf16_s16816dgrad_optimized_bf16_128x128_32x3_nhwc_unity_stride_align8EEvNT_6ParamsE",
+        "calls": 60,
+        "self_time_ms": 14.385,
+        "pct": 3.95
+      },
+      {
+        "name": "sm80_xmma_wgrad_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+        "calls": 36,
+        "self_time_ms": 11.937,
+        "pct": 3.28
+      },
+      {
+        "name": "aten::copy_",
+        "calls": 300,
+        "self_time_ms": 9.732,
+        "pct": 2.67
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE10_clEvEUlN3c108BFloat16EE_EEvS4_RKT_EUliE_EEviT1_",
+        "calls": 279,
+        "self_time_ms": 9.716,
+        "pct": 2.67
+      },
+      {
+        "name": "Optimizer.step#AdamW.step",
+        "calls": 3,
+        "self_time_ms": 9.494,
+        "pct": 2.61
+      },
+      {
+        "name": "aten::_fused_adamw_",
+        "calls": 3,
+        "self_time_ms": 9.458,
+        "pct": 2.6
+      },
+      {
+        "name": "_ZN2at6native52_GLOBAL__N__aed75f65_19_fused_adamw_impl_cu_8b44fa2325multi_tensor_apply_kernelINS1_32FusedOptimizerTensorListMetadataILi4EEENS1_20FusedAdamMathFunctorIfLi4ELNS0_9ADAM_MODEE1ELb0EEEJPKfdddddbS9_S9_EEEvT_T0_DpT1_",
+        "calls": 39,
+        "self_time_ms": 9.458,
+        "pct": 2.6
+      },
+      {
+        "name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+        "calls": 30,
+        "self_time_ms": 9.267,
+        "pct": 2.54
+      },
+      {
+        "name": "aten::mm",
+        "calls": 669,
+        "self_time_ms": 7.898,
+        "pct": 2.17
+      },
+      {
+        "name": "_ZN17cutlass__5x_cudnn6KernelI72cutlass_tensorop_bf16_s16816wgrad_optimized_bf16_256x64_32x4_nhwc_align8EEvNT_6ParamsE",
+        "calls": 24,
+        "self_time_ms": 7.798,
+        "pct": 2.14
+      },
+      {
+        "name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_execute_kernel__5x_cudnn",
+        "calls": 33,
+        "self_time_ms": 7.683,
+        "pct": 2.11
+      },
+      {
+        "name": "aten::_efficient_attention_backward",
+        "calls": 48,
+        "self_time_ms": 5.008,
+        "pct": 1.37
+      },
+      {
+        "name": "_Z52fmha_cutlassB_bf16_aligned_64x64_k64_seqaligned_sm80N22PyTorchMemEffAttention23AttentionBackwardKernelIN7cutlass4arch4Sm80ENS1_10bfloat16_tELb1ELb0ELb1ELi64ELi64ELi64ELb1EE6ParamsE",
+        "calls": 30,
+        "self_time_ms": 4.369,
+        "pct": 1.2
+      }
+    ],
+    "table": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us     571.864ms       107.42%     571.864ms     190.621ms             3  \n                             aten::convolution_backward         0.91%       8.227ms         2.08%      18.826ms      95.079us     181.663ms        34.12%     210.800ms       1.065ms           198  \n                                aten::cudnn_convolution         0.35%       3.182ms         0.53%       4.809ms      24.288us      84.091ms        15.80%      84.091ms     424.703us           198  \n_ZN17cutlass__5x_cudnn6KernelI86cutlass_tensorop_bf1...         0.00%       0.000us         0.00%       0.000us       0.000us      43.154ms         8.11%      43.154ms     719.228us            60  \nsm80_xmma_wgrad_implicit_gemm_indexed_bf16bf16_bf16f...         0.00%       0.000us         0.00%       0.000us       0.000us      35.811ms         6.73%      35.811ms     994.745us            36  \n                                            aten::copy_         0.19%       1.673ms         0.42%       3.787ms      12.623us      29.197ms         5.48%      29.197ms      97.324us           300  \n_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us      29.147ms         5.47%      29.147ms     104.471us           279  \n                              Optimizer.step#AdamW.step         0.00%       0.000us         0.00%       0.000us       0.000us      28.482ms         5.35%      28.482ms       9.494ms             3  \n                                    aten::_fused_adamw_         0.11%     971.200us         0.14%       1.291ms     430.400us      28.375ms         5.33%      28.375ms       9.458ms             3  \n_ZN2at6native52_GLOBAL__N__aed75f65_19_fused_adamw_i...         0.00%       0.000us         0.00%       0.000us       0.000us      28.375ms         5.33%      28.375ms     727.564us            39  \nsm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_n...         0.00%       0.000us         0.00%       0.000us       0.000us      27.801ms         5.22%      27.801ms     926.701us            30  \n                                               aten::mm         1.17%      10.604ms        11.55%     104.393ms     156.043us      23.694ms         4.45%      23.694ms      35.416us           669  \n_ZN17cutlass__5x_cudnn6KernelI72cutlass_tensorop_bf1...         0.00%       0.000us         0.00%       0.000us       0.000us      23.393ms         4.39%      23.393ms     974.688us            24  \nsm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_n...         0.00%       0.000us         0.00%       0.000us       0.000us      23.050ms         4.33%      23.050ms     698.471us            33  \n                    aten::_efficient_attention_backward         0.07%     591.700us         0.20%       1.812ms      37.754us      15.025ms         2.82%      15.521ms     323.364us            48  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 903.778ms\nSelf CUDA time total: 532.376ms\n",
+    "trace": "C:\\Users\\niaib\\luad_work\\bench\\traces\\train_flow.json",
+    "model": "flow",
+    "batch": 64,
+    "variant": "+torch.compile"
+  },
+  "dit": {
+    "time_basis": "device (self)",
+    "per_step_ms_basis": "tiempo / 3 pasos activos",
+    "top": [
+      {
+        "name": "aten::mm",
+        "calls": 381,
+        "self_time_ms": 48.162,
+        "pct": 14.94
+      },
+      {
+        "name": "aten::_efficient_attention_backward",
+        "calls": 36,
+        "self_time_ms": 31.122,
+        "pct": 9.66
+      },
+      {
+        "name": "_Z52fmha_cutlassB_bf16_aligned_64x64_k64_seqaligned_sm80N22PyTorchMemEffAttention23AttentionBackwardKernelIN7cutlass4arch4Sm80ENS1_10bfloat16_tELb1ELb0ELb1ELi64ELi64ELi64ELb1EE6ParamsE",
+        "calls": 36,
+        "self_time_ms": 31.122,
+        "pct": 9.66
+      },
+      {
+        "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn",
+        "calls": 144,
+        "self_time_ms": 24.013,
+        "pct": 7.45
+      },
+      {
+        "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nt",
+        "calls": 144,
+        "self_time_ms": 23.721,
+        "pct": 7.36
+      },
+      {
+        "name": "aten::addmm",
+        "calls": 192,
+        "self_time_ms": 23.505,
+        "pct": 7.29
+      },
+      {
+        "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_stages_32x1_tn",
+        "calls": 108,
+        "self_time_ms": 21.355,
+        "pct": 6.63
+      },
+      {
+        "name": "triton_poi_fused_gelu_gelu_backward_view_10",
+        "calls": 36,
+        "self_time_ms": 6.992,
+        "pct": 2.17
+      },
+      {
+        "name": "triton_poi_fused_gelu_gelu_backward_view_10",
+        "calls": 36,
+        "self_time_ms": 6.992,
+        "pct": 2.17
+      },
+      {
+        "name": "triton_poi_fused_gelu_view_17",
+        "calls": 36,
+        "self_time_ms": 5.108,
+        "pct": 1.58
+      },
+      {
+        "name": "triton_poi_fused_gelu_view_17",
+        "calls": 36,
+        "self_time_ms": 5.108,
+        "pct": 1.58
+      },
+      {
+        "name": "triton_red_fused__to_copy_add_mul_native_layer_norm_backward_split_unsqueeze_view_14",
+        "calls": 36,
+        "self_time_ms": 4.572,
+        "pct": 1.42
+      },
+      {
+        "name": "triton_red_fused__to_copy_add_mul_native_layer_norm_backward_split_unsqueeze_view_14",
+        "calls": 36,
+        "self_time_ms": 4.572,
+        "pct": 1.42
+      },
+      {
+        "name": "triton_red_fused__to_copy_add_mul_native_layer_norm_backward_split_unsqueeze_view_19",
+        "calls": 33,
+        "self_time_ms": 4.289,
+        "pct": 1.33
+      },
+      {
+        "name": "triton_red_fused__to_copy_add_mul_native_layer_norm_backward_split_unsqueeze_view_19",
+        "calls": 33,
+        "self_time_ms": 4.289,
+        "pct": 1.33
+      }
+    ],
+    "table": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us     488.556ms       102.33%     488.556ms     162.852ms             3  \n                                               aten::mm         0.80%       4.161ms         1.42%       7.420ms      19.474us     144.485ms        30.26%     144.485ms     379.226us           381  \n                    aten::_efficient_attention_backward         0.10%     512.000us         0.36%       1.871ms      51.961us      93.366ms        19.56%      94.486ms       2.625ms            36  \n_Z52fmha_cutlassB_bf16_aligned_64x64_k64_seqaligned_...         0.00%       0.000us         0.00%       0.000us       0.000us      93.366ms        19.56%      93.366ms       2.594ms            36  \nampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_3...         0.00%       0.000us         0.00%       0.000us       0.000us      72.038ms        15.09%      72.038ms     500.264us           144  \nampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_3...         0.00%       0.000us         0.00%       0.000us       0.000us      71.164ms        14.91%      71.164ms     494.192us           144  \n                                            aten::addmm         0.63%       3.286ms         0.84%       4.354ms      22.676us      70.515ms        14.77%      70.515ms     367.265us           192  \nampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_sta...         0.00%       0.000us         0.00%       0.000us       0.000us      64.064ms        13.42%      64.064ms     593.184us           108  \n            triton_poi_fused_gelu_gelu_backward_view_10         0.03%     161.400us         0.07%     360.700us      10.019us      20.977ms         4.39%      20.977ms     582.708us            36  \n            triton_poi_fused_gelu_gelu_backward_view_10         0.00%       0.000us         0.00%       0.000us       0.000us      20.977ms         4.39%      20.977ms     582.708us            36  \n                          triton_poi_fused_gelu_view_17         0.03%     139.400us         0.06%     288.500us       8.014us      15.323ms         3.21%      15.323ms     425.651us            36  \n                          triton_poi_fused_gelu_view_17         0.00%       0.000us         0.00%       0.000us       0.000us      15.323ms         3.21%      15.323ms     425.651us            36  \ntriton_red_fused__to_copy_add_mul_native_layer_norm_...         0.05%     263.300us         0.09%     487.500us      13.542us      13.715ms         2.87%      13.715ms     380.963us            36  \ntriton_red_fused__to_copy_add_mul_native_layer_norm_...         0.00%       0.000us         0.00%       0.000us       0.000us      13.715ms         2.87%      13.715ms     380.963us            36  \ntriton_red_fused__to_copy_add_mul_native_layer_norm_...         0.06%     288.800us         0.09%     471.800us      14.297us      12.866ms         2.69%      12.866ms     389.866us            33  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 521.251ms\nSelf CUDA time total: 477.409ms\n",
+    "trace": "C:\\Users\\niaib\\luad_work\\bench\\traces\\train_dit.json",
+    "model": "dit",
+    "batch": 64,
+    "variant": "+torch.compile"
+  },
+  "gan": {
+    "time_basis": "device (self)",
+    "per_step_ms_basis": "tiempo / 3 pasos activos",
+    "top": [
+      {
+        "name": "aten::cudnn_convolution",
+        "calls": 630,
+        "self_time_ms": 83.35,
+        "pct": 8.85
+      },
+      {
+        "name": "aten::convolution_backward",
+        "calls": 426,
+        "self_time_ms": 81.797,
+        "pct": 8.69
+      },
+      {
+        "name": "aten::copy_",
+        "calls": 3066,
+        "self_time_ms": 51.265,
+        "pct": 5.45
+      },
+      {
+        "name": "aten::mul",
+        "calls": 1101,
+        "self_time_ms": 44.76,
+        "pct": 4.76
+      },
+      {
+        "name": "aten::native_batch_norm",
+        "calls": 420,
+        "self_time_ms": 32.532,
+        "pct": 3.46
+      },
+      {
+        "name": "aten::native_batch_norm_backward",
+        "calls": 255,
+        "self_time_ms": 28.878,
+        "pct": 3.07
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c108BFloat16ES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+        "calls": 240,
+        "self_time_ms": 28.149,
+        "pct": 2.99
+      },
+      {
+        "name": "aten::avg_pool2d_backward",
+        "calls": 90,
+        "self_time_ms": 24.14,
+        "pct": 2.56
+      },
+      {
+        "name": "_ZN2at6native49_GLOBAL__N__c6c1aa2a_16_AveragePool2d_cu_d869557639avg_pool2d_backward_out_cuda_frame_nhwcIN3c108BFloat16EfiEEvT1_PKT_xxxiiiiiiiiPS6_ibb",
+        "calls": 90,
+        "self_time_ms": 24.14,
+        "pct": 2.56
+      },
+      {
+        "name": "_ZN5cudnn19engines_precompiled16nchwToNhwcKernelI13__nv_bfloat16S2_fLb0ELb1EL21cudnnKernelDataType_t0EEEvNS0_18nchw2nhwc_params_tIT1_EEPKT_PT0_",
+        "calls": 216,
+        "self_time_ms": 24.07,
+        "pct": 2.56
+      },
+      {
+        "name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_execute_kernel__5x_cudnn",
+        "calls": 18,
+        "self_time_ms": 22.54,
+        "pct": 2.39
+      },
+      {
+        "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_25bfloat16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+        "calls": 1095,
+        "self_time_ms": 20.274,
+        "pct": 2.15
+      },
+      {
+        "name": "_ZN2at6native47batch_norm_transform_input_channels_last_kernelIN3c108BFloat16EffLi4EEEvPKT_S6_PKT0_S9_PKT1_SC_PS4_iib",
+        "calls": 378,
+        "self_time_ms": 15.41,
+        "pct": 1.64
+      },
+      {
+        "name": "_ZN5cudnn19engines_precompiled16nhwcToNchwKernelI13__nv_bfloat16S2_fLb1ELb0EL21cudnnKernelDataType_t0EEEvNS0_18nhwc2nchw_params_tIT1_EEPKT_PT0_",
+        "calls": 108,
+        "self_time_ms": 14.879,
+        "pct": 1.58
+      },
+      {
+        "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIN3c108BFloat16ES4_S4_NS0_15binary_internal10MulFunctorIfEEEESt5arrayIPcLy3EEEEviT0_T1_",
+        "calls": 84,
+        "self_time_ms": 12.275,
+        "pct": 1.3
+      }
+    ],
+    "table": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us        1.466s       104.36%        1.466s     488.586ms             3  \n                                aten::cudnn_convolution         1.27%      21.844ms         4.15%      71.366ms     113.280us     250.049ms        17.80%     250.993ms     398.401us           630  \n                             aten::convolution_backward         1.03%      17.714ms         4.17%      71.796ms     168.535us     245.392ms        17.47%     264.390ms     620.633us           426  \n                                            aten::copy_         1.20%      20.602ms        16.79%     288.835ms      94.206us     153.796ms        10.95%     155.539ms      50.730us          3066  \n                                              aten::mul         0.61%      10.473ms         3.28%      56.358ms      51.188us     134.280ms         9.56%     134.790ms     122.425us          1101  \n                                aten::native_batch_norm         0.64%      10.927ms         5.68%      97.700ms     232.619us      97.597ms         6.95%      99.788ms     237.592us           420  \n                       aten::native_batch_norm_backward         0.26%       4.513ms         1.58%      27.133ms     106.403us      86.633ms         6.17%      86.761ms     340.241us           255  \n_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us      84.447ms         6.01%      84.447ms     351.863us           240  \n                              aten::avg_pool2d_backward         0.06%     998.800us         0.11%       1.814ms      20.158us      72.419ms         5.16%      72.419ms     804.661us            90  \n_ZN2at6native49_GLOBAL__N__c6c1aa2a_16_AveragePool2d...         0.00%       0.000us         0.00%       0.000us       0.000us      72.419ms         5.16%      72.419ms     804.661us            90  \n_ZN5cudnn19engines_precompiled16nchwToNhwcKernelI13_...         0.00%       0.000us         0.00%       0.000us       0.000us      72.210ms         5.14%      72.210ms     334.304us           216  \nsm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_n...         0.00%       0.000us         0.00%       0.000us       0.000us      67.621ms         4.81%      67.621ms       3.757ms            18  \n_ZN2at6native29vectorized_elementwise_kernelILi4EZNS...         0.00%       0.000us         0.00%       0.000us       0.000us      60.821ms         4.33%      60.821ms      55.545us          1095  \n_ZN2at6native47batch_norm_transform_input_channels_l...         0.00%       0.000us         0.00%       0.000us       0.000us      46.230ms         3.29%      46.230ms     122.302us           378  \n_ZN5cudnn19engines_precompiled16nhwcToNchwKernelI13_...         0.00%       0.000us         0.00%       0.000us       0.000us      44.638ms         3.18%      44.638ms     413.313us           108  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 1.720s\nSelf CUDA time total: 1.405s\n",
+    "trace": "C:\\Users\\niaib\\luad_work\\bench\\traces\\train_gan.json",
+    "model": "gan",
+    "batch": 32,
+    "variant": "+torch.compile (NCHW)"
+  }
+}

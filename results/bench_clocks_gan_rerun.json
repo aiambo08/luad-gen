@@ -1,0 +1,42 @@
+{
+ "type": "bench_clocks",
+ "source": "C:/Users/niaib/luad_work/logs/bench/gpu_clocks_gan_rerun.csv",
+ "overall": {
+  "samples": 1310,
+  "samples_busy": 354,
+  "sm_clock_median_mhz": 2595.0,
+  "sm_clock_p10_mhz": 2175.0,
+  "sm_clock_max_mhz": 3105.0,
+  "power_median_w": 65.92500000000001,
+  "temp_median_c": 62.0,
+  "throttle_reason_bitmask_counts": {
+   "0x0000000000000000": 145,
+   "0x0000000000000004": 175,
+   "0x0000000000000001": 20,
+   "0x0000000000000024": 14
+  },
+  "mfu_correction_factor": 1.1965317919075145,
+  "note": "MFU al reloj medido = MFU (vs pico a reloj m\u00e1x.) \u00d7 mfu_correction_factor. Bitmask de throttling seg\u00fan NVML (0x1 idle, 0x4 SW power cap, 0x20 SW thermal, ...)."
+ },
+ "per_bench": {
+  "bench_train_step_gan": {
+   "start": "2026-11-22T20:07:05",
+   "end": "2026-11-22T20:18:11",
+   "samples": 1310,
+   "samples_busy": 354,
+   "sm_clock_median_mhz": 2595.0,
+   "sm_clock_p10_mhz": 2175.0,
+   "sm_clock_max_mhz": 3105.0,
+   "power_median_w": 65.92500000000001,
+   "temp_median_c": 62.0,
+   "throttle_reason_bitmask_counts": {
+    "0x0000000000000000": 145,
+    "0x0000000000000004": 175,
+    "0x0000000000000001": 20,
+    "0x0000000000000024": 14
+   },
+   "mfu_correction_factor": 1.1965317919075145,
+   "note": "MFU al reloj medido = MFU (vs pico a reloj m\u00e1x.) \u00d7 mfu_correction_factor. Bitmask de throttling seg\u00fan NVML (0x1 idle, 0x4 SW power cap, 0x20 SW thermal, ...)."
+  }
+ }
+}

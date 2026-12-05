@@ -1,0 +1,33 @@
+{
+  "model": "flow",
+  "name": "flow_v2",
+  "ckpt": "C:/Users/niaib/luad_work/ckpt/flow_v2",
+  "n_images": 1200,
+  "classes": [
+    "lepidic",
+    "acinar",
+    "papillary",
+    "micropapillary",
+    "solid",
+    "cribriform"
+  ],
+  "steps": 10,
+  "solver": "dpm++",
+  "nfe_per_image": 10,
+  "net_evals_per_image": 20,
+  "cfg": 1.5,
+  "cfg_interval": null,
+  "cads": null,
+  "weights": "ema_0.9999",
+  "autoguide": "guide_f0.25",
+  "truncation": null,
+  "batch": 64,
+  "dtype": "bf16",
+  "img_per_s": 14.196560628593813,
+  "seconds_generate_incl_vae_decode": 84.52751560001343,
+  "seconds_png_write_tail": 0.022111199999926612,
+  "vram_peak_gb": 2.5085606575012207,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "seed": 0,
+  "torch": "2.11.0+cu128"
+}

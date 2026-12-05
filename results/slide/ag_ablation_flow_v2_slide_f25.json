@@ -1,0 +1,239 @@
+{
+ "type": "ag_ablation",
+ "model": "flow_v2_slide_f25",
+ "ckpt": "C:\\Users\\niaib\\luad_work\\ckpt\\flow_v2_slide_f25\\best",
+ "seeds": [
+  10,
+  11,
+  12
+ ],
+ "n_per_class": 200,
+ "real_split": "test",
+ "configs": {
+  "i": {
+   "stage": "C",
+   "weights": "ema_0.999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 1.5,
+   "cads": [
+    0.1,
+    0.6,
+    0.9
+   ],
+   "val_fid_intra_official": 137.0279260621504,
+   "val_recall_global": 0.1611111111111111,
+   "cli": [
+    "--solver",
+    "dpm++",
+    "--steps",
+    "10",
+    "--cfg",
+    "1.5",
+    "--cads",
+    "0.1",
+    "0.6",
+    "0.9",
+    "--weights",
+    "ema_0.999"
+   ]
+  },
+  "ii": {
+   "stage": "D",
+   "weights": "ema_0.999",
+   "solver": "dpm++",
+   "steps": 10,
+   "cfg": 2.5,
+   "guide": "guide_f0.125",
+   "val_fid_intra_official": 125.23939413043892,
+   "val_recall_global": 0.39222222222222225,
+   "cli": [
+    "--solver",
+    "dpm++",
+    "--steps",
+    "10",
+    "--cfg",
+    "2.5",
+    "--weights",
+    "ema_0.999",
+    "--guide",
+    "guide_f0.125"
+   ]
+  }
+ },
+ "runs": {
+  "i_s10": {
+   "inception_fid_intra_official": 129.81364501379178,
+   "inception_fid_per_class": {
+    "lepidic": 132.4867550534998,
+    "acinar": 123.25847959806302,
+    "papillary": 106.13821595221714,
+    "micropapillary": 126.85903138977821,
+    "solid": 160.32574307540077,
+    "cribriform": 150.8102804514268
+   },
+   "recall_global": 0.17055555555555557,
+   "precision_global": 0.37777777777777777,
+   "coverage_global": 0.1952777777777778,
+   "dinov2_fid_intra_official": 259.91294492835044,
+   "dinov2_fid_per_class": {
+    "lepidic": 261.3893266580221,
+    "acinar": 284.2403593386366,
+    "papillary": 263.6974534522643,
+    "micropapillary": 313.48702638633637,
+    "solid": 176.75055880649273,
+    "cribriform": 347.3388337821043
+   }
+  },
+  "i_s11": {
+   "inception_fid_intra_official": 129.7181012894448,
+   "inception_fid_per_class": {
+    "lepidic": 135.09465479819016,
+    "acinar": 120.17574149187831,
+    "papillary": 110.82751712416353,
+    "micropapillary": 126.00202522992853,
+    "solid": 156.49056780306336,
+    "cribriform": 157.19053314682466
+   },
+   "recall_global": 0.13805555555555557,
+   "precision_global": 0.3844444444444444,
+   "coverage_global": 0.19305555555555554,
+   "dinov2_fid_intra_official": 255.8625076648375,
+   "dinov2_fid_per_class": {
+    "lepidic": 268.76498646352235,
+    "acinar": 258.9467970121177,
+    "papillary": 271.48758830684443,
+    "micropapillary": 304.5194754187551,
+    "solid": 175.59369112294812,
+    "cribriform": 327.46368347257976
+   }
+  },
+  "i_s12": {
+   "inception_fid_intra_official": 129.6230012548689,
+   "inception_fid_per_class": {
+    "lepidic": 135.65964818601822,
+    "acinar": 121.34646900805606,
+    "papillary": 107.52484381116116,
+    "micropapillary": 130.3550008147149,
+    "solid": 153.2290444543942,
+    "cribriform": 154.90874816471506
+   },
+   "recall_global": 0.13722222222222222,
+   "precision_global": 0.3644444444444444,
+   "coverage_global": 0.2086111111111111,
+   "dinov2_fid_intra_official": 258.5995432155709,
+   "dinov2_fid_per_class": {
+    "lepidic": 261.30403382518506,
+    "acinar": 274.1390762724734,
+    "papillary": 259.96691727167797,
+    "micropapillary": 313.84713881210865,
+    "solid": 183.7405498964095,
+    "cribriform": 329.53909704033674
+   }
+  },
+  "ii_s10": {
+   "inception_fid_intra_official": 109.2147314655502,
+   "inception_fid_per_class": {
+    "lepidic": 128.78325556403445,
+    "acinar": 85.43937503530819,
+    "papillary": 96.9540897294122,
+    "micropapillary": 115.43013488294912,
+    "solid": 119.466802116047,
+    "cribriform": 96.21001804903361
+   },
+   "recall_global": 0.4352777777777778,
+   "precision_global": 0.3752777777777778,
+   "coverage_global": 0.33499999999999996,
+   "dinov2_fid_intra_official": 182.81339010938308,
+   "dinov2_fid_per_class": {
+    "lepidic": 237.792386604285,
+    "acinar": 129.92981187442575,
+    "papillary": 137.74326743421508,
+    "micropapillary": 289.66236205234566,
+    "solid": 118.93912258164391,
+    "cribriform": 171.87757935829882
+   }
+  },
+  "ii_s11": {
+   "inception_fid_intra_official": 108.53826075729549,
+   "inception_fid_per_class": {
+    "lepidic": 124.07534963198637,
+    "acinar": 87.14167393094391,
+    "papillary": 99.28508406416316,
+    "micropapillary": 115.75400362975321,
+    "solid": 116.43519252963077,
+    "cribriform": 98.5673741684181
+   },
+   "recall_global": 0.3886111111111111,
+   "precision_global": 0.3977777777777778,
+   "coverage_global": 0.3258333333333333,
+   "dinov2_fid_intra_official": 182.6981751293245,
+   "dinov2_fid_per_class": {
+    "lepidic": 235.63495591845194,
+    "acinar": 134.35984122496072,
+    "papillary": 138.77159726363868,
+    "micropapillary": 283.80438836584983,
+    "solid": 120.92009287372133,
+    "cribriform": 172.4611209308136
+   }
+  },
+  "ii_s12": {
+   "inception_fid_intra_official": 109.76967758126143,
+   "inception_fid_per_class": {
+    "lepidic": 121.89494389709313,
+    "acinar": 84.51651449032482,
+    "papillary": 103.96911960057363,
+    "micropapillary": 112.40115119343591,
+    "solid": 126.06665872487963,
+    "cribriform": 94.0922027830575
+   },
+   "recall_global": 0.3980555555555556,
+   "precision_global": 0.37083333333333335,
+   "coverage_global": 0.3347222222222222,
+   "dinov2_fid_intra_official": 177.13135065233973,
+   "dinov2_fid_per_class": {
+    "lepidic": 233.28387577349565,
+    "acinar": 127.33204053751678,
+    "papillary": 135.07066701127746,
+    "micropapillary": 273.07404828781364,
+    "solid": 116.89612165159525,
+    "cribriform": 166.6550055123335
+   }
+  }
+ },
+ "summary": {
+  "delta_ag": {
+   "mean": 0.15837286628122485,
+   "sd": 0.005063951590459643,
+   "per_seed": [
+    0.15868064983502383,
+    0.16327590615044507,
+    0.15316204285820567
+   ]
+  },
+  "inception_fid_intra_official_i": {
+   "mean": 129.71824918603514,
+   "sd": 0.0953219655122147
+  },
+  "inception_fid_intra_official_ii": {
+   "mean": 109.1742232680357,
+   "sd": 0.6167070083402636
+  },
+  "dinov2_fid_intra_official_i": {
+   "mean": 258.1249986029197,
+   "sd": 2.066495813801916
+  },
+  "dinov2_fid_intra_official_ii": {
+   "mean": 180.88097196368244,
+   "sd": 3.2477782570187927
+  },
+  "recall_global_i": {
+   "mean": 0.14861111111111114,
+   "sd": 0.019009013456584033
+  },
+  "recall_global_ii": {
+   "mean": 0.40731481481481485,
+   "sd": 0.02467275533796498
+  }
+ }
+}

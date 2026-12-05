@@ -1,0 +1,78 @@
+# DiT-S/2 v2 (Etapa 2, PRE-REGISTRADO 23/11/2026 antes de entrenar; ver docs/STATUS.md "Etapa 2").
+# Mismo tamaño (DiT-S/2, 12 bloques, 384, 6 cabezas), mismos datos/batch/lr/presupuesto (150 min) que dit.yaml.
+# Cambios respecto a v1 (reports/Mejoras generativas LUAD con 8 GB.md, prioridad 5):
+#   arquitectura LightningDiT: RMSNorm + SwiGLU + RoPE 2D (sin pos-embed absoluto) + QK-norm;
+#   pérdida: + dirección de la velocidad (λ 1.0); + REPA (λ 0.5, salida del bloque 4, proyector 2048,
+#   objetivos Kaiko ViT-B/16 precalculados; Kaiko NO se usa para evaluar);
+#   lr WSD por tiempo (decaimiento 1-sqrt en el último 20 % del presupuesto); torch.compile;
+#   EMAs 0.999 / 0.9995 / 0.9999 (elegida en VAL); guías de autoguidance al 6.25 / 12.5 / 25 % (EMA 0.999).
+base: configs/default.yaml
+
+latent:
+  normalize: true
+
+model:
+  kind: dit
+  name: dit_v2
+  net:
+    type: dit
+    arch: DiT-S/2
+    input_size: 32
+    in_channels: 4
+    pos_emb: none            # RoPE sustituye al sin-cos absoluto
+    rope: true
+    norm: rmsnorm
+    mlp: swiglu
+    qk_norm: true
+    repa_depth: 4
+    repa_dim: 768            # = dim de Kaiko ViT-B/16
+    projector_dim: 2048      # como REPA
+    grad_checkpointing: false
+  objective:
+    t_sampling: logit_normal
+    ln_mean: 0.0
+    ln_std: 1.0
+    dir_loss_weight: 1.0
+    repa_weight: 0.5
+  sampler:
+    solver: dpm++
+    steps: 10
+    shift: 1.0
+    cfg: 1.0
+    batch: 64
+    decode_batch: 16
+
+train:
+  split: train
+  batch_size: 64
+  grad_accum: 2
+  lr: 1.0e-4
+  lr_schedule: wsd
+  wsd_decay_frac: 0.2
+  wsd_min_ratio: 0.0
+  wsd_shape: 1-sqrt
+  warmup_steps: 1000
+  weight_decay: 0.0
+  betas: [0.9, 0.999]
+  grad_clip: 1.0
+  ema_decay: 0.9995
+  ema_extra_decays: [0.999, 0.9999]
+  ema_warmup: true
+  guide_snapshots:
+    fractions: [0.0625, 0.125, 0.25]
+    ema: 0.999
+  repa:
+    feats: "C:/Users/niaib/luad_work/cache/repa/kaiko_vitb16_train.npy"
+    T: 8
+  label_dropout: 0.1
+  class_power: 0.5
+  latents_on_gpu: auto
+  max_latent_gpu_gb: 2.0
+  amp: bf16
+  channels_last: false
+  compile: true
+  max_steps: 1000000
+  log_every: 100
+  ckpt_every: 5000
+  preview_every: 5000
+  preview_per_class: 8

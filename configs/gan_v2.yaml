@@ -1,0 +1,32 @@
+# GAN v2 (Etapa 2, PRE-REGISTRADO 23/11/2026 antes de entrenar; ver docs/STATUS.md "Etapa 2").
+# Fine-tune LeCam de la GAN v1 (misma arquitectura, datos, lr y batch que gan.yaml).
+# * Punto de partida: el ÚNICO estado completo (G, G-EMA, D, optimizadores) de v1 = final a 602 kimg
+#   (ckpt/gan). ckpt/gan/best (450 kimg) solo guarda G-EMA → no se puede continuar desde ahí sin un D nuevo.
+# * Presupuesto del fine-tune: 38 min (--max-minutes 38 en la cola) → total GAN v2 ≈ 150 + 38 min (declarado).
+# * LeCam λ = 0.3 (ajuste BigGAN/hinge del paper; >0.5 degrada), EMA 0.99.
+# * Snapshot elegido en VAL cada 25 kimg por FD intra Phikon (5 oficiales) s.a. recall Inception ≥ máx − 0.10;
+#   el estado de partida (602 kimg) se evalúa primero y compite (si LeCam no mejora, gana v1).
+#   Sin parada temprana (paciencia alta): siempre se consumen los 38 min.
+base: configs/gan.yaml
+
+model:
+  name: gan_v2
+
+train:
+  init_from: "C:/Users/niaib/luad_work/ckpt/gan"
+  lecam:
+    weight: 0.3
+    ema_decay: 0.99
+  ckpt_kimg: 25
+  preview_kimg: 25
+  early_stop:
+    enabled: true
+    criterion: fd_phikon
+    n_per_class: 200
+    seed: 2000
+    patience: 1000
+    min_rel_improve: 0.01
+    recall_margin: 0.10
+    min_kimg: 0
+    prdc_repeats: 3
+    exclude_from_budget: true

@@ -1,0 +1,67 @@
+{
+  "baseline_macro_f1": 0.5769442252556659,
+  "n_boot": 2000,
+  "seed": 1234,
+  "n_groups": 8,
+  "n_patches": 2430,
+  "arms": {
+    "flow_v2_slide_f50_f50_s5": {
+      "n_seeds": 5,
+      "macro_f1": 0.5522328678013988,
+      "delta_macro_f1": -0.024711357454267113,
+      "delta_macro_f1_ci": [
+        -0.04842215943794338,
+        4.245338114561292e-05
+      ],
+      "p_macro_f1": 0.051974012993503245,
+      "delta_recall_focus": -0.08214285714285718,
+      "delta_recall_focus_ci": [
+        -0.0964705882352942,
+        0.030000000000000027
+      ],
+      "p_recall_focus": 0.18809404702351176,
+      "p_macro_f1_holm": 0.15592203898050974,
+      "significant_holm": false
+    },
+    "flow_v2_slide_f50_f50_s5_r1": {
+      "n_seeds": 5,
+      "macro_f1": 0.5919361506582692,
+      "delta_macro_f1": 0.014991925402603301,
+      "delta_macro_f1_ci": [
+        -0.009328477253457096,
+        0.05590152918218516
+      ],
+      "p_macro_f1": 0.3458270864567716,
+      "delta_recall_focus": -0.07261904761904758,
+      "delta_recall_focus_ci": [
+        -0.09499999999999997,
+        0.010000000000000009
+      ],
+      "p_recall_focus": 0.0750375187593797,
+      "p_macro_f1_holm": 0.3458270864567716,
+      "significant_holm": false
+    },
+    "flow_v2_slide_f50_s5_r1": {
+      "n_seeds": 5,
+      "macro_f1": 0.6567279256828813,
+      "delta_macro_f1": 0.07978370042721539,
+      "delta_macro_f1_ci": [
+        -0.005553863070294046,
+        0.15459424607679845
+      ],
+      "p_macro_f1": 0.0879560219890055,
+      "delta_recall_focus": -0.03809523809523807,
+      "delta_recall_focus_ci": [
+        -0.13647058823529412,
+        0.06521739130434767
+      ],
+      "p_recall_focus": 0.71935967983992,
+      "p_macro_f1_holm": 0.175912043978011,
+      "significant_holm": false
+    }
+  },
+  "baseline_file": "results\\slide\\downstream_preds\\real_baseline_resnet18_f50_s5.npz",
+  "metric": "macro-F1 (5 oficiales), media de semillas",
+  "focus_class": "micropapillary",
+  "group_key": "slide"
+}

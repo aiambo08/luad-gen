@@ -1,0 +1,60 @@
+# LDM-DDPM: UNet2DModel (diffusers) en latente 4x32x32 del VAE SD congelado.
+# Objetivo: v-prediction + scaled_linear (0.00085→0.012, el schedule con el que se entrenó el
+#   ecosistema SD-VAE), T=1000, pérdida Min-SNR-γ=5. research_notes recomienda ε-pred; elegimos
+#   v-pred (mejor condicionado a SNR bajo y comparable al objetivo de velocidad de FM).
+#   Para ε-pred: prediction_type: epsilon (el pesado Min-SNR se adapta solo).
+# Muestreo: DPM-Solver++(2M) / DDIM (timestep_spacing=trailing) / DDPM ancestral.
+base: configs/default.yaml
+
+latent:
+  normalize: true   # (z-media_canal)/std_canal con stats de {split}_latents_meta.json
+
+model:
+  kind: ldm
+  name: ldm
+  net:
+    type: unet
+    block_out_channels: [128, 256, 256, 512]   # 75.4M params (research_notes §0.6); atención en 16², 8², 4²
+    layers_per_block: 2
+    down_block_types: [DownBlock2D, AttnDownBlock2D, AttnDownBlock2D, AttnDownBlock2D]
+    up_block_types: [AttnUpBlock2D, AttnUpBlock2D, AttnUpBlock2D, UpBlock2D]
+    attention_head_dim: 64
+    dropout: 0.0
+  objective:
+    num_train_timesteps: 1000
+    beta_schedule: scaled_linear
+    beta_start: 0.00085
+    beta_end: 0.012
+    prediction_type: v_prediction
+    min_snr_gamma: 5.0
+  sampler:
+    solver: dpm++
+    steps: 20
+    cfg: 1.5
+    batch: 64
+    decode_batch: 16
+
+train:
+  split: train
+  batch_size: 64           # 64×2 = 128 efectivo; 128×1 pica 6.74 GB (demasiado justo con el escritorio)
+  grad_accum: 2
+  lr: 1.0e-4
+  lr_schedule: constant
+  warmup_steps: 1000
+  weight_decay: 0.0
+  betas: [0.9, 0.999]
+  grad_clip: 1.0
+  ema_decay: 0.9995        # research_notes §0.6 (presupuesto 2–3 GPU-h)
+  ema_warmup: true
+  label_dropout: 0.1        # CFG: p de sustituir la clase por el token nulo (id=6)
+  class_power: 0.5          # p_clase ∝ n_c^power (1 natural, 0 uniforme)
+  latents_on_gpu: auto
+  max_latent_gpu_gb: 2.0
+  amp: bf16
+  channels_last: true
+  compile: false
+  max_steps: 1000000        # el límite real lo pone --max-minutes / --total-minutes
+  log_every: 100
+  ckpt_every: 5000
+  preview_every: 5000
+  preview_per_class: 8

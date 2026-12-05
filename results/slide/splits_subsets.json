@@ -1,0 +1,140 @@
+{
+  "seed": 1234,
+  "selection": "search",
+  "n_iter": 20000,
+  "method": "subconjuntos anidados de grupos del train, estratificados por clase (búsqueda aleatoria: mínima desviación relativa máxima por clase); ver luadgen/data/subsets.py",
+  "base_train_sha256": "13225cf3caf1d0928f14d6c7cf951c53b03a31e945d6b7693d8b2d596ddba0df",
+  "group_col": "slide",
+  "nested": true,
+  "subsets": {
+    "0.10": {
+      "n_cases": 5,
+      "sha256": "68c784dffeafbc8e9faeadc4753ae881af20c67eb141df2a9ccb33c28a7e042f",
+      "n_patches": 1208,
+      "frac_patches": 0.0963,
+      "n_patches_by_class": {
+        "lepidic": 211,
+        "acinar": 313,
+        "papillary": 140,
+        "micropapillary": 107,
+        "solid": 252,
+        "cribriform": 185
+      },
+      "frac_by_class": {
+        "lepidic": 0.079,
+        "acinar": 0.1201,
+        "papillary": 0.0662,
+        "micropapillary": 0.1053,
+        "solid": 0.0914,
+        "cribriform": 0.1344
+      },
+      "n_groups_by_class": {
+        "lepidic": 3,
+        "acinar": 3,
+        "papillary": 2,
+        "micropapillary": 1,
+        "solid": 1,
+        "cribriform": 1
+      },
+      "cases": [
+        "WSI00",
+        "WSI02",
+        "WSI19",
+        "WSI24",
+        "WSI30"
+      ]
+    },
+    "0.25": {
+      "n_cases": 10,
+      "sha256": "7df3fb6b92b5fb1bded14cf28c2b7d198b80b130250b615361b0f2b87df719f0",
+      "n_patches": 2824,
+      "frac_patches": 0.2252,
+      "n_patches_by_class": {
+        "lepidic": 478,
+        "acinar": 598,
+        "papillary": 645,
+        "micropapillary": 299,
+        "solid": 497,
+        "cribriform": 307
+      },
+      "frac_by_class": {
+        "lepidic": 0.179,
+        "acinar": 0.2294,
+        "papillary": 0.3051,
+        "micropapillary": 0.2943,
+        "solid": 0.1802,
+        "cribriform": 0.2231
+      },
+      "n_groups_by_class": {
+        "lepidic": 4,
+        "acinar": 7,
+        "papillary": 5,
+        "micropapillary": 5,
+        "solid": 5,
+        "cribriform": 3
+      },
+      "cases": [
+        "WSI00",
+        "WSI02",
+        "WSI19",
+        "WSI24",
+        "WSI26",
+        "WSI27",
+        "WSI30",
+        "WSI36",
+        "WSI37",
+        "WSI42"
+      ]
+    },
+    "0.50": {
+      "n_cases": 18,
+      "sha256": "8981350792e366e6aefb439c5944703fbe4a683292d4c7598d4afca4c34100df",
+      "n_patches": 6089,
+      "frac_patches": 0.4855,
+      "n_patches_by_class": {
+        "lepidic": 1273,
+        "acinar": 1214,
+        "papillary": 945,
+        "micropapillary": 500,
+        "solid": 1467,
+        "cribriform": 690
+      },
+      "frac_by_class": {
+        "lepidic": 0.4766,
+        "acinar": 0.4657,
+        "papillary": 0.447,
+        "micropapillary": 0.4921,
+        "solid": 0.5319,
+        "cribriform": 0.5015
+      },
+      "n_groups_by_class": {
+        "lepidic": 5,
+        "acinar": 12,
+        "papillary": 8,
+        "micropapillary": 8,
+        "solid": 8,
+        "cribriform": 6
+      },
+      "cases": [
+        "WSI00",
+        "WSI01",
+        "WSI02",
+        "WSI05",
+        "WSI07",
+        "WSI09",
+        "WSI11",
+        "WSI17",
+        "WSI18",
+        "WSI19",
+        "WSI24",
+        "WSI26",
+        "WSI27",
+        "WSI30",
+        "WSI35",
+        "WSI36",
+        "WSI37",
+        "WSI42"
+      ]
+    }
+  }
+}

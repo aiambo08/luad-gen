@@ -1,0 +1,40 @@
+{
+  "model": "gan",
+  "ckpt": "C:/Users/niaib/luad_work/ckpt/gan_smoke",
+  "params_G": 25186019,
+  "steps": 1,
+  "spectral_norm_fused": true,
+  "channels_last": true,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "results": [
+    {
+      "dtype": "bf16",
+      "batch": 32,
+      "img_s_gpu": 547.2,
+      "img_s_uint8_cpu": 516.9,
+      "vram_peak_gb": 1.783
+    },
+    {
+      "dtype": "bf16",
+      "batch": 64,
+      "img_s_gpu": 555.8,
+      "img_s_uint8_cpu": 519.9,
+      "vram_peak_gb": 3.415
+    },
+    {
+      "dtype": "fp32",
+      "batch": 32,
+      "img_s_gpu": 295.9,
+      "img_s_uint8_cpu": 290.1,
+      "vram_peak_gb": 5.081
+    },
+    {
+      "dtype": "fp32",
+      "batch": 64,
+      "img_s_gpu": 307.9,
+      "img_s_uint8_cpu": 298.2,
+      "vram_peak_gb": 5.585
+    }
+  ]
+}

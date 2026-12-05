@@ -1,0 +1,17 @@
+# Etapa 4: FM-UNet v2 con EXACTAMENTE la receta de flow_v2.yaml (150 min) sobre el split por lámina
+# (configs/data_slide.yaml). Es la referencia al 100 % de la línea 2 y el generador de la línea 3.
+base: configs/flow_v2.yaml
+
+paths:
+  cache: "C:/Users/niaib/luad_work/cache_slide"
+  results: "results/slide"
+
+data:
+  group_by: slide
+  slide_merge_drop: 100
+  split_method: random_search   # búsqueda aleatoria sembrada (balanced_random_group_split)
+  split_search_iters: 400000
+  split_min_groups: 2
+
+model:
+  name: flow_v2_slide

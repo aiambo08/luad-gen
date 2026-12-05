@@ -1,0 +1,3305 @@
+{
+ "type": "calibration_1f",
+ "leaky": "results/calibration.json",
+ "slide": "results/slide/calibration.json",
+ "by_n": {
+  "50": {
+   "clip": {
+    "fid": {
+     "leaky": 14.00529616308711,
+     "slide": 16.681715167950003,
+     "ratio_leaky_over_slide": 0.8395597228512207,
+     "per_class": {
+      "lepidic": {
+       "leaky": 18.155824926196896,
+       "slide": 18.45671145443971
+      },
+      "acinar": {
+       "leaky": 12.888959771174523,
+       "slide": 18.301671264195072
+      },
+      "papillary": {
+       "leaky": 13.227620359723792,
+       "slide": 13.70090026930279
+      },
+      "micropapillary": {
+       "leaky": 16.46580040943622,
+       "slide": 23.027374957124106
+      },
+      "solid": {
+       "leaky": 9.288275348904113,
+       "slide": 9.921917894688324
+      },
+      "cribriform": {
+       "leaky": 10.564666799635898,
+       "slide": 13.327593938638334
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.018626578800519038,
+     "slide": 0.044051332977290636,
+     "ratio_leaky_over_slide": 0.4228380287634297,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.041930670754259464,
+       "slide": 0.046447241497335624
+      },
+      "acinar": {
+       "leaky": 0.011199579070073717,
+       "slide": 0.045709002029140626
+      },
+      "papillary": {
+       "leaky": 0.01192915814561064,
+       "slide": 0.02076817371700248
+      },
+      "micropapillary": {
+       "leaky": 0.02263627831906494,
+       "slide": 0.09352094608540827
+      },
+      "solid": {
+       "leaky": 0.005437207713586425,
+       "slide": 0.013811301557566203
+      },
+      "cribriform": {
+       "leaky": 0.004145668978848755,
+       "slide": 0.02724363760535377
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.7916799999999999,
+     "slide": 0.69342,
+     "ratio_leaky_over_slide": 1.1417034409160391,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.6925,
+       "slide": 0.4714
+      },
+      "acinar": {
+       "leaky": 0.7689,
+       "slide": 0.7532
+      },
+      "papillary": {
+       "leaky": 0.8032,
+       "slide": 0.8339
+      },
+      "micropapillary": {
+       "leaky": 0.8242,
+       "slide": 0.6237
+      },
+      "solid": {
+       "leaky": 0.8696,
+       "slide": 0.7849
+      },
+      "cribriform": {
+       "leaky": 0.807,
+       "slide": 0.6772
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.8599000000000001,
+     "slide": 0.7640799999999999,
+     "ratio_leaky_over_slide": 1.1254057166788822,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.8654,
+       "slide": 0.8139000000000002
+      },
+      "acinar": {
+       "leaky": 0.9113,
+       "slide": 0.9096000000000001
+      },
+      "papillary": {
+       "leaky": 0.8846,
+       "slide": 0.7413999999999998
+      },
+      "micropapillary": {
+       "leaky": 0.7822,
+       "slide": 0.5877
+      },
+      "solid": {
+       "leaky": 0.856,
+       "slide": 0.7678
+      },
+      "cribriform": {
+       "leaky": 0.929,
+       "slide": 0.743
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.617508,
+     "slide": 0.46710799999999997,
+     "ratio_leaky_over_slide": 1.3219812120537435,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.43229999999999996,
+       "slide": 0.20546000000000003
+      },
+      "acinar": {
+       "leaky": 0.54038,
+       "slide": 0.49178
+      },
+      "papillary": {
+       "leaky": 0.5294800000000001,
+       "slide": 0.65006
+      },
+      "micropapillary": {
+       "leaky": 0.6511,
+       "slide": 0.28908
+      },
+      "solid": {
+       "leaky": 0.93428,
+       "slide": 0.69916
+      },
+      "cribriform": {
+       "leaky": 0.6407200000000001,
+       "slide": 0.38710000000000006
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.6944,
+     "slide": 0.5825599999999999,
+     "ratio_leaky_over_slide": 1.191980225212854,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.5251,
+       "slide": 0.43729999999999997
+      },
+      "acinar": {
+       "leaky": 0.7649000000000001,
+       "slide": 0.5784
+      },
+      "papillary": {
+       "leaky": 0.6481999999999999,
+       "slide": 0.7704
+      },
+      "micropapillary": {
+       "leaky": 0.6063000000000001,
+       "slide": 0.3146
+      },
+      "solid": {
+       "leaky": 0.9275,
+       "slide": 0.8121
+      },
+      "cribriform": {
+       "leaky": 0.8436,
+       "slide": 0.6154000000000001
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": 0.06758646431094828,
+     "slide": 0.14334769141708548,
+     "ratio_leaky_over_slide": 0.47148624189766836,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.1376446221278782,
+       "slide": 0.14572917592592827
+      },
+      "acinar": {
+       "leaky": 0.04640701064552277,
+       "slide": 0.1548403882147309
+      },
+      "papillary": {
+       "leaky": 0.047331040548422854,
+       "slide": 0.07237261614672752
+      },
+      "micropapillary": {
+       "leaky": 0.08105666892257002,
+       "slide": 0.2944799774802753
+      },
+      "solid": {
+       "leaky": 0.025492979310347552,
+       "slide": 0.04931629931776538
+      },
+      "cribriform": {
+       "leaky": 0.0245634889044688,
+       "slide": 0.09090413510357444
+      }
+     }
+    }
+   },
+   "dinov2": {
+    "fid": {
+     "leaky": 91.1056335618482,
+     "slide": 95.53696703524056,
+     "ratio_leaky_over_slide": 0.9536165569108156,
+     "per_class": {
+      "lepidic": {
+       "leaky": 145.42655244833597,
+       "slide": 123.88934556499655
+      },
+      "acinar": {
+       "leaky": 60.94712713465378,
+       "slide": 81.52352062938694
+      },
+      "papillary": {
+       "leaky": 72.13505230812915,
+       "slide": 91.17733415931153
+      },
+      "micropapillary": {
+       "leaky": 129.73362684717867,
+       "slide": 122.49630168011005
+      },
+      "solid": {
+       "leaky": 47.285809070943415,
+       "slide": 58.59833314239778
+      },
+      "cribriform": {
+       "leaky": 57.38192106833341,
+       "slide": 69.01581200120178
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.4764365784272875,
+     "slide": 0.7067961880947052,
+     "ratio_leaky_over_slide": 0.6740791566966525,
+     "per_class": {
+      "lepidic": {
+       "leaky": 1.4026637321411601,
+       "slide": 0.9348467378944163
+      },
+      "acinar": {
+       "leaky": 0.15117497203766184,
+       "slide": 0.6002922860548371
+      },
+      "papillary": {
+       "leaky": 0.1630064796464726,
+       "slide": 0.644941270667189
+      },
+      "micropapillary": {
+       "leaky": 0.5694536292914332,
+       "slide": 1.0347144960157433
+      },
+      "solid": {
+       "leaky": 0.09588407901970988,
+       "slide": 0.3191861498413398
+      },
+      "cribriform": {
+       "leaky": 0.0859775591451529,
+       "slide": 0.5158744006587905
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.7928799999999999,
+     "slide": 0.59388,
+     "ratio_leaky_over_slide": 1.3350845288610493,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.6718000000000001,
+       "slide": 0.4875
+      },
+      "acinar": {
+       "leaky": 0.7494999999999998,
+       "slide": 0.6393
+      },
+      "papillary": {
+       "leaky": 0.8334,
+       "slide": 0.6363
+      },
+      "micropapillary": {
+       "leaky": 0.8424,
+       "slide": 0.504
+      },
+      "solid": {
+       "leaky": 0.8672999999999998,
+       "slide": 0.7023
+      },
+      "cribriform": {
+       "leaky": 0.7648999999999999,
+       "slide": 0.5746
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.84148,
+     "slide": 0.73288,
+     "ratio_leaky_over_slide": 1.1481825128261107,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.9064,
+       "slide": 0.7116
+      },
+      "acinar": {
+       "leaky": 0.8734999999999999,
+       "slide": 0.8552
+      },
+      "papillary": {
+       "leaky": 0.8081,
+       "slide": 0.7495
+      },
+      "micropapillary": {
+       "leaky": 0.7422,
+       "slide": 0.6374
+      },
+      "solid": {
+       "leaky": 0.8772,
+       "slide": 0.7107000000000001
+      },
+      "cribriform": {
+       "leaky": 0.8970000000000001,
+       "slide": 0.7799
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.626212,
+     "slide": 0.38345200000000007,
+     "ratio_leaky_over_slide": 1.633090973576875,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.47361999999999993,
+       "slide": 0.24248
+      },
+      "acinar": {
+       "leaky": 0.6426400000000001,
+       "slide": 0.38573999999999997
+      },
+      "papillary": {
+       "leaky": 0.6100800000000001,
+       "slide": 0.43408
+      },
+      "micropapillary": {
+       "leaky": 0.60342,
+       "slide": 0.24634
+      },
+      "solid": {
+       "leaky": 0.8013000000000001,
+       "slide": 0.60862
+      },
+      "cribriform": {
+       "leaky": 0.6505799999999999,
+       "slide": 0.34403999999999996
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.7262799999999998,
+     "slide": 0.56842,
+     "ratio_leaky_over_slide": 1.2777171809577421,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.6119,
+       "slide": 0.4518
+      },
+      "acinar": {
+       "leaky": 0.7858999999999999,
+       "slide": 0.5711999999999999
+      },
+      "papillary": {
+       "leaky": 0.7539999999999999,
+       "slide": 0.6711999999999999
+      },
+      "micropapillary": {
+       "leaky": 0.5932999999999999,
+       "slide": 0.4125
+      },
+      "solid": {
+       "leaky": 0.8863,
+       "slide": 0.7353999999999999
+      },
+      "cribriform": {
+       "leaky": 0.8869,
+       "slide": 0.5881000000000001
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   },
+   "hoptimus0": {
+    "fid": {
+     "leaky": 677.2800462355257,
+     "slide": 776.7700195757866,
+     "ratio_leaky_over_slide": 0.8719183660118669,
+     "per_class": {
+      "lepidic": {
+       "leaky": 709.3311490443256,
+       "slide": 630.5174502515546
+      },
+      "acinar": {
+       "leaky": 659.6391279502864,
+       "slide": 914.2211725246376
+      },
+      "papillary": {
+       "leaky": 680.3617287604211,
+       "slide": 711.6913442901705
+      },
+      "micropapillary": {
+       "leaky": 700.5173817301242,
+       "slide": 746.015748189416
+      },
+      "solid": {
+       "leaky": 636.5508436924715,
+       "slide": 881.4043826231541
+      },
+      "cribriform": {
+       "leaky": 642.834977992747,
+       "slide": 965.9517163678507
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.21274692581848442,
+     "slide": 0.5386698218076643,
+     "ratio_leaky_over_slide": 0.39494866280897234,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.35037679479689304,
+       "slide": 0.5509724539997237
+      },
+      "acinar": {
+       "leaky": 0.10854083196251732,
+       "slide": 0.45718398066927707
+      },
+      "papillary": {
+       "leaky": 0.2517862675190653,
+       "slide": 0.41082840612759397
+      },
+      "micropapillary": {
+       "leaky": 0.2618904411706817,
+       "slide": 0.7507564278470107
+      },
+      "solid": {
+       "leaky": 0.09114029364326486,
+       "slide": 0.5236078403947164
+      },
+      "cribriform": {
+       "leaky": 0.10937755778905714,
+       "slide": 0.63857413178948
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.7249599999999999,
+     "slide": 0.3861,
+     "ratio_leaky_over_slide": 1.8776482776482775,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.6415000000000001,
+       "slide": 0.21509999999999999
+      },
+      "acinar": {
+       "leaky": 0.8517,
+       "slide": 0.3937
+      },
+      "papillary": {
+       "leaky": 0.7172,
+       "slide": 0.4273
+      },
+      "micropapillary": {
+       "leaky": 0.5122000000000001,
+       "slide": 0.4869
+      },
+      "solid": {
+       "leaky": 0.9022,
+       "slide": 0.4075
+      },
+      "cribriform": {
+       "leaky": 0.8643000000000001,
+       "slide": 0.3553
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.72146,
+     "slide": 0.44262,
+     "ratio_leaky_over_slide": 1.6299760516921964,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.5079,
+       "slide": 0.1849
+      },
+      "acinar": {
+       "leaky": 0.8543000000000001,
+       "slide": 0.7431
+      },
+      "papillary": {
+       "leaky": 0.6054,
+       "slide": 0.6437999999999999
+      },
+      "micropapillary": {
+       "leaky": 0.8275,
+       "slide": 0.2979
+      },
+      "solid": {
+       "leaky": 0.8122,
+       "slide": 0.34340000000000004
+      },
+      "cribriform": {
+       "leaky": 0.8693,
+       "slide": 0.3146
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.50692,
+     "slide": 0.15702000000000002,
+     "ratio_leaky_over_slide": 3.2283785505031206,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.36469999999999997,
+       "slide": 0.05708
+      },
+      "acinar": {
+       "leaky": 0.71384,
+       "slide": 0.1862
+      },
+      "papillary": {
+       "leaky": 0.39537999999999995,
+       "slide": 0.22066000000000002
+      },
+      "micropapillary": {
+       "leaky": 0.30566,
+       "slide": 0.15572000000000003
+      },
+      "solid": {
+       "leaky": 0.7550200000000001,
+       "slide": 0.16544
+      },
+      "cribriform": {
+       "leaky": 0.67572,
+       "slide": 0.16806000000000001
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.4725,
+     "slide": 0.18082,
+     "ratio_leaky_over_slide": 2.613095896471629,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.3146,
+       "slide": 0.05600000000000001
+      },
+      "acinar": {
+       "leaky": 0.5415000000000001,
+       "slide": 0.2708
+      },
+      "papillary": {
+       "leaky": 0.3072,
+       "slide": 0.2736
+      },
+      "micropapillary": {
+       "leaky": 0.4042,
+       "slide": 0.06709999999999999
+      },
+      "solid": {
+       "leaky": 0.795,
+       "slide": 0.23660000000000003
+      },
+      "cribriform": {
+       "leaky": 0.6445000000000001,
+       "slide": 0.12710000000000002
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   },
+   "inception": {
+    "fid": {
+     "leaky": 108.02966801230876,
+     "slide": 120.41562515192494,
+     "ratio_leaky_over_slide": 0.8971399507000094,
+     "per_class": {
+      "lepidic": {
+       "leaky": 119.06576463255239,
+       "slide": 138.07995300209487
+      },
+      "acinar": {
+       "leaky": 101.27962111574601,
+       "slide": 115.33304894337944
+      },
+      "papillary": {
+       "leaky": 104.03175162490793,
+       "slide": 110.81219518599032
+      },
+      "micropapillary": {
+       "leaky": 131.6069761491016,
+       "slide": 130.49425194234576
+      },
+      "solid": {
+       "leaky": 84.1642265392359,
+       "slide": 107.3586766858144
+      },
+      "cribriform": {
+       "leaky": 105.77710874259208,
+       "slide": 124.75995938714927
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.01721948287629828,
+     "slide": 0.04796041807797529,
+     "ratio_leaky_over_slide": 0.3590352954868408,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.032849731230203474,
+       "slide": 0.06300745291779576
+      },
+      "acinar": {
+       "leaky": 0.0070857908939663174,
+       "slide": 0.035449262844984876
+      },
+      "papillary": {
+       "leaky": 0.012059839515453454,
+       "slide": 0.025185641982829812
+      },
+      "micropapillary": {
+       "leaky": 0.02557037572506983,
+       "slide": 0.06839389074185234
+      },
+      "solid": {
+       "leaky": 0.008531677016798328,
+       "slide": 0.047765841902413654
+      },
+      "cribriform": {
+       "leaky": 0.008638110953339747,
+       "slide": 0.056795954024256495
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.7732400000000001,
+     "slide": 0.65608,
+     "ratio_leaky_over_slide": 1.178575783441044,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.8077000000000001,
+       "slide": 0.41040000000000004
+      },
+      "acinar": {
+       "leaky": 0.7367,
+       "slide": 0.6868000000000001
+      },
+      "papillary": {
+       "leaky": 0.7918999999999999,
+       "slide": 0.7683
+      },
+      "micropapillary": {
+       "leaky": 0.6594,
+       "slide": 0.6282000000000001
+      },
+      "solid": {
+       "leaky": 0.8705000000000002,
+       "slide": 0.7867000000000001
+      },
+      "cribriform": {
+       "leaky": 0.7787000000000001,
+       "slide": 0.6511999999999999
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.83864,
+     "slide": 0.6812799999999999,
+     "ratio_leaky_over_slide": 1.2309769844997653,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.8532,
+       "slide": 0.7818999999999999
+      },
+      "acinar": {
+       "leaky": 0.8874000000000001,
+       "slide": 0.8365
+      },
+      "papillary": {
+       "leaky": 0.8001999999999999,
+       "slide": 0.6858
+      },
+      "micropapillary": {
+       "leaky": 0.7614,
+       "slide": 0.4907
+      },
+      "solid": {
+       "leaky": 0.8910000000000001,
+       "slide": 0.6114999999999999
+      },
+      "cribriform": {
+       "leaky": 0.8664000000000002,
+       "slide": 0.6722
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.616556,
+     "slide": 0.4539,
+     "ratio_leaky_over_slide": 1.3583520599250936,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.6791800000000001,
+       "slide": 0.19048
+      },
+      "acinar": {
+       "leaky": 0.55828,
+       "slide": 0.47188
+      },
+      "papillary": {
+       "leaky": 0.59804,
+       "slide": 0.6188199999999999
+      },
+      "micropapillary": {
+       "leaky": 0.41496,
+       "slide": 0.3439400000000001
+      },
+      "solid": {
+       "leaky": 0.83232,
+       "slide": 0.6443800000000001
+      },
+      "cribriform": {
+       "leaky": 0.66458,
+       "slide": 0.5000399999999999
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.7159199999999999,
+     "slide": 0.60564,
+     "ratio_leaky_over_slide": 1.1820883693283137,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.6111,
+       "slide": 0.4007
+      },
+      "acinar": {
+       "leaky": 0.7563999999999999,
+       "slide": 0.6275
+      },
+      "papillary": {
+       "leaky": 0.7595000000000001,
+       "slide": 0.7816000000000001
+      },
+      "micropapillary": {
+       "leaky": 0.5475,
+       "slide": 0.49560000000000004
+      },
+      "solid": {
+       "leaky": 0.9051,
+       "slide": 0.7228
+      },
+      "cribriform": {
+       "leaky": 0.8722,
+       "slide": 0.7552000000000001
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   },
+   "phikon": {
+    "fid": {
+     "leaky": 943.939716709485,
+     "slide": 1163.8015335991604,
+     "ratio_leaky_over_slide": 0.8110830665347785,
+     "per_class": {
+      "lepidic": {
+       "leaky": 1148.3571024116166,
+       "slide": 870.7163554328857
+      },
+      "acinar": {
+       "leaky": 939.9640955505962,
+       "slide": 1346.571022658728
+      },
+      "papillary": {
+       "leaky": 987.1982858038516,
+       "slide": 1143.0386292816809
+      },
+      "micropapillary": {
+       "leaky": 964.5119387666444,
+       "slide": 1217.8390887929897
+      },
+      "solid": {
+       "leaky": 679.6671610147154,
+       "slide": 1240.8425718295177
+      },
+      "cribriform": {
+       "leaky": 843.4673439432322,
+       "slide": 1304.5470803260637
+      }
+     }
+    },
+    "kid": {
+     "leaky": 4.323849207024824,
+     "slide": 12.778626286601709,
+     "ratio_leaky_over_slide": 0.33836572962137146,
+     "per_class": {
+      "lepidic": {
+       "leaky": 8.0195714647532,
+       "slide": 11.759182133668514
+      },
+      "acinar": {
+       "leaky": 2.5694205175892146,
+       "slide": 11.39468263199748
+      },
+      "papillary": {
+       "leaky": 5.349159224468024,
+       "slide": 10.734274871269351
+      },
+      "micropapillary": {
+       "leaky": 3.8445182369851327,
+       "slide": 16.565875102478696
+      },
+      "solid": {
+       "leaky": 1.8365765913285508,
+       "slide": 13.439116693594508
+      },
+      "cribriform": {
+       "leaky": 2.69826633774146,
+       "slide": 16.065226664140397
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.7726,
+     "slide": 0.37616,
+     "ratio_leaky_over_slide": 2.053913228413441,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.7002000000000002,
+       "slide": 0.4167
+      },
+      "acinar": {
+       "leaky": 0.8684000000000001,
+       "slide": 0.33590000000000003
+      },
+      "papillary": {
+       "leaky": 0.715,
+       "slide": 0.3943
+      },
+      "micropapillary": {
+       "leaky": 0.633,
+       "slide": 0.24480000000000005
+      },
+      "solid": {
+       "leaky": 0.9464,
+       "slide": 0.4891
+      },
+      "cribriform": {
+       "leaky": 0.8954000000000002,
+       "slide": 0.3276
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.6590599999999999,
+     "slide": 0.40108000000000005,
+     "ratio_leaky_over_slide": 1.6432133240251316,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.4763000000000001,
+       "slide": 0.2606
+      },
+      "acinar": {
+       "leaky": 0.7608000000000001,
+       "slide": 0.8269000000000001
+      },
+      "papillary": {
+       "leaky": 0.5747,
+       "slide": 0.6234000000000001
+      },
+      "micropapillary": {
+       "leaky": 0.7,
+       "slide": 0.08030000000000001
+      },
+      "solid": {
+       "leaky": 0.7835000000000001,
+       "slide": 0.21420000000000003
+      },
+      "cribriform": {
+       "leaky": 0.8858,
+       "slide": 0.35840000000000005
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.579824,
+     "slide": 0.154304,
+     "ratio_leaky_over_slide": 3.7576731646619663,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.51862,
+       "slide": 0.12082000000000001
+      },
+      "acinar": {
+       "leaky": 0.65666,
+       "slide": 0.15510000000000002
+      },
+      "papillary": {
+       "leaky": 0.42103999999999997,
+       "slide": 0.21398000000000003
+      },
+      "micropapillary": {
+       "leaky": 0.37961999999999996,
+       "slide": 0.06632000000000002
+      },
+      "solid": {
+       "leaky": 0.9231800000000001,
+       "slide": 0.21530000000000002
+      },
+      "cribriform": {
+       "leaky": 0.72128,
+       "slide": 0.1215
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.4717,
+     "slide": 0.17745999999999998,
+     "ratio_leaky_over_slide": 2.658063789022879,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.3344,
+       "slide": 0.0537
+      },
+      "acinar": {
+       "leaky": 0.5307999999999999,
+       "slide": 0.2533
+      },
+      "papillary": {
+       "leaky": 0.31889999999999996,
+       "slide": 0.2766
+      },
+      "micropapillary": {
+       "leaky": 0.376,
+       "slide": 0.0714
+      },
+      "solid": {
+       "leaky": 0.7984,
+       "slide": 0.2323
+      },
+      "cribriform": {
+       "leaky": 0.6252,
+       "slide": 0.09820000000000001
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   }
+  },
+  "100": {
+   "clip": {
+    "fid": {
+     "leaky": 11.607831402352554,
+     "slide": 14.381959577387255,
+     "ratio_leaky_over_slide": 0.8071105567980833,
+     "per_class": {
+      "lepidic": {
+       "leaky": 15.278481037288486,
+       "slide": 15.778718766343605
+      },
+      "acinar": {
+       "leaky": 10.027691291712083,
+       "slide": 15.50445807893643
+      },
+      "papillary": {
+       "leaky": 10.482728743038102,
+       "slide": 11.027604386337307
+      },
+      "micropapillary": {
+       "leaky": 15.222010838069602,
+       "slide": 21.705676448105528
+      },
+      "solid": {
+       "leaky": 7.0282451016544885,
+       "slide": 7.893340207213397
+      },
+      "cribriform": {
+       "leaky": 8.36754125431013,
+       "slide": 11.376639857799734
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.01852671885915191,
+     "slide": 0.04375397416031086,
+     "ratio_leaky_over_slide": 0.42342939617945513,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.04159211752213179,
+       "slide": 0.04588618164033551
+      },
+      "acinar": {
+       "leaky": 0.011125186259301279,
+       "slide": 0.04511432436936696
+      },
+      "papillary": {
+       "leaky": 0.011755539520098952,
+       "slide": 0.020648181134709925
+      },
+      "micropapillary": {
+       "leaky": 0.022782684780167727,
+       "slide": 0.09342169974935129
+      },
+      "solid": {
+       "leaky": 0.005378066214059812,
+       "slide": 0.013699483907790624
+      },
+      "cribriform": {
+       "leaky": 0.004104189507988734,
+       "slide": 0.026651338392786297
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.7251426086956522,
+     "slide": 0.6341100000000001,
+     "ratio_leaky_over_slide": 1.1435596484768449,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.607,
+       "slide": 0.44420000000000004
+      },
+      "acinar": {
+       "leaky": 0.7476000000000002,
+       "slide": 0.6811
+      },
+      "papillary": {
+       "leaky": 0.76955,
+       "slide": 0.7757000000000001
+      },
+      "micropapillary": {
+       "leaky": 0.673913043478261,
+       "slide": 0.5625
+      },
+      "solid": {
+       "leaky": 0.8276499999999999,
+       "slide": 0.70705
+      },
+      "cribriform": {
+       "leaky": 0.7398,
+       "slide": 0.5398000000000001
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.7872408695652173,
+     "slide": 0.6501699999999999,
+     "ratio_leaky_over_slide": 1.2108231225144461,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.8190500000000001,
+       "slide": 0.7072499999999999
+      },
+      "acinar": {
+       "leaky": 0.8686,
+       "slide": 0.8600999999999999
+      },
+      "papillary": {
+       "leaky": 0.78925,
+       "slide": 0.65955
+      },
+      "micropapillary": {
+       "leaky": 0.6413043478260869,
+       "slide": 0.3332
+      },
+      "solid": {
+       "leaky": 0.818,
+       "slide": 0.69075
+      },
+      "cribriform": {
+       "leaky": 0.86,
+       "slide": 0.6346
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.4968697391304348,
+     "slide": 0.374466,
+     "ratio_leaky_over_slide": 1.326875441643393,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.3386,
+       "slide": 0.17074
+      },
+      "acinar": {
+       "leaky": 0.47233,
+       "slide": 0.4076000000000001
+      },
+      "papillary": {
+       "leaky": 0.46402,
+       "slide": 0.5276000000000001
+      },
+      "micropapillary": {
+       "leaky": 0.3826086956521739,
+       "slide": 0.20834
+      },
+      "solid": {
+       "leaky": 0.82679,
+       "slide": 0.55805
+      },
+      "cribriform": {
+       "leaky": 0.53707,
+       "slide": 0.26428
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.5816686956521739,
+     "slide": 0.47403999999999996,
+     "ratio_leaky_over_slide": 1.2270455987937179,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.4151,
+       "slide": 0.34010000000000007
+      },
+      "acinar": {
+       "leaky": 0.6570000000000001,
+       "slide": 0.50865
+      },
+      "papillary": {
+       "leaky": 0.55295,
+       "slide": 0.6541499999999999
+      },
+      "micropapillary": {
+       "leaky": 0.41304347826086946,
+       "slide": 0.1857
+      },
+      "solid": {
+       "leaky": 0.8702500000000001,
+       "slide": 0.6816
+      },
+      "cribriform": {
+       "leaky": 0.75265,
+       "slide": 0.44685
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": 0.06211817492492733,
+     "slide": 0.13792177601629252,
+     "ratio_leaky_over_slide": 0.4503869999295063,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.1312942561890662,
+       "slide": 0.13940692009282718
+      },
+      "acinar": {
+       "leaky": 0.039712150251544065,
+       "slide": 0.1473358482742182
+      },
+      "papillary": {
+       "leaky": 0.041438114395482284,
+       "slide": 0.06674290859788212
+      },
+      "micropapillary": {
+       "leaky": 0.0771455483628003,
+       "slide": 0.2905842938309955
+      },
+      "solid": {
+       "leaky": 0.021000805425743785,
+       "slide": 0.04553890928553961
+      },
+      "cribriform": {
+       "leaky": 0.01947066696307176,
+       "slide": 0.08486179483416677
+      }
+     }
+    }
+   },
+   "dinov2": {
+    "fid": {
+     "leaky": 78.10394180528822,
+     "slide": 83.2114407154616,
+     "ratio_leaky_over_slide": 0.938620232190928,
+     "per_class": {
+      "lepidic": {
+       "leaky": 129.10038144380462,
+       "slide": 106.64518582336088
+      },
+      "acinar": {
+       "leaky": 47.51520340566768,
+       "slide": 69.80578483874422
+      },
+      "papillary": {
+       "leaky": 57.99523976034961,
+       "slide": 77.44966224839635
+      },
+      "micropapillary": {
+       "leaky": 119.6681601550071,
+       "slide": 113.82004049194853
+      },
+      "solid": {
+       "leaky": 36.24072426161208,
+       "slide": 48.33653017485802
+      },
+      "cribriform": {
+       "leaky": 46.7174127455788,
+       "slide": 59.72785612532403
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.4740345908113578,
+     "slide": 0.7039196427667972,
+     "ratio_leaky_over_slide": 0.6734214561027694,
+     "per_class": {
+      "lepidic": {
+       "leaky": 1.3957399663072472,
+       "slide": 0.9380368236824864
+      },
+      "acinar": {
+       "leaky": 0.1486531728838642,
+       "slide": 0.5995061606306383
+      },
+      "papillary": {
+       "leaky": 0.1627322569978116,
+       "slide": 0.6361190006777311
+      },
+      "micropapillary": {
+       "leaky": 0.568795750406353,
+       "slide": 1.0340023303197956
+      },
+      "solid": {
+       "leaky": 0.09425180746151313,
+       "slide": 0.31193389852333453
+      },
+      "cribriform": {
+       "leaky": 0.08609578031536072,
+       "slide": 0.5033371128174714
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.7278621739130435,
+     "slide": 0.49619,
+     "ratio_leaky_over_slide": 1.4669021421492643,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.6052500000000001,
+       "slide": 0.40989999999999993
+      },
+      "acinar": {
+       "leaky": 0.71915,
+       "slide": 0.5410499999999999
+      },
+      "papillary": {
+       "leaky": 0.77905,
+       "slide": 0.5299
+      },
+      "micropapillary": {
+       "leaky": 0.7282608695652175,
+       "slide": 0.36534999999999995
+      },
+      "solid": {
+       "leaky": 0.8076000000000001,
+       "slide": 0.6347499999999999
+      },
+      "cribriform": {
+       "leaky": 0.6746500000000001,
+       "slide": 0.4683
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.79669,
+     "slide": 0.5954400000000001,
+     "ratio_leaky_over_slide": 1.3379853553674592,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.8667,
+       "slide": 0.56965
+      },
+      "acinar": {
+       "leaky": 0.8006,
+       "slide": 0.7767499999999999
+      },
+      "papillary": {
+       "leaky": 0.7237,
+       "slide": 0.6638499999999999
+      },
+      "micropapillary": {
+       "leaky": 0.75,
+       "slide": 0.34055
+      },
+      "solid": {
+       "leaky": 0.84245,
+       "slide": 0.6264
+      },
+      "cribriform": {
+       "leaky": 0.82285,
+       "slide": 0.6535500000000001
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.5036110434782608,
+     "slide": 0.29353999999999997,
+     "ratio_leaky_over_slide": 1.7156470786886313,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.39181000000000005,
+       "slide": 0.19187000000000004
+      },
+      "acinar": {
+       "leaky": 0.5665300000000001,
+       "slide": 0.30178
+      },
+      "papillary": {
+       "leaky": 0.47169000000000005,
+       "slide": 0.3396
+      },
+      "micropapillary": {
+       "leaky": 0.41956521739130437,
+       "slide": 0.13792
+      },
+      "solid": {
+       "leaky": 0.66846,
+       "slide": 0.49652999999999997
+      },
+      "cribriform": {
+       "leaky": 0.50688,
+       "slide": 0.24378999999999998
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.5851573913043479,
+     "slide": 0.4461,
+     "ratio_leaky_over_slide": 1.3117179809557227,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.5151,
+       "slide": 0.35485
+      },
+      "acinar": {
+       "leaky": 0.6762,
+       "slide": 0.48295
+      },
+      "papillary": {
+       "leaky": 0.61075,
+       "slide": 0.56025
+      },
+      "micropapillary": {
+       "leaky": 0.3260869565217392,
+       "slide": 0.2228
+      },
+      "solid": {
+       "leaky": 0.7976499999999999,
+       "slide": 0.60965
+      },
+      "cribriform": {
+       "leaky": 0.7544,
+       "slide": 0.43420000000000003
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   },
+   "hoptimus0": {
+    "fid": {
+     "leaky": 608.6044151237711,
+     "slide": 712.6263147314821,
+     "ratio_leaky_over_slide": 0.8540302295082851,
+     "per_class": {
+      "lepidic": {
+       "leaky": 640.5853624250918,
+       "slide": 569.6212856818559
+      },
+      "acinar": {
+       "leaky": 567.7377231884878,
+       "slide": 831.7857111408998
+      },
+      "papillary": {
+       "leaky": 611.5805195336421,
+       "slide": 644.2738226282728
+      },
+      "micropapillary": {
+       "leaky": 675.8353355923582,
+       "slide": 717.2209702771614
+      },
+      "solid": {
+       "leaky": 547.2831348792753,
+       "slide": 800.2297839292208
+      },
+      "cribriform": {
+       "leaky": 569.6260364528266,
+       "slide": 900.3195735870113
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.21350546881278404,
+     "slide": 0.535749538304573,
+     "ratio_leaky_over_slide": 0.39851731741746543,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.34799889849598115,
+       "slide": 0.54822731701806
+      },
+      "acinar": {
+       "leaky": 0.10692897757554742,
+       "slide": 0.4548405195094996
+      },
+      "papillary": {
+       "leaky": 0.2551314403269652,
+       "slide": 0.4084142181765067
+      },
+      "micropapillary": {
+       "leaky": 0.2635675338570158,
+       "slide": 0.747113511188654
+      },
+      "solid": {
+       "leaky": 0.09390049380841063,
+       "slide": 0.5201521256301445
+      },
+      "cribriform": {
+       "leaky": 0.1093011207380325,
+       "slide": 0.633928254945893
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.6166421739130434,
+     "slide": 0.26633,
+     "ratio_leaky_over_slide": 2.315331257886995,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.5907000000000001,
+       "slide": 0.2131
+      },
+      "acinar": {
+       "leaky": 0.80875,
+       "slide": 0.2138
+      },
+      "papillary": {
+       "leaky": 0.7064,
+       "slide": 0.2646
+      },
+      "micropapillary": {
+       "leaky": 0.22826086956521735,
+       "slide": 0.45620000000000005
+      },
+      "solid": {
+       "leaky": 0.7491,
+       "slide": 0.18395
+      },
+      "cribriform": {
+       "leaky": 0.71475,
+       "slide": 0.15465
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.6136773913043478,
+     "slide": 0.28116,
+     "ratio_leaky_over_slide": 2.182662509974206,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.39865,
+       "slide": 0.09210000000000002
+      },
+      "acinar": {
+       "leaky": 0.6750499999999999,
+       "slide": 0.37810000000000005
+      },
+      "papillary": {
+       "leaky": 0.49450000000000005,
+       "slide": 0.64015
+      },
+      "micropapillary": {
+       "leaky": 0.8260869565217389,
+       "slide": 0.054400000000000004
+      },
+      "solid": {
+       "leaky": 0.6740999999999999,
+       "slide": 0.24104999999999996
+      },
+      "cribriform": {
+       "leaky": 0.58745,
+       "slide": 0.1299
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.4094833043478261,
+     "slide": 0.10887200000000002,
+     "ratio_leaky_over_slide": 3.761144319456114,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.3456,
+       "slide": 0.07344
+      },
+      "acinar": {
+       "leaky": 0.6458200000000001,
+       "slide": 0.09426999999999999
+      },
+      "papillary": {
+       "leaky": 0.4065100000000001,
+       "slide": 0.14137000000000002
+      },
+      "micropapillary": {
+       "leaky": 0.13695652173913042,
+       "slide": 0.18248
+      },
+      "solid": {
+       "leaky": 0.51253,
+       "slide": 0.052800000000000014
+      },
+      "cribriform": {
+       "leaky": 0.47132000000000007,
+       "slide": 0.058390000000000004
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.30939304347826085,
+     "slide": 0.09437,
+     "ratio_leaky_over_slide": 3.2785105804626564,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.21020000000000003,
+       "slide": 0.033850000000000005
+      },
+      "acinar": {
+       "leaky": 0.41259999999999997,
+       "slide": 0.1259
+      },
+      "papillary": {
+       "leaky": 0.2495,
+       "slide": 0.17735
+      },
+      "micropapillary": {
+       "leaky": 0.11956521739130438,
+       "slide": 0.05110000000000001
+      },
+      "solid": {
+       "leaky": 0.5550999999999999,
+       "slide": 0.08364999999999999
+      },
+      "cribriform": {
+       "leaky": 0.41245000000000004,
+       "slide": 0.05720000000000001
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   },
+   "inception": {
+    "fid": {
+     "leaky": 88.91009448425477,
+     "slide": 101.88708173416435,
+     "ratio_leaky_over_slide": 0.8726336349119498,
+     "per_class": {
+      "lepidic": {
+       "leaky": 97.89498040621507,
+       "slide": 117.40198384734275
+      },
+      "acinar": {
+       "leaky": 78.80613637536983,
+       "slide": 94.6748935627108
+      },
+      "papillary": {
+       "leaky": 82.83695514460469,
+       "slide": 90.0509441025645
+      },
+      "micropapillary": {
+       "leaky": 120.29659068019744,
+       "slide": 117.41971987729586
+      },
+      "solid": {
+       "leaky": 64.71580981488678,
+       "slide": 89.88786728090783
+      },
+      "cribriform": {
+       "leaky": 85.63315843563127,
+       "slide": 107.40590796041681
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.017115699003106694,
+     "slide": 0.04773874859091557,
+     "ratio_leaky_over_slide": 0.3585284388113123,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.03261107713844885,
+       "slide": 0.06211595510857574
+      },
+      "acinar": {
+       "leaky": 0.006807889759244472,
+       "slide": 0.035365927900057485
+      },
+      "papillary": {
+       "leaky": 0.01189527491663225,
+       "slide": 0.024777945070981383
+      },
+      "micropapillary": {
+       "leaky": 0.025617891392982654,
+       "slide": 0.06800800575592698
+      },
+      "solid": {
+       "leaky": 0.008646361808225245,
+       "slide": 0.04842590911903622
+      },
+      "cribriform": {
+       "leaky": 0.008192019908027698,
+       "slide": 0.05531218077980172
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.7076995652173913,
+     "slide": 0.55692,
+     "ratio_leaky_over_slide": 1.2707382841653942,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.7456,
+       "slide": 0.34345
+      },
+      "acinar": {
+       "leaky": 0.6853,
+       "slide": 0.6149
+      },
+      "papillary": {
+       "leaky": 0.7441999999999999,
+       "slide": 0.6899500000000001
+      },
+      "micropapillary": {
+       "leaky": 0.5543478260869567,
+       "slide": 0.4379
+      },
+      "solid": {
+       "leaky": 0.80905,
+       "slide": 0.6984
+      },
+      "cribriform": {
+       "leaky": 0.7078,
+       "slide": 0.5744500000000001
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.7621973913043479,
+     "slide": 0.55405,
+     "ratio_leaky_over_slide": 1.3756834063791137,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.79885,
+       "slide": 0.6834
+      },
+      "acinar": {
+       "leaky": 0.8406999999999999,
+       "slide": 0.79325
+      },
+      "papillary": {
+       "leaky": 0.7490000000000001,
+       "slide": 0.5825500000000001
+      },
+      "micropapillary": {
+       "leaky": 0.5760869565217392,
+       "slide": 0.16685000000000003
+      },
+      "solid": {
+       "leaky": 0.8463499999999999,
+       "slide": 0.5442
+      },
+      "cribriform": {
+       "leaky": 0.82845,
+       "slide": 0.54605
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.5138854782608696,
+     "slide": 0.348198,
+     "ratio_leaky_over_slide": 1.4758427051874783,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.5835300000000001,
+       "slide": 0.15522
+      },
+      "acinar": {
+       "leaky": 0.47996,
+       "slide": 0.3907900000000001
+      },
+      "papillary": {
+       "leaky": 0.5072800000000001,
+       "slide": 0.51617
+      },
+      "micropapillary": {
+       "leaky": 0.2652173913043478,
+       "slide": 0.17505000000000004
+      },
+      "solid": {
+       "leaky": 0.73344,
+       "slide": 0.5037600000000001
+      },
+      "cribriform": {
+       "leaky": 0.5400200000000001,
+       "slide": 0.39804
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.6147669565217392,
+     "slide": 0.48900000000000005,
+     "ratio_leaky_over_slide": 1.2571921401262558,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.5393000000000001,
+       "slide": 0.3276
+      },
+      "acinar": {
+       "leaky": 0.6613,
+       "slide": 0.54565
+      },
+      "papillary": {
+       "leaky": 0.65575,
+       "slide": 0.6836500000000001
+      },
+      "micropapillary": {
+       "leaky": 0.3804347826086957,
+       "slide": 0.2721
+      },
+      "solid": {
+       "leaky": 0.8370499999999998,
+       "slide": 0.616
+      },
+      "cribriform": {
+       "leaky": 0.78845,
+       "slide": 0.65315
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   },
+   "phikon": {
+    "fid": {
+     "leaky": 844.7806970962846,
+     "slide": 1075.235863011239,
+     "ratio_leaky_over_slide": 0.785670127045841,
+     "per_class": {
+      "lepidic": {
+       "leaky": 1057.3540364968544,
+       "slide": 790.8870458073259
+      },
+      "acinar": {
+       "leaky": 801.4064071549732,
+       "slide": 1226.6684728654145
+      },
+      "papillary": {
+       "leaky": 878.7355057575816,
+       "slide": 1048.298126458144
+      },
+      "micropapillary": {
+       "leaky": 920.5035952271338,
+       "slide": 1171.265994112366
+      },
+      "solid": {
+       "leaky": 565.9039408448799,
+       "slide": 1139.059675812944
+      },
+      "cribriform": {
+       "leaky": 742.1308185186546,
+       "slide": 1220.078856042318
+      }
+     }
+    },
+    "kid": {
+     "leaky": 4.334927262951825,
+     "slide": 12.715884672101089,
+     "ratio_leaky_over_slide": 0.340906462643747,
+     "per_class": {
+      "lepidic": {
+       "leaky": 7.979717904955963,
+       "slide": 11.616094864958567
+      },
+      "acinar": {
+       "leaky": 2.5376286316282797,
+       "slide": 11.329730619080491
+      },
+      "papillary": {
+       "leaky": 5.364942896146103,
+       "slide": 10.76861391252119
+      },
+      "micropapillary": {
+       "leaky": 3.887784110235168,
+       "slide": 16.540370179088374
+      },
+      "solid": {
+       "leaky": 1.9045627717936129,
+       "slide": 13.324613784856822
+      },
+      "cribriform": {
+       "leaky": 2.699203754073564,
+       "slide": 15.911043685628547
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.6405052173913043,
+     "slide": 0.29225,
+     "ratio_leaky_over_slide": 2.191634618960836,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.5159,
+       "slide": 0.5367000000000001
+      },
+      "acinar": {
+       "leaky": 0.8278,
+       "slide": 0.1574
+      },
+      "papillary": {
+       "leaky": 0.6818500000000001,
+       "slide": 0.23265
+      },
+      "micropapillary": {
+       "leaky": 0.3478260869565217,
+       "slide": 0.27415
+      },
+      "solid": {
+       "leaky": 0.8291499999999999,
+       "slide": 0.26035
+      },
+      "cribriform": {
+       "leaky": 0.7062999999999999,
+       "slide": 0.13040000000000002
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.5678104347826086,
+     "slide": 0.29423,
+     "ratio_leaky_over_slide": 1.9298182876749774,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.38299999999999995,
+       "slide": 0.1515
+      },
+      "acinar": {
+       "leaky": 0.64605,
+       "slide": 0.60275
+      },
+      "papillary": {
+       "leaky": 0.46275000000000005,
+       "slide": 0.5869
+      },
+      "micropapillary": {
+       "leaky": 0.6956521739130433,
+       "slide": 0.012349999999999998
+      },
+      "solid": {
+       "leaky": 0.6516,
+       "slide": 0.11765
+      },
+      "cribriform": {
+       "leaky": 0.5938,
+       "slide": 0.13075
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.4320571304347826,
+     "slide": 0.11142600000000001,
+     "ratio_leaky_over_slide": 3.8775252673054994,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.32367000000000007,
+       "slide": 0.21754
+      },
+      "acinar": {
+       "leaky": 0.5968000000000001,
+       "slide": 0.05652000000000001
+      },
+      "papillary": {
+       "leaky": 0.41635000000000005,
+       "slide": 0.12524000000000002
+      },
+      "micropapillary": {
+       "leaky": 0.20869565217391312,
+       "slide": 0.07844000000000001
+      },
+      "solid": {
+       "leaky": 0.61477,
+       "slide": 0.07939
+      },
+      "cribriform": {
+       "leaky": 0.49817000000000006,
+       "slide": 0.04616000000000001
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.3032191304347826,
+     "slide": 0.09117000000000001,
+     "ratio_leaky_over_slide": 3.3258652016538615,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.20204999999999998,
+       "slide": 0.04220000000000001
+      },
+      "acinar": {
+       "leaky": 0.39995,
+       "slide": 0.10350000000000001
+      },
+      "papillary": {
+       "leaky": 0.26055,
+       "slide": 0.16835
+      },
+      "micropapillary": {
+       "leaky": 0.10869565217391307,
+       "slide": 0.055450000000000006
+      },
+      "solid": {
+       "leaky": 0.54485,
+       "slide": 0.08635
+      },
+      "cribriform": {
+       "leaky": 0.38849999999999996,
+       "slide": 0.041749999999999995
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   }
+  },
+  "200": {
+   "clip": {
+    "fid": {
+     "leaky": 10.154033723371617,
+     "slide": 12.87980095439711,
+     "ratio_leaky_over_slide": 0.7883688388759666,
+     "per_class": {
+      "lepidic": {
+       "leaky": 13.278538465639171,
+       "slide": 13.80095308586642
+      },
+      "acinar": {
+       "leaky": 8.168721450252313,
+       "slide": 13.639612897729732
+      },
+      "papillary": {
+       "leaky": 8.706737631312809,
+       "slide": 9.152291412733469
+      },
+      "micropapillary": {
+       "leaky": 15.222010838069602,
+       "slide": 21.356047300328473
+      },
+      "solid": {
+       "leaky": 5.394160231584188,
+       "slide": 6.450100075327457
+      },
+      "cribriform": {
+       "leaky": 7.366547107096096,
+       "slide": 10.240172211015373
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.01858946306045089,
+     "slide": 0.04401896205569503,
+     "ratio_leaky_over_slide": 0.4223058016890666,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.04164534305255521,
+       "slide": 0.04613456782938404
+      },
+      "acinar": {
+       "leaky": 0.0112598315579668,
+       "slide": 0.0458115146866613
+      },
+      "papillary": {
+       "leaky": 0.011813558941652395,
+       "slide": 0.020611670700729456
+      },
+      "micropapillary": {
+       "leaky": 0.022782684507196865,
+       "slide": 0.09362365397638815
+      },
+      "solid": {
+       "leaky": 0.0054458972428831865,
+       "slide": 0.01391340308531216
+      },
+      "cribriform": {
+       "leaky": 0.004125554104776092,
+       "slide": 0.02685446191640176
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.682697608695652,
+     "slide": 0.5563669465648855,
+     "ratio_leaky_over_slide": 1.227063564632579,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.548125,
+       "slide": 0.356725
+      },
+      "acinar": {
+       "leaky": 0.7032250000000001,
+       "slide": 0.5834750000000001
+      },
+      "papillary": {
+       "leaky": 0.703325,
+       "slide": 0.6733500000000001
+      },
+      "micropapillary": {
+       "leaky": 0.673913043478261,
+       "slide": 0.5369847328244275
+      },
+      "solid": {
+       "leaky": 0.7848999999999999,
+       "slide": 0.6313
+      },
+      "cribriform": {
+       "leaky": 0.6820625,
+       "slide": 0.43820224719101125
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.7158658695652172,
+     "slide": 0.5529019465648856,
+     "ratio_leaky_over_slide": 1.294742899736214,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.7069,
+       "slide": 0.593675
+      },
+      "acinar": {
+       "leaky": 0.8073249999999998,
+       "slide": 0.7989499999999998
+      },
+      "papillary": {
+       "leaky": 0.6529,
+       "slide": 0.548925
+      },
+      "micropapillary": {
+       "leaky": 0.6413043478260869,
+       "slide": 0.2219847328244275
+      },
+      "solid": {
+       "leaky": 0.7709,
+       "slide": 0.600975
+      },
+      "cribriform": {
+       "leaky": 0.7949062499999999,
+       "slide": 0.5334550561797753
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.43760473913043485,
+     "slide": 0.29053335877862596,
+     "ratio_leaky_over_slide": 1.5062116824384046,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.28888,
+       "slide": 0.13034
+      },
+      "acinar": {
+       "leaky": 0.41151499999999996,
+       "slide": 0.295175
+      },
+      "papillary": {
+       "leaky": 0.385195,
+       "slide": 0.40561
+      },
+      "micropapillary": {
+       "leaky": 0.3826086956521739,
+       "slide": 0.1798167938931298
+      },
+      "solid": {
+       "leaky": 0.719825,
+       "slide": 0.441725
+      },
+      "cribriform": {
+       "leaky": 0.46600625,
+       "slide": 0.19416292134831462
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.5043036956521739,
+     "slide": 0.38240763358778623,
+     "ratio_leaky_over_slide": 1.3187594895027246,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.330475,
+       "slide": 0.24795
+      },
+      "acinar": {
+       "leaky": 0.5444,
+       "slide": 0.4241500000000001
+      },
+      "papillary": {
+       "leaky": 0.447275,
+       "slide": 0.5408750000000001
+      },
+      "micropapillary": {
+       "leaky": 0.41304347826086946,
+       "slide": 0.1450381679389313
+      },
+      "solid": {
+       "leaky": 0.7863249999999999,
+       "slide": 0.554025
+      },
+      "cribriform": {
+       "leaky": 0.6605624999999999,
+       "slide": 0.34837078651685394
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": 0.0602487279053483,
+     "slide": 0.13614383273863706,
+     "ratio_leaky_over_slide": 0.4425373275704024,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.1284573302229175,
+       "slide": 0.1364006716216748
+      },
+      "acinar": {
+       "leaky": 0.037870566191584576,
+       "slide": 0.14537266596407306
+      },
+      "papillary": {
+       "leaky": 0.03891400884330265,
+       "slide": 0.06425252440381168
+      },
+      "micropapillary": {
+       "leaky": 0.0771455483628003,
+       "slide": 0.29034587686171953
+      },
+      "solid": {
+       "leaky": 0.01885618590613647,
+       "slide": 0.044347424841906236
+      },
+      "cribriform": {
+       "leaky": 0.017690512161605554,
+       "slide": 0.08317247816448937
+      }
+     }
+    }
+   },
+   "dinov2": {
+    "fid": {
+     "leaky": 70.61884271657227,
+     "slide": 75.1332274709558,
+     "ratio_leaky_over_slide": 0.93991493635584,
+     "per_class": {
+      "lepidic": {
+       "leaky": 117.26593231890482,
+       "slide": 94.38110742376055
+      },
+      "acinar": {
+       "leaky": 38.885958193615664,
+       "slide": 61.13651588774954
+      },
+      "papillary": {
+       "leaky": 48.65710043175291,
+       "slide": 67.6675485249915
+      },
+      "micropapillary": {
+       "leaky": 119.6681601550071,
+       "slide": 111.30931863732759
+      },
+      "solid": {
+       "leaky": 28.617062483580938,
+       "slide": 41.17164688094985
+      },
+      "cribriform": {
+       "leaky": 41.77431405872492,
+       "slide": 54.60396801002113
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.4809036179231143,
+     "slide": 0.7046907891469146,
+     "ratio_leaky_over_slide": 0.6824321040229391,
+     "per_class": {
+      "lepidic": {
+       "leaky": 1.4241828599578077,
+       "slide": 0.9419227564224468
+      },
+      "acinar": {
+       "leaky": 0.1513074244215017,
+       "slide": 0.6032965490093943
+      },
+      "papillary": {
+       "leaky": 0.16422941852055822,
+       "slide": 0.6294333195491056
+      },
+      "micropapillary": {
+       "leaky": 0.5687957467205312,
+       "slide": 1.0326974885804296
+      },
+      "solid": {
+       "leaky": 0.09600263999517306,
+       "slide": 0.3161038321731969
+      },
+      "cribriform": {
+       "leaky": 0.08600322500448687,
+       "slide": 0.5074800289608252
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.6700121739130435,
+     "slide": 0.42440564885496185,
+     "ratio_leaky_over_slide": 1.5787070123140992,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.5545,
+       "slide": 0.33165
+      },
+      "acinar": {
+       "leaky": 0.6507249999999999,
+       "slide": 0.46165000000000006
+      },
+      "papillary": {
+       "leaky": 0.69715,
+       "slide": 0.432325
+      },
+      "micropapillary": {
+       "leaky": 0.7282608695652175,
+       "slide": 0.32232824427480916
+      },
+      "solid": {
+       "leaky": 0.7194250000000001,
+       "slide": 0.574075
+      },
+      "cribriform": {
+       "leaky": 0.59121875,
+       "slide": 0.33421348314606747
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.7326400000000001,
+     "slide": 0.4799578625954199,
+     "ratio_leaky_over_slide": 1.5264673361910905,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.8061750000000001,
+       "slide": 0.4622
+      },
+      "acinar": {
+       "leaky": 0.719375,
+       "slide": 0.6631
+      },
+      "papillary": {
+       "leaky": 0.6300749999999999,
+       "slide": 0.532975
+      },
+      "micropapillary": {
+       "leaky": 0.75,
+       "slide": 0.21938931297709924
+      },
+      "solid": {
+       "leaky": 0.7575749999999999,
+       "slide": 0.5221250000000001
+      },
+      "cribriform": {
+       "leaky": 0.7349687500000001,
+       "slide": 0.5109831460674158
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.42249404347826086,
+     "slide": 0.22385377862595418,
+     "ratio_leaky_over_slide": 1.8873661462030635,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.32228,
+       "slide": 0.13998000000000002
+      },
+      "acinar": {
+       "leaky": 0.46373999999999993,
+       "slide": 0.23656500000000003
+      },
+      "papillary": {
+       "leaky": 0.34963500000000003,
+       "slide": 0.25409
+      },
+      "micropapillary": {
+       "leaky": 0.41956521739130437,
+       "slide": 0.10479389312977101
+      },
+      "solid": {
+       "leaky": 0.5572500000000001,
+       "slide": 0.38384
+      },
+      "cribriform": {
+       "leaky": 0.39458124999999994,
+       "slide": 0.14514606741573033
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.4893973913043479,
+     "slide": 0.35109045801526717,
+     "ratio_leaky_over_slide": 1.3939353238790284,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.41997500000000004,
+       "slide": 0.277
+      },
+      "acinar": {
+       "leaky": 0.5379,
+       "slide": 0.394975
+      },
+      "papillary": {
+       "leaky": 0.47204999999999997,
+       "slide": 0.42875
+      },
+      "micropapillary": {
+       "leaky": 0.3260869565217392,
+       "slide": 0.15870229007633588
+      },
+      "solid": {
+       "leaky": 0.690975,
+       "slide": 0.49602499999999994
+      },
+      "cribriform": {
+       "leaky": 0.60484375,
+       "slide": 0.2907303370786517
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   },
+   "hoptimus0": {
+    "fid": {
+     "leaky": 555.3148872214992,
+     "slide": 660.883293422799,
+     "ratio_leaky_over_slide": 0.84026165095724,
+     "per_class": {
+      "lepidic": {
+       "leaky": 582.6851499752636,
+       "slide": 520.3088050802231
+      },
+      "acinar": {
+       "leaky": 496.87854950061256,
+       "slide": 759.2525295634473
+      },
+      "papillary": {
+       "leaky": 555.2646643061106,
+       "slide": 587.3519303211121
+      },
+      "micropapillary": {
+       "leaky": 675.8353355923582,
+       "slide": 710.0640599180389
+      },
+      "solid": {
+       "leaky": 465.9107367331511,
+       "slide": 727.4391422311735
+      },
+      "cribriform": {
+       "leaky": 531.3886559223838,
+       "slide": 854.8269039321151
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.21363838399058005,
+     "slide": 0.5365942723666861,
+     "ratio_leaky_over_slide": 0.39813765258490963,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.34889756735724675,
+       "slide": 0.5482173148957695
+      },
+      "acinar": {
+       "leaky": 0.1082908900582645,
+       "slide": 0.4555686932266566
+      },
+      "papillary": {
+       "leaky": 0.255638031565355,
+       "slide": 0.4064587695765573
+      },
+      "micropapillary": {
+       "leaky": 0.26356753379289183,
+       "slide": 0.7468446997374159
+      },
+      "solid": {
+       "leaky": 0.09179789717914226,
+       "slide": 0.525881884397031
+      },
+      "cribriform": {
+       "leaky": 0.10901818305241477,
+       "slide": 0.6360183741951502
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.5021571739130435,
+     "slide": 0.15862164122137407,
+     "ratio_leaky_over_slide": 3.1657544963377826,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.525975,
+       "slide": 0.1432
+      },
+      "acinar": {
+       "leaky": 0.6951499999999998,
+       "slide": 0.07322500000000001
+      },
+      "papillary": {
+       "leaky": 0.505325,
+       "slide": 0.171375
+      },
+      "micropapillary": {
+       "leaky": 0.22826086956521735,
+       "slide": 0.3661832061068702
+      },
+      "solid": {
+       "leaky": 0.556075,
+       "slide": 0.03912499999999999
+      },
+      "cribriform": {
+       "leaky": 0.6441562500000001,
+       "slide": 0.0
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.5297823913043479,
+     "slide": 0.15497,
+     "ratio_leaky_over_slide": 3.4186125785916492,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.261925,
+       "slide": 0.12927500000000003
+      },
+      "acinar": {
+       "leaky": 0.5096,
+       "slide": 0.08537499999999999
+      },
+      "papillary": {
+       "leaky": 0.526175,
+       "slide": 0.42725
+      },
+      "micropapillary": {
+       "leaky": 0.8260869565217389,
+       "slide": 0.0
+      },
+      "solid": {
+       "leaky": 0.5251250000000001,
+       "slide": 0.13295
+      },
+      "cribriform": {
+       "leaky": 0.389,
+       "slide": 0.005337078651685393
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.3265473043478261,
+     "slide": 0.06975780916030536,
+     "ratio_leaky_over_slide": 4.681157683685441,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.34281500000000004,
+       "slide": 0.064455
+      },
+      "acinar": {
+       "leaky": 0.547945,
+       "slide": 0.023400000000000008
+      },
+      "papillary": {
+       "leaky": 0.28848999999999997,
+       "slide": 0.08549
+      },
+      "micropapillary": {
+       "leaky": 0.13695652173913042,
+       "slide": 0.16637404580152673
+      },
+      "solid": {
+       "leaky": 0.31653000000000003,
+       "slide": 0.009070000000000002
+      },
+      "cribriform": {
+       "leaky": 0.32066874999999995,
+       "slide": 0.0
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.22568804347826085,
+     "slide": 0.04646538167938931,
+     "ratio_leaky_over_slide": 4.85712234186531,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.14990000000000003,
+       "slide": 0.019100000000000002
+      },
+      "acinar": {
+       "leaky": 0.30415,
+       "slide": 0.035750000000000004
+      },
+      "papillary": {
+       "leaky": 0.1663,
+       "slide": 0.11574999999999999
+      },
+      "micropapillary": {
+       "leaky": 0.11956521739130438,
+       "slide": 0.042251908396946564
+      },
+      "solid": {
+       "leaky": 0.388525,
+       "slide": 0.019475
+      },
+      "cribriform": {
+       "leaky": 0.259,
+       "slide": 0.0
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   },
+   "inception": {
+    "fid": {
+     "leaky": 76.58043188873745,
+     "slide": 89.25617036887394,
+     "ratio_leaky_over_slide": 0.857984737326834,
+     "per_class": {
+      "lepidic": {
+       "leaky": 81.96025769701106,
+       "slide": 101.89570129371833
+      },
+      "acinar": {
+       "leaky": 62.991734451071736,
+       "slide": 79.10225223766675
+      },
+      "papillary": {
+       "leaky": 67.46962607299179,
+       "slide": 74.44686732688783
+      },
+      "micropapillary": {
+       "leaky": 120.29659068019744,
+       "slide": 113.87653552264027
+      },
+      "solid": {
+       "leaky": 50.18395054241519,
+       "slide": 76.95949546345655
+      },
+      "cribriform": {
+       "leaky": 76.1960388807761,
+       "slide": 97.3054027571082
+      }
+     }
+    },
+    "kid": {
+     "leaky": 0.017218960994804685,
+     "slide": 0.04788490410938568,
+     "ratio_leaky_over_slide": 0.35959059154573275,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.032969763783136,
+       "slide": 0.06234626625348081
+      },
+      "acinar": {
+       "leaky": 0.006917542705133326,
+       "slide": 0.035458671781393065
+      },
+      "papillary": {
+       "leaky": 0.011955369151501917,
+       "slide": 0.02471444115821539
+      },
+      "micropapillary": {
+       "leaky": 0.025617891564537455,
+       "slide": 0.06802990878501804
+      },
+      "solid": {
+       "leaky": 0.00863423776971472,
+       "slide": 0.048875232568821064
+      },
+      "cribriform": {
+       "leaky": 0.008336135723616037,
+       "slide": 0.05612354261967953
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.6527345652173913,
+     "slide": 0.4864853816793893,
+     "ratio_leaky_over_slide": 1.3417352089061658,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.6867,
+       "slide": 0.287925
+      },
+      "acinar": {
+       "leaky": 0.602,
+       "slide": 0.5538500000000001
+      },
+      "papillary": {
+       "leaky": 0.6868500000000001,
+       "slide": 0.5967
+      },
+      "micropapillary": {
+       "leaky": 0.5543478260869567,
+       "slide": 0.3672519083969466
+      },
+      "solid": {
+       "leaky": 0.733775,
+       "slide": 0.6267
+      },
+      "cribriform": {
+       "leaky": 0.65003125,
+       "slide": 0.5056460674157303
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.7086573913043478,
+     "slide": 0.48762965648854967,
+     "ratio_leaky_over_slide": 1.4532696727418757,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.7081000000000001,
+       "slide": 0.6222999999999999
+      },
+      "acinar": {
+       "leaky": 0.797925,
+       "slide": 0.732375
+      },
+      "papillary": {
+       "leaky": 0.6739750000000001,
+       "slide": 0.51105
+      },
+      "micropapillary": {
+       "leaky": 0.5760869565217392,
+       "slide": 0.08847328244274809
+      },
+      "solid": {
+       "leaky": 0.7872,
+       "slide": 0.48394999999999994
+      },
+      "cribriform": {
+       "leaky": 0.78934375,
+       "slide": 0.4426685393258427
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.43725047826086955,
+     "slide": 0.2810381221374046,
+     "ratio_leaky_over_slide": 1.555840449457209,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.49659500000000006,
+       "slide": 0.118615
+      },
+      "acinar": {
+       "leaky": 0.39840000000000003,
+       "slide": 0.32884
+      },
+      "papillary": {
+       "leaky": 0.415065,
+       "slide": 0.4228
+      },
+      "micropapillary": {
+       "leaky": 0.2652173913043478,
+       "slide": 0.13832061068702292
+      },
+      "solid": {
+       "leaky": 0.610975,
+       "slide": 0.39661499999999994
+      },
+      "cribriform": {
+       "leaky": 0.43379375000000003,
+       "slide": 0.287876404494382
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.5401319565217392,
+     "slide": 0.40781263358778624,
+     "ratio_leaky_over_slide": 1.3244610687262333,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.48040000000000005,
+       "slide": 0.251425
+      },
+      "acinar": {
+       "leaky": 0.56195,
+       "slide": 0.4731
+      },
+      "papillary": {
+       "leaky": 0.526675,
+       "slide": 0.5887
+      },
+      "micropapillary": {
+       "leaky": 0.3804347826086957,
+       "slide": 0.2150381679389313
+      },
+      "solid": {
+       "leaky": 0.7512000000000001,
+       "slide": 0.5108
+      },
+      "cribriform": {
+       "leaky": 0.71540625,
+       "slide": 0.5318258426966292
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   },
+   "phikon": {
+    "fid": {
+     "leaky": 783.7940570419045,
+     "slide": 1018.2958696894447,
+     "ratio_leaky_over_slide": 0.7697115154566447,
+     "per_class": {
+      "lepidic": {
+       "leaky": 993.7060129970558,
+       "slide": 739.3556707178728
+      },
+      "acinar": {
+       "leaky": 713.885182161385,
+       "slide": 1139.6314937485995
+      },
+      "papillary": {
+       "leaky": 807.8177035545722,
+       "slide": 981.7922882652824
+      },
+      "micropapillary": {
+       "leaky": 920.5035952271338,
+       "slide": 1161.200062964909
+      },
+      "solid": {
+       "leaky": 483.05779126937523,
+       "slide": 1069.499832750559
+      },
+      "cribriform": {
+       "leaky": 695.7912682031747,
+       "slide": 1171.7568122380633
+      }
+     }
+    },
+    "kid": {
+     "leaky": 4.342129923620243,
+     "slide": 12.729176219607655,
+     "ratio_leaky_over_slide": 0.34111633374450046,
+     "per_class": {
+      "lepidic": {
+       "leaky": 7.992667357721256,
+       "slide": 11.647789952511175
+      },
+      "acinar": {
+       "leaky": 2.5698605755986774,
+       "slide": 11.335349809845884
+      },
+      "papillary": {
+       "leaky": 5.391555673694213,
+       "slide": 10.688393468072464
+      },
+      "micropapillary": {
+       "leaky": 3.8877841134307163,
+       "slide": 16.525108769408675
+      },
+      "solid": {
+       "leaky": 1.8687818976563546,
+       "slide": 13.449239098200083
+      },
+      "cribriform": {
+       "leaky": 2.6967245604952574,
+       "slide": 15.937946972100809
+      }
+     }
+    },
+    "precision": {
+     "leaky": 0.5016202173913044,
+     "slide": 0.19174744274809163,
+     "ratio_leaky_over_slide": 2.6160464525741203,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.37024999999999997,
+       "slide": 0.41974999999999996
+      },
+      "acinar": {
+       "leaky": 0.7173,
+       "slide": 0.067125
+      },
+      "papillary": {
+       "leaky": 0.5026750000000001,
+       "slide": 0.15257500000000002
+      },
+      "micropapillary": {
+       "leaky": 0.3478260869565217,
+       "slide": 0.256412213740458
+      },
+      "solid": {
+       "leaky": 0.5700500000000001,
+       "slide": 0.062875
+      },
+      "cribriform": {
+       "leaky": 0.55728125,
+       "slide": 0.0
+      }
+     }
+    },
+    "recall": {
+     "leaky": 0.47599043478260866,
+     "slide": 0.164955,
+     "ratio_leaky_over_slide": 2.8855774895129502,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.24225000000000002,
+       "slide": 0.174975
+      },
+      "acinar": {
+       "leaky": 0.45519999999999994,
+       "slide": 0.25855
+      },
+      "papillary": {
+       "leaky": 0.48585,
+       "slide": 0.335075
+      },
+      "micropapillary": {
+       "leaky": 0.6956521739130433,
+       "slide": 0.0
+      },
+      "solid": {
+       "leaky": 0.501,
+       "slide": 0.056175
+      },
+      "cribriform": {
+       "leaky": 0.37675,
+       "slide": 0.00547752808988764
+      }
+     }
+    },
+    "density": {
+     "leaky": 0.3044941304347826,
+     "slide": 0.08444509160305344,
+     "ratio_leaky_over_slide": 3.605823910596272,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.215255,
+       "slide": 0.23043500000000003
+      },
+      "acinar": {
+       "leaky": 0.48652,
+       "slide": 0.016735000000000003
+      },
+      "papillary": {
+       "leaky": 0.3015,
+       "slide": 0.081385
+      },
+      "micropapillary": {
+       "leaky": 0.20869565217391312,
+       "slide": 0.07774045801526717
+      },
+      "solid": {
+       "leaky": 0.31050000000000005,
+       "slide": 0.015930000000000003
+      },
+      "cribriform": {
+       "leaky": 0.27454375,
+       "slide": 0.0
+      }
+     }
+    },
+    "coverage": {
+     "leaky": 0.2060541304347826,
+     "slide": 0.04671870229007633,
+     "ratio_leaky_over_slide": 4.410527697353255,
+     "per_class": {
+      "lepidic": {
+       "leaky": 0.12887500000000002,
+       "slide": 0.025849999999999998
+      },
+      "acinar": {
+       "leaky": 0.277375,
+       "slide": 0.027875000000000004
+      },
+      "papillary": {
+       "leaky": 0.17357499999999998,
+       "slide": 0.10792500000000001
+      },
+      "micropapillary": {
+       "leaky": 0.10869565217391307,
+       "slide": 0.050343511450381684
+      },
+      "solid": {
+       "leaky": 0.34175,
+       "slide": 0.0216
+      },
+      "cribriform": {
+       "leaky": 0.21003124999999997,
+       "slide": 0.0
+      }
+     }
+    },
+    "cmmd": {
+     "leaky": null,
+     "slide": null,
+     "ratio_leaky_over_slide": null,
+     "per_class": {
+      "lepidic": {
+       "leaky": null,
+       "slide": null
+      },
+      "acinar": {
+       "leaky": null,
+       "slide": null
+      },
+      "papillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "micropapillary": {
+       "leaky": null,
+       "slide": null
+      },
+      "solid": {
+       "leaky": null,
+       "slide": null
+      },
+      "cribriform": {
+       "leaky": null,
+       "slide": null
+      }
+     }
+    }
+   }
+  },
+  "400": {
+   "clip": {},
+   "dinov2": {},
+   "hoptimus0": {},
+   "inception": {},
+   "phikon": {}
+  }
+ }
+}

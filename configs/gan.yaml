@@ -1,0 +1,68 @@
+# GAN condicional de 1 paso en píxeles 256×256: Projected GAN (Sauer et al. 2021) con
+# generador FastGAN-lite condicional (CCBN por clase) y discriminador proyectado sobre
+# EfficientNet-lite0 congelada + 4 mini-D condicionados por proyección. DiffAugment
+# (color, translation, cutout). Equivale a `--cfg=fastgan_lite --cond=True` del repo oficial.
+# research_notes §4.d. Sin custom ops CUDA (StyleGAN2-ADA descartada: ver docstring de scripts/train_gan.py).
+base: configs/default.yaml
+
+model:
+  kind: gan
+  name: gan
+  net:
+    type: fastgan_lite
+    z_dim: 256
+    ngf: 64                  # G 25.2M params. ngf 128 (81.6M): G fwd+bwd 2.6× más lento en la 4060
+                            # (251 vs 95 ms / 16 img) → ~½ de kimg por GPU-hora; ver informe GAN
+    img_resolution: 256
+  disc:
+    cout: 64
+    expand: true
+    num_discs: 4
+    separable: true          # fastgan_lite usa D separables
+    cmap_dim: 64
+    embedding_dim: 128
+    diffaug: "color,translation,cutout"
+    translation_ratio: 0.125
+    cutout_ratio: 0.2
+  sampler:
+    truncation: null         # normal truncada |z|≤τ estilo BigGAN; null = sin truncar
+    batch: 64                # bf16: ~3.4 GB pico; 128 → OOM con el límite 0.92 de gpu_lock
+
+train:
+  split: train
+  batch_size: 32             # lote efectivo (reales por iteración), research_notes §4.d
+  batch_gpu: 32              # micro-lote (acumulación batch_size/batch_gpu); 16 si falta VRAM
+  lr_g: 2.0e-4
+  lr_d: 2.0e-4
+  betas: [0.0, 0.99]
+  adam_eps: 1.0e-8
+  ema_kimg: null             # null → batch_size·10/32 (como el oficial)
+  ema_rampup: 0.05
+  class_power: 0.5           # p_clase ∝ n_c^power (0 uniforme, 1 natural); igual que ldm/flow/dit
+  dihedral_aug: true         # D4 (rot90×flip) aleatorio por muestra en GPU sobre los reales
+  data_in_ram: true          # 2.2 GB uint8 en RAM (si no, memmap)
+  amp: bf16
+  channels_last: true
+  cudnn_benchmark: false     # true: +~90 s de autotuning en el 1er paso y riesgo de cuelgue (visto)
+  watchdog_first_s: 900      # faulthandler: vuelca pila y sale si el 1er paso tarda más
+  watchdog_step_s: 300       # ... o cualquier paso posterior (0 = desactivado)
+  verbose_first_steps: 20    # log de cada paso al principio
+  max_steps: null            # el límite real lo pone --max-minutes / --total-minutes / --max-kimg
+  max_kimg: null
+  log_every: 50
+  preview_kimg: 20
+  preview_per_class: 8
+  ckpt_kimg: 50
+  # Parada temprana por calidad en VAL (no por la pérdida: en una GAN no mide calidad). Detalle y
+  # justificación en src/luadgen/models/gan/early_stop.py. Se evalúa tras cada checkpoint; el mejor
+  # G-EMA se guarda en {ckpt}/gan/best/ (lo usa run_post_training.sh). Nunca alarga el presupuesto.
+  early_stop:
+    enabled: true
+    n_per_class: 200         # 1200 imágenes, misma semilla en todas las evaluaciones (pareado)
+    seed: 2000               # ≠ selección (1000) y ≠ muestreo final (0)
+    patience: 4              # 4 evaluaciones sin mejora = 200 kimg (~50 min) → conservador
+    min_rel_improve: 0.01    # mejora = FID intra-5 < mejor·0.99
+    recall_margin: 0.10      # anti-colapso, igual que select_on_val.py
+    min_kimg: 300            # nunca parar antes
+    prdc_repeats: 3
+    exclude_from_budget: true  # el tiempo de evaluación no cuenta en los 150 min de entrenamiento
