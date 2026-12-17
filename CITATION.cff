@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or its findings, please cite it as below."
+title: "LUAD-Gen: Pattern-conditioned generation of lung adenocarcinoma histology on a single 8 GB GPU"
+type: software
+authors:
+  - family-names: Ni
+    given-names: Aibo
+    affiliation: "Universidad Politécnica de Madrid"
+repository-code: "https://github.com/aiambo08/luad-gen"
+date-released: 2026-12-17
+keywords:
+  - computational pathology
+  - generative models
+  - flow matching
+  - latent diffusion
+  - autoguidance
+  - lung adenocarcinoma
+  - GPU acceleration

@@ -690,3 +690,14 @@ búsqueda de IDs de paciente + código). Nada lanzado aún.
   - Revisión del paper por el usuario, incluidas las 18 correcciones de citas de la tarea 0.1.
   - Primer commit (no es repo git todavía; solo con OK explícito; excluir `data_preview*.png`).
   - Opcional, si sobra GPU: DiT v2 en la Etapa 4 y varias semillas de entrenamiento por fracción.
+- **Primer commit (05/12, OK del usuario: "haz primero el commit en un nuevo repositorio privado"):**
+  - `8193b4a` en la rama `main`, subido a **https://github.com/aiambo08/luad-gen**, repositorio **PRIVADO**.
+  - Contenido: 250 ficheros, ~12 MB.
+  - `.gitignore` ampliado con `report/figures/data_preview*.png` (tejido real, incluida la vista previa del split por lámina) y los temporales de LaTeX.
+  - Revisado antes de subir: ni secretos, ni parches reales, ni pesos, `.npy`/`.npz` o cachés.
+- **Publicación (17/12, a petición del usuario):** repositorio pasado a **PÚBLICO** para el portfolio.
+  - README reescrito con estructura de investigación en inglés (`README.md`) y español (`README.es.md`), `CITATION.cff`.
+  - Figuras del README: `docs/make_readme_figures.py` (mismas funciones de las figuras del paper + capa de traducción
+    al inglés; banners `docs/assets/hero_{en,es}.jpg` con las 4 primeras muestras por clase de FM-UNet v2, sin
+    selección). Muestras y `early_stop.json` extraídos de los zips de entrega en OneDrive (`luad_work` se vació).
+  - Añadida la versión corta del paper (`report/paper_corto.{tex,pdf}`).
