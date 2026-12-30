@@ -1,4 +1,6 @@
-"""Suelo real-vs-real: métricas entre dos conjuntos REALES case-disjoint (val vs test, train vs test).
+"""Suelo real-vs-real: métricas entre dos conjuntos REALES de splits distintos (val vs test, train vs test).
+
+Solo es disjunto por lámina con `data.group_by: slide`; el split original (clave DaNNN) tiene fuga.
 
 Es la referencia inalcanzable para un generador perfecto con el mismo protocolo: un FID
 sintético-vs-test cercano al FID val-vs-test (a igual n) indica calidad del orden de la

@@ -40,6 +40,56 @@ X.~Pan, K.~AbdulJabbar, J.~Coelho-Lima, A.-I. Grapa, H.~Zhang, A.~H.~K. Cheung,
   intelligence-based model {ANORAK} improves histopathological grading of lung
   adenocarcinoma,'' \emph{Nature Cancer}, vol.~5, no.~2, pp. 347--363, 2024.
 
+\bibitem{yellapragada2025pixcell}
+S.~Yellapragada, A.~Graikos, Z.~Li \emph{et~al.}, ``{PixCell}: A generative
+  foundation model for digital histopathology images,'' arXiv:2506.05127, 2025.
+
+\bibitem{cytosyn2026}
+T.~Duboudin, X.~Fontaine, E.~Andrier \emph{et~al.}, ``{CytoSyn}: a foundation
+  diffusion model for histopathology -- tech report,'' arXiv:2603.18089, 2026.
+
+\bibitem{yellapragada2025zoomldm}
+S.~Yellapragada, A.~Graikos, K.~Triaridis \emph{et~al.}, ``{ZoomLDM}: Latent
+  diffusion model for multi-scale image generation,'' in \emph{Proc. IEEE/CVF
+  Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2025, pp. 23\,453--23\,463.
+
+\bibitem{stream2026}
+W.~J. Cho, D.~Jeong, H.~Lim \emph{et~al.}, ``{STREAM}: Stochastic {Riemannian}
+  flow matching with anisotropic decoder for digital histopathology image
+  generation,'' arXiv:2606.07036, 2026, accepted at NeurIPS 2026 (spotlight).
+
+\bibitem{yellapragada2024pathldm}
+S.~Yellapragada, A.~Graikos, P.~Prasanna, T.~Kurc, J.~Saltz, and D.~Samaras,
+  ``{PathLDM}: Text conditioned latent diffusion model for histopathology,'' in
+  \emph{IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  2024, arXiv:2309.00748.
+
+\bibitem{sprockel2026luad}
+\BIBentryALTinterwordspacing
+J.~J. {Sprockel D{\'\i}az}, J.~F. Polo, A.~{Mosquera Zamudio} \emph{et~al.},
+  ``Synthetic histopathological image generation for lung adenocarcinoma
+  subtypes: an exploratory diffusion model study,'' \emph{J. Med. Artif.
+  Intell.}, vol.~9, p.~63, 2026. [Online]. Available:
+  \url{https://jmai.amegroups.org/article/view/11465/html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{zhang2026jbhi}
+T.~Zhang, R.~Ding, L.~Zhuang \emph{et~al.}, ``Semi-supervised domain adaptation
+  with latent diffusion for pathology image classification,'' \emph{IEEE J.
+  Biomed. Health Inform.}, 2026, early access. arXiv:2601.17228.
+
+\bibitem{mullerfranzes2023medfusion}
+G.~M{\"u}ller-Franzes, J.~M. Niehues, F.~Khader \emph{et~al.}, ``A multimodal
+  comparison of latent denoising diffusion probabilistic models and generative
+  adversarial networks for medical image synthesis,'' \emph{Sci. Rep.},
+  vol.~13, no.~1, p. 12098, 2023.
+
+\bibitem{bussola2021leakage}
+N.~Bussola, A.~Marcolini, V.~Maggio, G.~Jurman, and C.~Furlanello, ``{AI}
+  slipping on tiles: Data leakage in digital pathology,'' in \emph{Pattern
+  Recognition. ICPR Int. Workshops and Challenges (LNCS 12661)}, 2021,
+  arXiv:1909.06539.
+
 \bibitem{pan2024zenodo}
 X.~Pan, K.~AbdulJabbar \emph{et~al.}, ``Lung adenocarcinoma growth pattern
   annotations for {H\&E} images,'' Zenodo (dataset), uso académico no
@@ -119,7 +169,7 @@ A.~H{\"a}gele, E.~Bakouch, A.~Kosson, L.~Ben~Allal, L.~Von~Werra, and M.~Jaggi,
 
 \bibitem{yao2025lightningdit}
 J.~Yao, B.~Yang, and X.~Wang, ``Reconstruction vs. generation: Taming
-  optimization dilemma with latent diffusion models,'' in \emph{IEEE/CVF
+  optimization dilemma in latent diffusion models,'' in \emph{IEEE/CVF
   Conference on Computer Vision and Pattern Recognition (CVPR)}, 2025.
 
 \bibitem{yu2025repa}
@@ -132,6 +182,15 @@ S.~Yu, S.~Kwak, H.~Jang, J.~Jeong, J.~Huang, J.~Shin, and S.~Xie,
 {kaiko.ai}, N.~Aben, E.~D. de~Jong \emph{et~al.}, ``Towards large-scale
   training of pathology foundation models,'' arXiv:2404.15217, 2024.
 
+\bibitem{mupad2026}
+J.~Xiang, M.~Li, S.~Hou \emph{et~al.}, ``A generative foundation model for
+  multimodal histopathology,'' arXiv:2604.03635, 2026.
+
+\bibitem{urepa2025}
+Y.~Tian, H.~Chen, M.~Zheng \emph{et~al.}, ``{U-REPA}: Aligning diffusion
+  {U-Nets} to {ViTs},'' in \emph{Advances in Neural Information Processing
+  Systems (NeurIPS)}, 2025, arXiv:2503.18414.
+
 \bibitem{tseng2021lecam}
 H.-Y. Tseng, L.~Jiang, C.~Liu, M.-H. Yang, and W.~Yang, ``Regularizing
   generative adversarial networks under limited data,'' in \emph{IEEE/CVF
@@ -141,6 +200,16 @@ H.-Y. Tseng, L.~Jiang, C.~Liu, M.-H. Yang, and W.~Yang, ``Regularizing
 T.~Karras, M.~Aittala, T.~Kynk{\"a}{\"a}nniemi, J.~Lehtinen, T.~Aila, and
   S.~Laine, ``Guiding a diffusion model with a bad version of itself,'' in
   \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+
+\bibitem{autolora2024}
+A.~Kasymov, M.~Sendera, M.~Stypu{\l}kowski \emph{et~al.}, ``{AutoLoRA}:
+  {AutoGuidance} meets low-rank adaptation for diffusion models,''
+  arXiv:2410.03941, 2024.
+
+\bibitem{etta2024}
+S.~Lee, Z.~Kong, A.~Goel \emph{et~al.}, ``{ETTA}: Elucidating the design space
+  of text-to-audio models,'' in \emph{Proc. 42nd Int. Conf. Mach. Learn.
+  (ICML)}, 2025, arXiv:2412.19351.
 
 \bibitem{lu2022dpmpp}
 C.~Lu, Y.~Zhou, F.~Bao, J.~Chen, C.~Li, and J.~Zhu, ``{DPM-Solver++}: Fast
@@ -158,6 +227,22 @@ S.~Sadat, J.~Buhmann, D.~Bradley, O.~Hilliges, and R.~M. Weber, ``{CADS}:
   Unleashing the diversity of diffusion models through condition-annealed
   sampling,'' in \emph{International Conference on Learning Representations
   (ICLR)}, 2024.
+
+\bibitem{somepalli2023forgery}
+G.~Somepalli, V.~Singla, M.~Goldblum, J.~Geiping, and T.~Goldstein, ``Diffusion
+  art or digital forgery? {I}nvestigating data replication in diffusion
+  models,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}, 2023.
+
+\bibitem{kadkhodaie2024generalization}
+Z.~Kadkhodaie, F.~Guth, E.~P. Simoncelli \emph{et~al.}, ``Generalization in
+  diffusion models arises from geometry-adaptive harmonic representations,'' in
+  \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2024, arXiv:2310.02557.
+
+\bibitem{prechelt1998early}
+L.~Prechelt, ``Early stopping -- but when?'' in \emph{Neural Networks: Tricks
+  of the Trade}, ser. LNCS.\hskip 1em plus 0.5em minus 0.4em\relax Springer,
+  1998, vol. 1524, pp. 55--69.
 
 \bibitem{parmar2022cleanfid}
 G.~Parmar, R.~Zhang, and J.-Y. Zhu, ``On aliased resizing and surprising
@@ -180,11 +265,50 @@ A.~Filiot, R.~Ghermi, A.~Olivier \emph{et~al.}, ``Scaling self-supervised
   learning for histopathology with masked image modeling,'' medRxiv preprint;
   pesos en \url{https://huggingface.co/owkin/phikon}, 2023.
 
+\bibitem{radford2021clip}
+A.~Radford, J.~W. Kim, C.~Hallacy \emph{et~al.}, ``Learning transferable visual
+  models from natural language supervision,'' in \emph{Proc. Int. Conf. Machine
+  Learning (ICML)}, 2021.
+
+\bibitem{jayasumana2024cmmd}
+S.~Jayasumana, S.~Ramalingam, A.~Veit, D.~Glasner, A.~Chakrabarti, and
+  S.~Kumar, ``Rethinking {FID}: Towards a better evaluation metric for image
+  generation,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}, 2024.
+
+\bibitem{hoptimus0}
+{Bioptimus}, ``{H-optimus-0},'' Bioptimus,
+  \url{https://github.com/bioptimus/releases}, 2024.
+
+\bibitem{woodland2024fid}
+M.~Woodland, A.~Castelo, M.~{Al Taie} \emph{et~al.}, ``Feature extraction for
+  generative medical imaging evaluation: New evidence against an evolving
+  trend,'' in \emph{Medical Image Computing and Computer Assisted Intervention
+  -- {MICCAI} 2024}, ser. Lecture Notes in Computer Science, vol. 15012.\hskip
+  1em plus 0.5em minus 0.4em\relax Springer, 2024, pp. 87--97.
+
 \bibitem{heusel2017fid}
 M.~Heusel, H.~Ramsauer, T.~Unterthiner, B.~Nessler, and S.~Hochreiter, ``{GANs}
   trained by a two time-scale update rule converge to a local {N}ash
   equilibrium,'' in \emph{Advances in Neural Information Processing Systems
   (NeurIPS)}, 2017, arXiv:1706.08500.
+
+\bibitem{mathiasen2020fastfid}
+A.~Mathiasen and F.~Hvilsh{\o}j, ``Backpropagating through {Fr{\'e}chet}
+  inception distance,'' arXiv:2009.14075, 2020.
+
+\bibitem{detlefsen2022torchmetrics}
+N.~Detlefsen, J.~Borovec, J.~Schock \emph{et~al.}, ``{TorchMetrics} --
+  measuring reproducibility in {PyTorch},'' \emph{J. Open Source Softw.},
+  vol.~7, no.~70, p. 4101, 2022.
+
+\bibitem{wu2022fid}
+\BIBentryALTinterwordspacing
+J.~Wu and V.~H. Koelzer, ``Sorted eigenvalue comparison $d_{\mathsf{eig}}$: A
+  simple alternative to $d_{\mathsf{fid}}$,'' in \emph{NeurIPS 2022 Workshop on
+  Distribution Shifts: Connecting Methods and Applications}, 2022. [Online].
+  Available: \url{https://openreview.net/forum?id=L6Je1Ag1mX}
+\BIBentrySTDinterwordspacing
 
 \bibitem{chong2020fidinf}
 M.~J. Chong and D.~Forsyth, ``Effectively unbiased {FID} and inception score
@@ -215,10 +339,54 @@ M.~Platzer and T.~Reutterer, ``Holdout-based empirical assessment of mixed-type
 S.~U.~H. Dar \emph{et~al.}, ``Investigating data memorization in {3D} latent
   diffusion models for medical image synthesis,'' arXiv:2307.01148, 2023.
 
+\bibitem{carlini2023extracting}
+N.~Carlini, J.~Hayes, M.~Nasr \emph{et~al.}, ``Extracting training data from
+  diffusion models,'' in \emph{Proc. 32nd USENIX Security Symp. (USENIX
+  Security 23)}, 2023, pp. 5253--5270.
+
+\bibitem{gu2023memorization}
+X.~Gu, C.~Du, T.~Pang \emph{et~al.}, ``On memorization in diffusion models,''
+  \emph{Trans. Mach. Learn. Res.}, 2025, arXiv:2310.02664.
+
+\bibitem{akbar2025memorization}
+M.~U. Akbar, W.~Wang, and A.~Eklund, ``Beware of diffusion models for
+  synthesizing medical images---a comparison with {GANs} in terms of memorizing
+  brain {MRI} and chest x-ray images,'' \emph{Mach. Learn.: Sci. Technol.},
+  vol.~6, no.~1, p. 015022, 2025.
+
 \bibitem{he2016resnet}
 K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image
   recognition,'' in \emph{IEEE Conference on Computer Vision and Pattern
   Recognition (CVPR)}, 2016.
+
+\bibitem{osuala2023medigan}
+R.~Osuala, G.~Skorupko, N.~Lazrak \emph{et~al.}, ``medigan: a {Python} library
+  of pretrained generative models for medical image synthesis,'' \emph{J. Med.
+  Imaging}, vol.~10, no.~6, p. 061403, 2023.
+
+\bibitem{motfm2025}
+M.~Yazdani, Y.~Medghalchi, P.~Ashrafian \emph{et~al.}, ``Flow matching for
+  medical image synthesis: Bridging the gap between speed and quality,'' in
+  \emph{Medical Image Computing and Computer Assisted Intervention -- {MICCAI}
+  2025}, ser. Lecture Notes in Computer Science.\hskip 1em plus 0.5em minus
+  0.4em\relax Springer, 2025, pp. 216--226.
+
+\bibitem{geneflow2025}
+M.~Wang, S.~Verma, A.~Malusare \emph{et~al.}, ``{GeneFlow}: Translation of
+  single-cell gene expression to histopathological images via rectified flow,''
+  in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2025,
+  arXiv:2511.00119.
+
+\bibitem{shahbazi2023collapse}
+M.~Shahbazi, M.~Danelljan, D.~P. Paudel \emph{et~al.}, ``Collapse by
+  conditioning: Training class-conditional {GANs} with limited data,'' in
+  \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2022, arXiv:2201.06578.
+
+\bibitem{gsr2022}
+H.~Rangwani, N.~Jaswani, T.~Karmali \emph{et~al.}, ``Improving {GANs} for
+  long-tailed data through group spectral regularization,'' in \emph{Computer
+  Vision -- {ECCV} 2022}, ser. Lecture Notes in Computer Science.\hskip 1em
+  plus 0.5em minus 0.4em\relax Springer, 2022, pp. 426--442.
 
 \bibitem{kynkaanniemi2023imagenet}
 T.~Kynk{\"a}{\"a}nniemi, T.~Karras, M.~Aittala, T.~Aila, and J.~Lehtinen, ``The
@@ -226,10 +394,81 @@ T.~Kynk{\"a}{\"a}nniemi, T.~Karras, M.~Aittala, T.~Aila, and J.~Lehtinen, ``The
   \emph{International Conference on Learning Representations (ICLR)}, 2023,
   arXiv:2203.06026.
 
-\bibitem{yellapragada2024pathldm}
-S.~Yellapragada, A.~Graikos, P.~Prasanna, T.~Kurc, J.~Saltz, and D.~Samaras,
-  ``{PathLDM}: Text conditioned latent diffusion model for histopathology,'' in
-  \emph{IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
-  2024, arXiv:2309.00748.
+\bibitem{graikos2024}
+A.~Graikos, S.~Yellapragada, M.-Q. Le \emph{et~al.}, ``Learned
+  representation-guided diffusion models for large-image generation,'' in
+  \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2024, pp.
+  8532--8542.
+
+\bibitem{pcam2024synthetic}
+L.~Benito-Del-Valle, A.~Alvarez-Gila, I.~Eguskiza \emph{et~al.}, ``Unleashing
+  the potential of synthetic images: A study on histopathology image
+  classification,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV) Workshops
+  (BioImage Computing)}, 2024, pp. 139--155, arXiv:2409.16002.
+
+\bibitem{benitodelvalle2025midog}
+L.~Benito-Del-Valle, P.~A. Moreno-S{\'a}nchez, I.~Egusquiza \emph{et~al.}, ``Is
+  synthetic image augmentation useful for imbalanced classification problems?
+  {Case-Study} on the {MIDOG2025} atypical cell detection competition,''
+  arXiv:2509.02612, 2025.
+
+\bibitem{zhang2024reproducibility}
+H.~Zhang, J.~Zhou, Y.~Lu \emph{et~al.}, ``The emergence of reproducibility and
+  consistency in diffusion models,'' in \emph{Proc. 41st Int. Conf. Mach.
+  Learn. (ICML)}, ser. Proceedings of Machine Learning Research, vol. 235,
+  2024, pp. 60\,558--60\,590.
+
+\bibitem{straightfm}
+S.~Xing, J.~Cao, H.~Huang \emph{et~al.}, ``Straighter flow matching via a
+  diffusion-based coupling prior,'' in \emph{Pattern Recognition and Computer
+  Vision (PRCV 2025)}, ser. Lecture Notes in Computer Science.\hskip 1em plus
+  0.5em minus 0.4em\relax Springer, 2026, pp. 48--62, arXiv:2311.16507.
+
+\bibitem{destroyme}
+Z.~Krawczyk-Borysiak, A.~Krawczyk, M.~Miller \emph{et~al.}, ``Destroy me:
+  Automatic artifact generation for histopathology images,'' arXiv:2608.27516,
+  2026.
+
+\bibitem{kendall1938}
+M.~G. Kendall, ``A new measure of rank correlation,'' \emph{Biometrika},
+  vol.~30, no. 1/2, pp. 81--93, 1938.
+
+\bibitem{field2007clustered}
+C.~A. Field and A.~H. Welsh, ``Bootstrapping clustered data,'' \emph{Journal of
+  the Royal Statistical Society: Series B}, vol.~69, no.~3, pp. 369--390, 2007.
+
+\bibitem{holm1979}
+S.~Holm, ``A simple sequentially rejective multiple test procedure,''
+  \emph{Scandinavian Journal of Statistics}, vol.~6, no.~2, pp. 65--70, 1979.
+
+\bibitem{crow1984sat}
+F.~C. Crow, ``Summed-area tables for texture mapping,'' in \emph{Proc. 11th
+  Annu. Conf. Comput. Graph. Interact. Techn. (SIGGRAPH)}, 1984, pp. 207--212.
+
+\bibitem{huang1979median}
+T.~Huang, G.~Yang, and G.~Tang, ``A fast two-dimensional median filtering
+  algorithm,'' \emph{IEEE Trans. Acoust., Speech, Signal Process.}, vol.~27,
+  no.~1, pp. 13--18, Feb. 1979.
+
+\bibitem{lu2021clam}
+M.~Y. Lu, D.~F.~K. Williamson, T.~Y. Chen \emph{et~al.}, ``Data-efficient and
+  weakly supervised computational pathology on whole-slide images,'' \emph{Nat.
+  Biomed. Eng.}, vol.~5, no.~6, pp. 555--570, 2021.
+
+\bibitem{atlaspatch2026}
+A.~Alagha, C.~Leclerc, Y.~Kotp \emph{et~al.}, ``{AtlasPatch}: Scalable
+  foundation model-based tissue detection and patch extraction for
+  computational pathology,'' arXiv:2602.03998, 2026.
+
+\bibitem{tritonwindows}
+woct0rdho, ``triton-windows: Fork of the {Triton} language and compiler for
+  {Windows} support and easy installation,''
+  \url{https://github.com/woct0rdho/triton-windows}, gitHub repository.
+  Accessed Nov. 2026.
+
+\bibitem{crovella2025wddm}
+R.~Crovella, ``Reply to ``{cudaMalloc} with sysmem fallback'',''
+  \url{https://forums.developer.nvidia.com/t/cudamalloc-with-sysmem-fallback/347791/2},
+  2025, nVIDIA Developer Forums, 15 Oct. 2025.
 
 \end{thebibliography}

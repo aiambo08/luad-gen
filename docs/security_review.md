@@ -40,6 +40,10 @@ Recomendaciones: comprobar el SHA256 de Inception antes de `jit.load` y fijar `r
 
 ## 3. Licencias
 
+> **Actualización 30/12/2026.** El repositorio es público con licencia MIT para el código (`LICENSE`,
+> `THIRD_PARTY_NOTICES.md`). `data_preview*.png` (3.2) está en `.gitignore` y nunca se ha subido. La clave DaNNN no
+> identifica pacientes: el split original tiene fuga entre láminas (`docs/etapa4/patient_id_search.md`).
+
 | # | Hallazgo | Sev. |
 |---|---|---|
 | 3.1 | Datos ANORAK (Zenodo 10016027): **uso académico no comercial, no redistribuir parches reales**. `gallery/` vacío; `results/` solo JSON/CSV/MD de métricas; `.gitignore` excluye `*.npy`, `*.safetensors`, `*.pt`, `*.ckpt`, `gallery/**/*.png` | OK |

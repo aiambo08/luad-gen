@@ -11,6 +11,7 @@
 ![GPU](https://img.shields.io/badge/GPU-RTX%204060%20Laptop%208%20GB-76B900?logo=nvidia&logoColor=white)
 ![Tests](https://img.shields.io/badge/pytest-141%20tests-0A9EDC?logo=pytest&logoColor=white)
 ![Paper](https://img.shields.io/badge/paper-14%20p%C3%A1gs.-B31B1B)
+[![Licencia: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-2EA44F)](LICENSE)
 
 <img src="docs/assets/hero_es.jpg" width="92%" alt="Parches H&E sintéticos generados por FM-UNet v2, una columna por patrón de crecimiento">
 
@@ -54,7 +55,8 @@ una columna por patrón de crecimiento IASLC. Son las cuatro primeras muestras d
 8. [Limitaciones y uso responsable](#limitaciones-y-uso-responsable)
 9. [Estructura del repositorio](#estructura-del-repositorio)
 10. [Reproducir los resultados](#reproducir-los-resultados)
-11. [Artículo, documentación y cita](#artículo-documentación-y-cita)
+11. [Licencia](#licencia)
+12. [Artículo, documentación y cita](#artículo-documentación-y-cita)
 
 </details>
 
@@ -384,6 +386,13 @@ petición. Se cargan con `luadgen.models.load_generator(path, device)` o con `sc
 Todos los pesos se cargan con `safetensors` o con `torch.load(weights_only=True)`, nunca con *pickle* sin
 restricciones. Revisión de seguridad: [`docs/security_review.md`](docs/security_review.md).
 </details>
+
+## Licencia
+
+El **código** se publica con [licencia MIT](LICENSE); las atribuciones de los componentes reimplementados están en
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). La MIT **no** cubre los datos de ANORAK, los pesos de terceros, los
+generadores entrenados ni sus muestras sintéticas: ANORAK es solo para uso académico, así que todo lo derivado debe
+tratarse como **académico y no comercial**. Los artículos de `report/` son © Aibo Ni.
 
 ## Artículo, documentación y cita
 

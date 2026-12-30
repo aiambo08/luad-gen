@@ -183,14 +183,18 @@ def main(argv=None):
             ("Acc cond ↑", "cond_acc", 3), ("ΔF1 ↑", "delta_macro_f1", 3), ("img/s ↑", "sample_img_per_s", 1),
             ("VRAM mues. GB", "sample_vram_peak_gb", 2), ("VRAM entr. GB", "train_vram_peak_gb", 2),
             ("GPU-h entr.", "train_gpu_hours", 2)]
-    lines = ["# Tabla multiaxial (Inception clean-fid; referencia real = test case-disjoint)", "",
+    split_note = ("test disjunto por lámina inferida" if cfg["data"].get("group_by") == "slide"
+                  else "test con fuga: NO disjunto por lámina/paciente, ver README")
+    lines = [f"# Tabla multiaxial (Inception clean-fid; referencia real = {split_note})", "",
              "| " + " | ".join(c[0] for c in cols) + " |", "|" + "---|" * len(cols)]
     for r in rows:
         lines.append("| " + " | ".join(fmt(r.get(k), nd) if nd else str(r.get(k)) for _, k, nd in cols) + " |")
     lines += ["", "Calidad: FID/KID · Fidelidad: precision · Diversidad: recall/coverage · Memorización: DCR "
               "relativo (≈1 ideal, →0 plagio) y copy rate (frac. sintéticos más cerca de train que el p1 real) · "
               "Utilidad: accuracy condicional del clasificador real y ΔF1 macro downstream (3 semillas) · Hardware.",
-              "FID intra-clase con n=200 sintéticos/clase: comparar con el suelo real a igual n en results/real_floor.json."]
+              "FID intra-clase con n=200 sintéticos/clase: comparar con el suelo real a igual n en results/real_floor.json.",
+              "Los JSON de esta carpeta anteriores al 30/12/2026 etiquetan `real_reference` como «case-"
+              "disjoint»: es la clave DaNNN original, que resultó no identificar pacientes."]
     (rdir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

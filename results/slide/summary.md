@@ -1,4 +1,4 @@
-# Tabla multiaxial (Inception clean-fid; referencia real = test case-disjoint)
+# Tabla multiaxial (Inception clean-fid; referencia real = test disjunto por lámina inferida)
 
 | Modelo | FID glob ↓ | FID intra 5of ↓ | KID×1e3 ↓ | Prec ↑ | Rec ↑ | Cov ↑ | DCR rel (≈1) | copy ↓ | Acc cond ↑ | ΔF1 ↑ | img/s ↑ | VRAM mues. GB | VRAM entr. GB | GPU-h entr. |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -12,3 +12,4 @@
 
 Calidad: FID/KID · Fidelidad: precision · Diversidad: recall/coverage · Memorización: DCR relativo (≈1 ideal, →0 plagio) y copy rate (frac. sintéticos más cerca de train que el p1 real) · Utilidad: accuracy condicional del clasificador real y ΔF1 macro downstream (3 semillas) · Hardware.
 FID intra-clase con n=200 sintéticos/clase: comparar con el suelo real a igual n en results/real_floor.json.
+Los JSON de esta carpeta anteriores al 30/12/2026 etiquetan `real_reference` como «case-disjoint»: es la clave DaNNN original, que resultó no identificar pacientes.

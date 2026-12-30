@@ -701,3 +701,9 @@ búsqueda de IDs de paciente + código). Nada lanzado aún.
     al inglés; banners `docs/assets/hero_{en,es}.jpg` con las 4 primeras muestras por clase de FM-UNet v2, sin
     selección). Muestras y `early_stop.json` extraídos de los zips de entrega en OneDrive (`luad_work` se vació).
   - Añadida la versión corta del paper (`report/paper_corto.{tex,pdf}`).
+
+## Sesión 30/12 — licencia y limpieza del repo público (solo CPU, sin ejecutar modelos)
+- **Licencia:** MIT para el código (`LICENSE`, `CITATION.cff`, `pyproject.toml`, README EN/ES) + `THIRD_PARTY_NOTICES.md`. Datos, pesos y muestras quedan fuera (ANORAK: solo uso académico).
+- **Etiqueta errónea:** `evaluate.py`, `aggregate_results.py` y `summary.md` decían «case-disjoint» en el split con fuga; ahora dependen de `data.group_by`. Los JSON ya generados no se han tocado.
+- **Citas:** contrastadas con arXiv, Crossref y DataCite. Corregido el título de LightningDiT. `paper.pdf` recompilado (14 págs.) y `paper.bbl`, que estaba desfasado, actualizado.
+- **Ojo:** `aggregate_results.py` lee de `luad_work/logs` la VRAM y las GPU-h de entrenamiento. Sin esos logs (están en el zip de material adicional) deja esas columnas vacías: no regenerar las tablas sin restaurarlos.

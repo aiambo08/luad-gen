@@ -77,10 +77,12 @@ def main(argv=None):
             r["note"] = f"'fid' en este espacio es la distancia de Fréchet sobre features {sp} (FD_{sp}), no FID"
 
     syn_y_all = Fe.list_synthetic(syn_dir)[1]
+    split_note = ("inferred-slide-disjoint held-out" if cfg["data"].get("group_by") == "slide"
+                  else "DaNNN-disjoint held-out; NOT slide/patient-disjoint")
     res["protocol"] = {
         "feature_extractor": "clean-fid InceptionV3 (pool3 2048-d), mode=clean (PIL bicubic float 299)",
         "domain_extractors": spaces[1:],
-        "real_reference": f"{args.real_split} (case-disjoint held-out)",
+        "real_reference": f"{args.real_split} ({split_note})",
         "n_syn_per_class": {c: int((syn_y_all == i).sum()) for i, c in enumerate(CLASSES)},
         "prdc": {"k": k, "balanced_subsampling": True, "repeats": args.prdc_repeats},
         "kid": {"kernel": "poly3 (x.y/d+1)^3", "subsets": args.kid_subsets, "max_subset_size": 1000},
